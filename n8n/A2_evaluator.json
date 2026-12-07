@@ -49,7 +49,13 @@
       },
       "HTTP Request3 set Failed": {
         "main": [
-          []
+          [
+            {
+              "index": 0,
+              "node": "Respond not vectorized",
+              "type": "main"
+            }
+          ]
         ]
       },
       "Mistral Cloud Chat Model": {
@@ -115,7 +121,7 @@
         ]
       }
     },
-    "createdAt": "2026-06-29T19:49:34.107Z",
+    "createdAt": "2026-12-07T19:54:56.358Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -362,15 +368,16 @@
       {
         "id": "8f0cae60-6089-4769-ac94-c7782d2e7860",
         "name": "HTTP Request2 set vectorized",
+        "onError": "continueRegularOutput",
         "parameters": {
           "headerParameters": {
             "parameters": [
               {
-                "name": "Content-Type ",
+                "name": "Content-Type",
                 "value": "application/json"
               },
               {
-                "name": "apikey ",
+                "name": "apikey",
                 "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
               },
               {
@@ -385,7 +392,7 @@
           "sendBody": true,
           "sendHeaders": true,
           "specifyBody": "json",
-          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
         },
         "position": [
           -352,
@@ -397,15 +404,16 @@
       {
         "id": "11cd7da5-9fe5-4dcf-96ad-591c6c87fc13",
         "name": "HTTP Request3 set Failed",
+        "onError": "continueRegularOutput",
         "parameters": {
           "headerParameters": {
             "parameters": [
               {
-                "name": "Content-Type ",
+                "name": "Content-Type",
                 "value": "application/json"
               },
               {
-                "name": "apikey ",
+                "name": "apikey",
                 "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
               },
               {
@@ -420,7 +428,7 @@
           "sendBody": true,
           "sendHeaders": true,
           "specifyBody": "json",
-          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
         },
         "position": [
           -352,
@@ -428,13 +436,44 @@
         ],
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3
+      },
+      {
+        "id": "c6b1f738-fb2c-4f88-a383-db6519558919",
+        "name": "Respond not vectorized",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "6fcee0ea-ce1b-4554-8096-82821c4620d5",
+                "name": "ok",
+                "type": "boolean",
+                "value": false
+              },
+              {
+                "id": "df97b801-ea86-4770-93cf-78250aa1c89a",
+                "name": "reason",
+                "type": "string",
+                "value": "not_vectorized"
+              }
+            ]
+          },
+          "includeOtherFields": false,
+          "mode": "manual",
+          "options": {}
+        },
+        "position": [
+          -112,
+          128
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
       }
     ],
-    "updatedAt": "2026-06-29T19:49:34.107Z",
-    "versionId": "9e7a44f9-9a1a-4381-bdf0-2585e15ef5f4",
+    "updatedAt": "2026-12-07T19:54:56.358Z",
+    "versionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b",
     "workflowId": "UCnvxBbADJ9s6HKK"
   },
-  "activeVersionId": "9e7a44f9-9a1a-4381-bdf0-2585e15ef5f4",
+  "activeVersionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b",
   "connections": {
     "AI Agent - QCM builder": {
       "main": [
@@ -482,7 +521,13 @@
     },
     "HTTP Request3 set Failed": {
       "main": [
-        []
+        [
+          {
+            "index": 0,
+            "node": "Respond not vectorized",
+            "type": "main"
+          }
+        ]
       ]
     },
     "Mistral Cloud Chat Model": {
@@ -800,15 +845,16 @@
     {
       "id": "8f0cae60-6089-4769-ac94-c7782d2e7860",
       "name": "HTTP Request2 set vectorized",
+      "onError": "continueRegularOutput",
       "parameters": {
         "headerParameters": {
           "parameters": [
             {
-              "name": "Content-Type ",
+              "name": "Content-Type",
               "value": "application/json"
             },
             {
-              "name": "apikey ",
+              "name": "apikey",
               "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
             },
             {
@@ -823,7 +869,7 @@
         "sendBody": true,
         "sendHeaders": true,
         "specifyBody": "json",
-        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
       },
       "position": [
         -352,
@@ -835,15 +881,16 @@
     {
       "id": "11cd7da5-9fe5-4dcf-96ad-591c6c87fc13",
       "name": "HTTP Request3 set Failed",
+      "onError": "continueRegularOutput",
       "parameters": {
         "headerParameters": {
           "parameters": [
             {
-              "name": "Content-Type ",
+              "name": "Content-Type",
               "value": "application/json"
             },
             {
-              "name": "apikey ",
+              "name": "apikey",
               "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
             },
             {
@@ -858,7 +905,7 @@
         "sendBody": true,
         "sendHeaders": true,
         "specifyBody": "json",
-        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
       },
       "position": [
         -352,
@@ -866,11 +913,47 @@
       ],
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3
+    },
+    {
+      "id": "c6b1f738-fb2c-4f88-a383-db6519558919",
+      "name": "Respond not vectorized",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fcee0ea-ce1b-4554-8096-82821c4620d5",
+              "name": "ok",
+              "type": "boolean",
+              "value": false
+            },
+            {
+              "id": "df97b801-ea86-4770-93cf-78250aa1c89a",
+              "name": "reason",
+              "type": "string",
+              "value": "not_vectorized"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        -112,
+        128
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
     }
   ],
   "pinData": {},
   "settings": {
-    "executionOrder": "v1"
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
   },
   "shared": [
     {
@@ -925,7 +1008,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-06-29T19:49:34.105Z",
-  "versionCounter": 74,
-  "versionId": "9e7a44f9-9a1a-4381-bdf0-2585e15ef5f4"
+  "updatedAt": "2026-12-07T19:54:56.357Z",
+  "versionCounter": 78,
+  "versionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b"
 }

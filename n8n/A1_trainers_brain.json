@@ -519,7 +519,7 @@
         ]
       }
     },
-    "createdAt": "2026-06-16T11:15:34.370Z",
+    "createdAt": "2026-12-07T19:54:55.080Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -2150,15 +2150,16 @@
       {
         "id": "e0fce64d-0302-47b3-8f06-5511f07e46bf",
         "name": "HTTP Request2 set vectorized",
+        "onError": "continueRegularOutput",
         "parameters": {
           "headerParameters": {
             "parameters": [
               {
-                "name": "Content-Type ",
+                "name": "Content-Type",
                 "value": "application/json"
               },
               {
-                "name": "apikey ",
+                "name": "apikey",
                 "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
               },
               {
@@ -2173,7 +2174,7 @@
           "sendBody": true,
           "sendHeaders": true,
           "specifyBody": "json",
-          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
         },
         "position": [
           9376,
@@ -2185,15 +2186,16 @@
       {
         "id": "e7314b75-9332-4a17-b0ce-7d1e3ffe75aa",
         "name": "HTTP Request3 set Failed",
+        "onError": "continueRegularOutput",
         "parameters": {
           "headerParameters": {
             "parameters": [
               {
-                "name": "Content-Type ",
+                "name": "Content-Type",
                 "value": "application/json"
               },
               {
-                "name": "apikey ",
+                "name": "apikey",
                 "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
               },
               {
@@ -2208,7 +2210,7 @@
           "sendBody": true,
           "sendHeaders": true,
           "specifyBody": "json",
-          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
         },
         "position": [
           9376,
@@ -2218,11 +2220,11 @@
         "typeVersion": 4.3
       }
     ],
-    "updatedAt": "2026-06-16T11:15:34.370Z",
-    "versionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32",
+    "updatedAt": "2026-12-07T19:54:55.080Z",
+    "versionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6",
     "workflowId": "5kapoWXtMBNfuxwa"
   },
-  "activeVersionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32",
+  "activeVersionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6",
   "connections": {
     "AI Agent": {
       "main": [
@@ -4376,15 +4378,16 @@
     {
       "id": "e0fce64d-0302-47b3-8f06-5511f07e46bf",
       "name": "HTTP Request2 set vectorized",
+      "onError": "continueRegularOutput",
       "parameters": {
         "headerParameters": {
           "parameters": [
             {
-              "name": "Content-Type ",
+              "name": "Content-Type",
               "value": "application/json"
             },
             {
-              "name": "apikey ",
+              "name": "apikey",
               "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
             },
             {
@@ -4399,7 +4402,7 @@
         "sendBody": true,
         "sendHeaders": true,
         "specifyBody": "json",
-        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
       },
       "position": [
         9376,
@@ -4411,15 +4414,16 @@
     {
       "id": "e7314b75-9332-4a17-b0ce-7d1e3ffe75aa",
       "name": "HTTP Request3 set Failed",
+      "onError": "continueRegularOutput",
       "parameters": {
         "headerParameters": {
           "parameters": [
             {
-              "name": "Content-Type ",
+              "name": "Content-Type",
               "value": "application/json"
             },
             {
-              "name": "apikey ",
+              "name": "apikey",
               "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
             },
             {
@@ -4434,7 +4438,7 @@
         "sendBody": true,
         "sendHeaders": true,
         "specifyBody": "json",
-        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
       },
       "position": [
         9376,
@@ -4446,7 +4450,12 @@
   ],
   "pinData": {},
   "settings": {
-    "executionOrder": "v1"
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
   },
   "shared": [
     {
@@ -4501,7 +4510,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-06-16T11:15:34.368Z",
-  "versionCounter": 116,
-  "versionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32"
+  "updatedAt": "2026-12-07T19:54:55.078Z",
+  "versionCounter": 120,
+  "versionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6"
 }
