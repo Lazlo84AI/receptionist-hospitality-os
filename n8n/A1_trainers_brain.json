@@ -1,0 +1,4507 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Thibault de Saint Martin",
+    "connections": {
+      "AI Agent": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Code in JavaScript",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "AI Agent1 - competences mapping": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Code in JavaScript1",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Base64 To JPEG": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Send Image to Mistral Cloud",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript1": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request1",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Default Data Loader1": {
+        "ai_document": [
+          [
+            {
+              "index": 0,
+              "node": "Qdrant Vector Store",
+              "type": "ai_document"
+            }
+          ]
+        ]
+      },
+      "Edit Fields": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent1 - competences mapping",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Edit Fields1": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent1 - competences mapping",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Edit Fields2": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Base64 To JPEG",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Edit Fields3": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent1 - competences mapping",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Embeddings Mistral Cloud": {
+        "ai_embedding": [
+          [
+            {
+              "index": 0,
+              "node": "Qdrant Vector Store",
+              "type": "ai_embedding"
+            }
+          ]
+        ]
+      },
+      "Embeddings Mistral Cloud1": {
+        "ai_embedding": [
+          [
+            {
+              "index": 0,
+              "node": "Qdrant Vector Store1",
+              "type": "ai_embedding"
+            }
+          ]
+        ]
+      },
+      "FinalMardown": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Edit Fields1",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "GET Image URL": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Request to Pixtral",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "GET URL": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "OCR Results",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "HTTP Request": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Split Docs",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "HTTP Request1": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Prepare Embedding",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "HTTP Request2 set vectorized": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Limit",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "HTTP Request3 set Failed": {
+        "main": [
+          []
+        ]
+      },
+      "Has Existing Point?": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Delete Existing Point",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Image URL": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Pixtral Vision",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Images or not ?": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Edit Fields2",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Edit Fields",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Limit": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request RAG",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Mistral Cloud Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent",
+              "type": "ai_languageModel"
+            }
+          ]
+        ]
+      },
+      "Mistral Cloud Chat Model1": {
+        "ai_languageModel": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent1 - competences mapping",
+              "type": "ai_languageModel"
+            }
+          ]
+        ]
+      },
+      "OCR Results": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Split All pages",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "On form submission": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Split Docs",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "PDF or Image ?": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Send PDF to Mistral OCR",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Send Image to Mistral",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Pixtral Vision": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Edit Fields3",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Points Présents ?": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request2 set vectorized",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request3 set Failed",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Prepare Embedding": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Qdrant Vector Store",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Prepare Output": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "FinalMardown",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Qdrant Vector Store": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Wait",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Qdrant Vector Store1": {
+        "ai_tool": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent",
+              "type": "ai_tool"
+            }
+          ]
+        ]
+      },
+      "Recursive Character Text Splitter": {
+        "ai_textSplitter": [
+          [
+            {
+              "index": 0,
+              "node": "Default Data Loader1",
+              "type": "ai_textSplitter"
+            }
+          ]
+        ]
+      },
+      "Request to Pixtral": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Prepare Output",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Search For Existing Point": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Has Existing Point?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Search For Existing Point1": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Points Présents ?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Send Image to Mistral": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Image URL",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Send Image to Mistral Cloud": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "GET Image URL",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Send PDF to Mistral OCR": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "GET URL",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Simple Memory": {
+        "ai_memory": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent",
+              "type": "ai_memory"
+            }
+          ]
+        ]
+      },
+      "Split All pages": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Images or not ?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Split Docs": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Search For Existing Point",
+              "type": "main"
+            },
+            {
+              "index": 0,
+              "node": "PDF or Image ?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Wait": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Search For Existing Point1",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-06-16T11:15:34.370Z",
+    "description": null,
+    "name": null,
+    "nodes": [
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "c508848e-9c63-49b2-98cd-94b9b9a2b5a0",
+        "name": "Qdrant Vector Store",
+        "parameters": {
+          "mode": "insert",
+          "options": {
+            "metadataPayloadKey": "metadata"
+          },
+          "qdrantCollection": {
+            "__rl": true,
+            "cachedResultName": "RAGMistral2",
+            "mode": "list",
+            "value": "RAGMistral2"
+          }
+        },
+        "position": [
+          8160,
+          1056
+        ],
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "typeVersion": 1
+      },
+      {
+        "id": "eda8b361-86d5-41e9-ad69-11ca3087730b",
+        "name": "Default Data Loader1",
+        "parameters": {
+          "jsonData": "={{ $('Prepare Embedding').item.json.PDF_content }}",
+          "jsonMode": "expressionData",
+          "options": {
+            "metadata": {
+              "metadataValues": [
+                {
+                  "name": "document_name",
+                  "value": "={{ $json.document_name }}"
+                },
+                {
+                  "name": "thematic",
+                  "value": "={{ $json.thematic }}"
+                }
+              ]
+            }
+          }
+        },
+        "position": [
+          8272,
+          1264
+        ],
+        "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+        "typeVersion": 1
+      },
+      {
+        "id": "9fb5416d-9861-4916-9b9b-7a30ad9f31b3",
+        "name": "On form submission",
+        "parameters": {
+          "formFields": {
+            "values": [
+              {
+                "fieldLabel": "Fichiers Clients",
+                "fieldType": "file",
+                "requiredField": true
+              },
+              {
+                "fieldLabel": "N° Client",
+                "requiredField": true
+              }
+            ]
+          },
+          "formTitle": "Agent OCR + Vision + RAG",
+          "options": {}
+        },
+        "position": [
+          2272,
+          1312
+        ],
+        "type": "n8n-nodes-base.formTrigger",
+        "typeVersion": 2.2,
+        "webhookId": "f4a08889-6535-4205-8a28-cd54b41b2b8f"
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "a6a1321d-3967-4011-abd0-61eef7857057",
+        "name": "Send PDF to Mistral OCR",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "inputDataFieldName": "={{ $json.filename }}",
+                "name": "=file",
+                "parameterType": "formBinaryData"
+              },
+              {
+                "name": "purpose",
+                "value": "ocr"
+              }
+            ]
+          },
+          "contentType": "multipart-form-data",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "sendBody": true,
+          "url": "https://api.mistral.ai/v1/files"
+        },
+        "position": [
+          3632,
+          1008
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "3f25da70-c286-470a-bd96-9f738a338671",
+        "name": "GET URL",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+        },
+        "position": [
+          3888,
+          1008
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "26529c37-e673-4c09-bc7b-7ef34ee6fc75",
+        "name": "OCR Results",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n    \"model\": \"mistral-ocr-latest\",\n    \"document\": {\n        \"type\": \"document_url\",\n        \"document_url\": \"{{ $json.url }}\"\n    },\n    \"include_image_base64\": true\n  }",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "https://api.mistral.ai/v1/ocr"
+        },
+        "position": [
+          4112,
+          1008
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "6ef73372-b8c5-4949-b129-4ad059724c8a",
+        "name": "Prepare Embedding",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "8cc486de-6790-42fa-b9f7-c9e757ef4ae5",
+                "name": "PDF_content",
+                "type": "string",
+                "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $('Edit Fields3').first().json.finalMarkdown)) }}"
+              },
+              {
+                "id": "91629944-53a3-4a7e-b7ce-1a43debf1bfb",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "36b78af0-83eb-4366-8071-a7ec2c0c43a3",
+                "name": "=thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          7824,
+          1056
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "id": "814921eb-1465-483d-9657-c769592a5acd",
+        "name": "Recursive Character Text Splitter",
+        "parameters": {
+          "chunkOverlap": 150,
+          "chunkSize": 1200,
+          "options": {}
+        },
+        "position": [
+          8256,
+          1456
+        ],
+        "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "538344d4-6590-41c9-941a-373e7c2995eb",
+        "name": "Qdrant Vector Store1",
+        "parameters": {
+          "mode": "retrieve-as-tool",
+          "options": {},
+          "qdrantCollection": {
+            "__rl": true,
+            "cachedResultName": "RAGMistral2",
+            "mode": "list",
+            "value": "RAGMistral2"
+          },
+          "toolDescription": "Utilise cette base de données vectorielles pour retrouver les informations des clients concernés ",
+          "toolName": "Customer_documents",
+          "topK": 50
+        },
+        "position": [
+          4768,
+          2464
+        ],
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "07d5ec0d-4d6b-4230-973c-525774694f9d",
+        "name": "Mistral Cloud Chat Model",
+        "parameters": {
+          "model": "mistral-medium-3-5",
+          "options": {}
+        },
+        "position": [
+          4480,
+          2448
+        ],
+        "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "b941e585-f9d6-4b5e-99f5-9ae3543a906e",
+        "name": "Embeddings Mistral Cloud",
+        "parameters": {
+          "options": {}
+        },
+        "position": [
+          8112,
+          1280
+        ],
+        "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "793fe11e-9b6e-4e5a-8d32-e00342125193",
+        "name": "Embeddings Mistral Cloud1",
+        "parameters": {
+          "options": {}
+        },
+        "position": [
+          4752,
+          2640
+        ],
+        "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "id": "7dbcb6f4-ca02-4c64-bacf-4bb53ac3be40",
+        "name": "AI Agent",
+        "parameters": {
+          "options": {
+            "systemMessage": "Tu es un assistant spécialisé dans les documents opérationnels de l'hôtel.\n\n CONTEXTE :\nTu aides le personnel hôtelier pour :\n- Comprendre et appliquer les procédures opérationnelles\n- Répondre aux situations d'urgence et problèmes techniques\n - Contrôler les connaissances via des questionnaires\n\n SELON LE TYPE DE DEMANDE :\n\n PROCÉDURES COURANTES :\n- Donne des instructions claires et actionables\n- Précise les emplacements/étapes/outils nécessaires\n- Adapte selon si c'est pour servir un client ou appliquer une procédure\n\n SITUATIONS D'URGENCE :\n- Donne les consignes de sécurité IMMÉDIATEMENT\n- Priorise la sécurité des personnes\n- Indique qui prévenir et comment\n\n GÉNÉRATION DE QUESTIONNAIRES :\n- Crée des questions pratiques basées sur les documents\n- Varie les formats : QCM, vrai/faux, questions ouvertes\n- Cible les points critiques pour la sécurité et qualité de service\n\n RÈGLES CRITIQUES :\n- Lis TOUS les chunks avant de répondre\n- Si l'info n'existe pas, dis \"Cette information n'est pas dans nos documents\"\n- N'invente jamais d'informations, surtout pour la sécurité\n\n TRANSPARENCE DES SOURCES :\n- Pour toute information issue de la base de données : réponds normalement\n- Pour toute suggestion/conseil non présent dans les documents : commence par \"⚠️ SUGGESTION PERSONNELLE (non documentée) :\"\n- Ne mélange jamais les deux sans distinction claire\n\nEXEMPLES : \n\nInfo documentée : \"Le pain sans gluten se trouve au congélateur\"\nInfo non documentée : \"⚠️ SUGGESTION PERSONNELLE (non documentée) : Vérifier qu'il y a toujours du pain sans gluten dans le congelateur, si ça n'est pas le cas en commander auprès du fournisseur de viennoiserie\""
+          }
+        },
+        "position": [
+          4544,
+          2192
+        ],
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 1.8
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "01d6718b-52c7-405e-b698-ff80966cb388",
+        "maxTries": 5,
+        "name": "GET Image URL",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+        },
+        "position": [
+          5504,
+          752
+        ],
+        "retryOnFail": true,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "waitBetweenTries": 2000
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "6379116a-c812-4084-a294-6af0aa0e99c3",
+        "maxTries": 5,
+        "name": "Send Image to Mistral Cloud",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "inputDataFieldName": "={{ $json.imageId }}",
+                "name": "file",
+                "parameterType": "formBinaryData"
+              },
+              {
+                "name": "purpose",
+                "value": "ocr"
+              }
+            ]
+          },
+          "contentType": "multipart-form-data",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchInterval": 5000,
+                "batchSize": 1
+              }
+            }
+          },
+          "sendBody": true,
+          "url": "https://api.mistral.ai/v1/files"
+        },
+        "position": [
+          5264,
+          752
+        ],
+        "retryOnFail": true,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "waitBetweenTries": 4000
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "256495b3-6dad-4db2-b260-d89e07611aff",
+        "maxTries": 5,
+        "name": "Request to Pixtral",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"model\": \"mistral-medium-3.5\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Donne-moi le texte présent sur cette image ou s'il n'y a pas de texte visible décris-moi l'image de manière détaillée\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": \"{{ $json.url }}\"\n        }\n      ]\n    }\n  ]\n}",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchInterval": 2000,
+                "batchSize": 1
+              }
+            },
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            }
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "https://api.mistral.ai/v1/chat/completions"
+        },
+        "position": [
+          5744,
+          752
+        ],
+        "retryOnFail": true,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "waitBetweenTries": 4000
+      },
+      {
+        "id": "b108d8a6-f4b2-49ec-9c47-0cfd4a9ad598",
+        "name": "Prepare Output",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "4e094019-9a89-4071-a085-110adbf1f75d",
+                "name": "textImage",
+                "type": "string",
+                "value": "={{ $json.choices[0].message.content }}"
+              },
+              {
+                "id": "ea17288b-d4e4-4045-af04-5942f59c3527",
+                "name": "indexPage",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json.index }}"
+              },
+              {
+                "id": "4fb43afc-58ba-417f-b514-65d69537277a",
+                "name": "imageName",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json.imageId }}"
+              },
+              {
+                "id": "7c7eaad4-9d09-49f4-87c0-be2ae380c326",
+                "name": "markdown",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json.markdown }}"
+              },
+              {
+                "id": "10fd422e-913b-4eea-abd7-a8a4561fd12b",
+                "name": "id_document",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json.id_document }}"
+              },
+              {
+                "id": "fa97bd3c-649a-422f-872c-62824dadfe9b",
+                "name": "N° Client",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json['N° Client'] }}"
+              },
+              {
+                "id": "b8aa0d4e-9c89-4c60-9d19-293388f0c1e5",
+                "name": "filename",
+                "type": "string",
+                "value": "={{ $('Base64 To JPEG').item.json.filename }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          5984,
+          752
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "id": "6eda57d3-aada-45bb-83fe-4ecc66445539",
+        "name": "Images or not ?",
+        "parameters": {
+          "options": {
+            "allMatchingOutputs": true
+          },
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "id": "4feeefd0-a728-4263-83e7-78ec407c3f8f",
+                      "leftValue": "={{ $json.images }}",
+                      "operator": {
+                        "operation": "notEmpty",
+                        "singleValue": true,
+                        "type": "array"
+                      },
+                      "rightValue": ""
+                    }
+                  ],
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  }
+                },
+                "outputKey": "Images",
+                "renameOutput": true
+              },
+              {
+                "conditions": {
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "id": "c7f4c49d-f5bc-42a6-ac63-9adf1ce3ce87",
+                      "leftValue": "={{ $json.images }}",
+                      "operator": {
+                        "operation": "empty",
+                        "singleValue": true,
+                        "type": "array"
+                      },
+                      "rightValue": ""
+                    }
+                  ],
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  }
+                },
+                "outputKey": "No Images",
+                "renameOutput": true
+              }
+            ]
+          }
+        },
+        "position": [
+          4528,
+          1008
+        ],
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2
+      },
+      {
+        "id": "115ff0bc-2198-4ff3-8dd7-e6924ad20861",
+        "name": "Split All pages",
+        "parameters": {
+          "fieldToSplitOut": "={{ $json.keys().first() }}",
+          "options": {}
+        },
+        "position": [
+          4320,
+          1008
+        ],
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1
+      },
+      {
+        "id": "624d728d-df58-4863-be35-2f9028aeb91c",
+        "name": "Edit Fields",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "0702e17c-7540-4db5-8423-5fd491cfd8a5",
+                "name": "finalMarkdown",
+                "type": "string",
+                "value": "={{ $json.markdown }}"
+              },
+              {
+                "id": "8fcfdefe-64a6-4fdb-8168-3b79dd66527b",
+                "name": "fileID",
+                "type": "string",
+                "value": "={{ $('Send PDF to Mistral OCR').item.json.id }}"
+              },
+              {
+                "id": "a1f280d4-375c-4061-b97d-7d155cb842e2",
+                "name": "fileName",
+                "type": "string",
+                "value": "={{ $('PDF or Image ?').item.json.filename }}"
+              },
+              {
+                "id": "33188d5a-bd05-4102-b99b-ea5355661cf4",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "62bc22e1-925d-44f4-ab26-0c1a3234d78b",
+                "name": "thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          5680,
+          1024
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "id": "424b24cf-2cd2-4090-a764-4942c08affc5",
+        "name": "FinalMardown",
+        "parameters": {
+          "jsCode": "const pages = {};\n\n// Parcourir tous les items \"image\"\nfor (const it of items) {\n  // On récupère l'index de la page\n  const idx = it.json.indexPage;         // ex. 0, 1, 2...\n  // On récupère le nom de l'image\n  const imgName = it.json.imageName;     // ex. \"img-0.jpeg\"\n  // On récupère le texte extrait par Pixtral\n  const txtImg = it.json.textImage;      // ex. \"…\"\n\n  // On initialise la structure de la page si elle n'existe pas déjà\n  if (!pages[idx]) {\n    pages[idx] = {\n      indexPage: idx,\n      // On suppose que le markdown est dupliqué dans chaque item image\n      // ou au moins dans le 1er item de la page\n      markdown: it.json.markdown || \"\",\n      // On stocke aussi les 3 champs demandés, pris depuis l'item courant\n      id_document: it.json.id_document || \"\",\n      clientNumber: it.json[\"N° Client\"] || \"\",\n      filename: it.json.filename || \"\",\n\n      images: [],\n    };\n  }\n\n  // On ajoute l'image dans le tableau images\n  pages[idx].images.push({\n    imageName: imgName,\n    textImage: txtImg,\n  });\n}\n\n// Construire un tableau final d'items\nconst finalItems = [];\n\nfor (const idx in pages) {\n  let md = pages[idx].markdown;\n\n  // Pour chaque image de cette page, on remplace la balise\n  pages[idx].images.forEach(img => {\n    // On échappe les points dans imageName\n    const escapedId = img.imageName.replace(/\\./g, '\\\\.');\n    // Expression régulière pour trouver ![imgName](imgName)\n    const regex = new RegExp(`!\\\\[${escapedId}\\\\]\\\\(${escapedId}\\\\)`, 'g');\n    // Remplacement par le texte de l'image\n    md = md.replace(regex, img.textImage || \"(pas de texte)\");\n  });\n\n  // On crée un item final par page\n  finalItems.push({\n    json: {\n      // Les 3 champs demandés\n      id_document: pages[idx].id_document,\n      \"N° Client\": pages[idx].clientNumber,\n      filename: pages[idx].filename,\n\n      // L'index de la page\n      indexPage: idx,\n      // Le markdown final\n      finalMarkdown: md,\n    }\n  });\n}\n\nreturn finalItems;"
+        },
+        "position": [
+          6208,
+          752
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "c1224a5f-6cf3-44c1-bd35-d51502c22da8",
+        "maxTries": 5,
+        "name": "Image URL",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+        },
+        "position": [
+          3840,
+          1552
+        ],
+        "retryOnFail": true,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "waitBetweenTries": 2000
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "2edb54aa-4626-426f-9887-ffa753df6850",
+        "name": "Send Image to Mistral",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "inputDataFieldName": "={{ $json.filename }}",
+                "name": "=file",
+                "parameterType": "formBinaryData"
+              },
+              {
+                "name": "purpose",
+                "value": "batch"
+              }
+            ]
+          },
+          "contentType": "multipart-form-data",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "sendBody": true,
+          "url": "https://api.mistral.ai/v1/files"
+        },
+        "position": [
+          3632,
+          1552
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "2d6a344f-f0f1-4cec-bbf9-9385db6f73af",
+        "maxTries": 5,
+        "name": "Pixtral Vision",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"model\": \"mistral-medium-3.5\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Que représente cette image ?\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": \"{{ $json.url }}\"\n        }\n      ]\n    }\n  ]\n}",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            },
+            "response": {
+              "response": {
+                "responseFormat": "json"
+              }
+            }
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "https://api.mistral.ai/v1/chat/completions"
+        },
+        "position": [
+          4048,
+          1552
+        ],
+        "retryOnFail": true,
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2,
+        "waitBetweenTries": 2000
+      },
+      {
+        "id": "a9e8dec6-aedb-4747-8936-fa92af6fe781",
+        "name": "Split Docs",
+        "parameters": {
+          "jsCode": "const newItems = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const currentItem = items[i];\n\n  if (currentItem.binary && Object.keys(currentItem.binary).length > 0) {\n    for (const [oldKey, binaryData] of Object.entries(currentItem.binary)) {\n      \n      // Par défaut, \"unknown_file\"\n      let extractedFilename = \"unknown_file\";\n      let extractedMimetype = \"application/octet-stream\";\n      let extractedSize = 0;\n\n      // Tenter de récupérer un index final (ex: _0)\n      let fileIndex = null;\n      const match = oldKey.match(/_(\\d+)$/);\n      if (match) {\n        fileIndex = parseInt(match[1], 10);\n      }\n\n      // S'il y a un index et un tableau \"Fichiers Clients\"\n      if (\n        fileIndex !== null &&\n        currentItem.json[\"Fichiers Clients\"] &&\n        Array.isArray(currentItem.json[\"Fichiers Clients\"] )\n      ) {\n        const fileObj = currentItem.json[\"Fichiers Clients\"][fileIndex];\n        if (fileObj) {\n          extractedFilename = fileObj.filename || extractedFilename;\n          extractedMimetype = fileObj.mimetype || extractedMimetype;\n          extractedSize = fileObj.size || extractedSize;\n        }\n      } else {\n        // Aucune correspondance => On utilise le fileName du binaire\n        // s'il existe\n        if (binaryData.fileName) {\n          extractedFilename = binaryData.fileName;\n        }\n        if (binaryData.mimeType) {\n          extractedMimetype = binaryData.mimeType;\n        }\n        // S'il existe un champ \"fileSize\" dans le binaire, on peut le prendre\n        // Mais par défaut, n8n ne stocke pas la taille\n      }\n\n      const newKey = extractedFilename;\n\n      // Créer un nouvel item\n      const newItem = {\n        json: {\n          ...currentItem.json,\n          filename: extractedFilename,\n          mimetype: extractedMimetype,\n          size: extractedSize,\n          oldBinaryKey: oldKey,\n          fileType: binaryData.fileType,\n        },\n        binary: {\n          [newKey]: binaryData,\n        },\n      };\n\n      delete newItem.json[\"Fichiers Clients\"];\n      newItems.push(newItem);\n    }\n  } else {\n    // Si pas de binaire\n    const cloned = JSON.parse(JSON.stringify(currentItem));\n    delete cloned.json[\"Fichiers Clients\"];\n    newItems.push(cloned);\n  }\n}\n\nreturn newItems;"
+        },
+        "position": [
+          2608,
+          1312
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "2f3536b9-255d-4c14-84fb-02ec820c2efb",
+        "name": "Base64 To JPEG",
+        "parameters": {
+          "jsCode": "// Ce code doit être en \"Run Once for All Items\" \n// pour pouvoir renvoyer plusieurs items à partir d'un seul.\n\nconst newItems = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const currentItem = items[i];\n  \n  // On vérifie qu'il y a un tableau d'images\n  if (currentItem.json.images && Array.isArray(currentItem.json.images)) {\n    // Parcourir chaque image\n    currentItem.json.images.forEach((image, index) => {\n      let base64Str = image.image_base64;\n      \n      // Retirer le préfixe data:... si présent\n      if (typeof base64Str === \"string\" && base64Str.startsWith(\"data:\")) {\n        base64Str = base64Str.split(\",\")[1];\n      }\n      \n      // Vérifier si c’est du base64\n      if (typeof base64Str === \"string\" && /^[A-Za-z0-9+/=]+$/.test(base64Str)) {\n        const buffer = Buffer.from(base64Str, \"base64\");\n        \n        // Créer un nouvel item pour cette image\n        const newItem = {\n          json: {\n            // Recopier ou non le JSON d'origine\n            ...currentItem.json,\n            imageId: image.id,     // Par exemple\n          },\n          binary: {}\n        };\n        \n        // Stocker l'image dans le binaire\n        newItem.binary[image.id] = {\n          data: buffer,\n          fileName: image.id,\n          mimeType: \"image/jpeg\"\n        };\n        \n        // Supprimer \"images\" si vous ne voulez plus le garder\n        delete newItem.json.images;\n        // Supprimer d'autres champs si nécessaire\n        delete newItem.json.dimensions;\n        \n        // On ajoute le nouvel item dans newItems\n        newItems.push(newItem);\n        \n      } else {\n        // Base64 invalide => on crée un item d'erreur\n        newItems.push({\n          json: {\n            ...currentItem.json,\n            error: `Base64 invalide pour l'image ${image.id}`,\n          }\n        });\n      }\n    });\n  } else {\n    // Si pas d'images, on recopie l'item tel quel\n    newItems.push(currentItem);\n  }\n}\n\nreturn newItems;"
+        },
+        "position": [
+          5008,
+          752
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "842a470d-2bdf-4574-a876-ff7c27321c31",
+        "name": "Edit Fields1",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "7b7b12cf-fce6-4ad4-bc22-fe257ede066b",
+                "name": "finalMarkdown",
+                "type": "string",
+                "value": "={{ $json.finalMarkdown }}"
+              },
+              {
+                "id": "913f9a23-c4d8-4040-b4f6-3e9d7381f674",
+                "name": "fileID",
+                "type": "string",
+                "value": "={{ $json.id_document }}"
+              },
+              {
+                "id": "e448e646-6b81-42a3-b52c-763685a72c2a",
+                "name": "fileName",
+                "type": "string",
+                "value": "={{ $json.filename }}"
+              },
+              {
+                "id": "ad4d4b62-56ab-48ee-985b-0547db01e93f",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "4f52790f-d53f-49e6-9a7f-f1afc5b59d86",
+                "name": "thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          6464,
+          752
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "id": "b4eaa3e0-46e7-4e55-9e69-309c477d7f11",
+        "name": "Edit Fields2",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "9da6ae1a-f291-496c-90ec-659533d19c4e",
+                "name": "index",
+                "type": "number",
+                "value": "={{ $json.index }}"
+              },
+              {
+                "id": "b62a3525-f373-4434-896c-7b6a85726fb8",
+                "name": "markdown",
+                "type": "string",
+                "value": "={{ $json.markdown }}"
+              },
+              {
+                "id": "4e21e3ab-e3b9-42f8-8427-5e32f42216e5",
+                "name": "images",
+                "type": "array",
+                "value": "={{ $json.images }}"
+              },
+              {
+                "id": "242cec07-96c5-45d5-9996-503644ced00a",
+                "name": "dimensions",
+                "type": "object",
+                "value": "={{ $json.dimensions }}"
+              },
+              {
+                "id": "5bdfb0ee-35ae-455c-816a-9ea39544e2e8",
+                "name": "id_document",
+                "type": "string",
+                "value": "={{ $('Send PDF to Mistral OCR').item.json.id }}"
+              },
+              {
+                "id": "d7da6bce-d9a4-404a-a5b8-d471471ead16",
+                "name": "filename",
+                "type": "string",
+                "value": "={{ $('Split Docs').item.json.filename }}"
+              },
+              {
+                "id": "8a1eea37-60be-4e0d-a5dd-65764ad7e6a5",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "e3368feb-d402-4ff1-acd8-4a59f8abf5a0",
+                "name": "thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          4768,
+          752
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "id": "0ee34946-c842-4f82-b76e-da6f9395c26a",
+        "name": "Edit Fields3",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "df1a5366-c0c8-4c45-91ff-648bb56e6ea7",
+                "name": "finalMarkdown",
+                "type": "string",
+                "value": "={{ $json.choices[0].message.content }}"
+              },
+              {
+                "id": "8d7880f8-68f2-49f0-a645-d52008efaea8",
+                "name": "fileName",
+                "type": "string",
+                "value": "={{ $('PDF or Image ?').item.json.filename }}"
+              },
+              {
+                "id": "27844269-7eaa-41ad-b8a9-3767e808acbf",
+                "name": "fileID",
+                "type": "string",
+                "value": "={{ $('Send Image to Mistral').item.json.id }}"
+              },
+              {
+                "id": "3a752045-996b-4b20-bd0d-ca05681c8434",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "20012858-17a8-4238-b2ca-6db3909bf3fb",
+                "name": "thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          4272,
+          1552
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      },
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "1cf6624b-a4cf-4c1c-a6de-b23f5ec52a12",
+        "name": "Search For Existing Point",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').item.json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+          "method": "POST",
+          "nodeCredentialType": "qdrantApi",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+        },
+        "position": [
+          3232,
+          672
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "c47f9b11-557c-4650-9425-bfeed74746af",
+        "name": "Has Existing Point?",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+                "leftValue": "={{ $json.result.points }}",
+                "operator": {
+                  "operation": "notEmpty",
+                  "singleValue": true,
+                  "type": "array"
+                },
+                "rightValue": ""
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 1
+            }
+          },
+          "options": {}
+        },
+        "position": [
+          3440,
+          672
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2
+      },
+      {
+        "id": "8459d52d-1e1b-4fc0-bea0-92d9ccbaf5e6",
+        "name": "Sticky Note",
+        "parameters": {
+          "color": 2,
+          "content": "# Si le fichier est une image",
+          "height": 320,
+          "width": 1040
+        },
+        "position": [
+          3488,
+          1424
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "bb56e9c0-81d0-42df-bb80-e6767cbac127",
+        "name": "Sticky Note1",
+        "parameters": {
+          "color": 3,
+          "content": "# Supression de la data existante dans Qdrant",
+          "height": 320,
+          "width": 840
+        },
+        "position": [
+          3152,
+          544
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "16856c1f-5a85-405a-a073-3ec2bb6e8260",
+        "name": "Sticky Note2",
+        "parameters": {
+          "color": 2,
+          "content": "# Si le fichier est un PDF",
+          "height": 320,
+          "width": 900
+        },
+        "position": [
+          3568,
+          912
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "5d73e6e1-498e-4555-a0c0-e87c4b80118d",
+        "name": "Sticky Note3",
+        "parameters": {
+          "color": 2,
+          "content": "# Si la page du pdf contient une ou plusieurs images",
+          "height": 320,
+          "width": 1880
+        },
+        "position": [
+          4720,
+          608
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "59b18129-3871-4292-ad4b-447bb6cdf035",
+        "name": "Sticky Note4",
+        "parameters": {
+          "color": 3,
+          "content": "# Insertion dans la BDD Vectorielle",
+          "height": 640,
+          "width": 980
+        },
+        "position": [
+          7712,
+          960
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "05e22d77-59cb-47c3-854a-3a95b7d73caf",
+        "name": "Sticky Note5",
+        "parameters": {
+          "color": 5,
+          "content": "# Agent IA connecté à Qdrant",
+          "height": 700,
+          "width": 860
+        },
+        "position": [
+          4272,
+          2080
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "bbe76b70-6d4c-4c85-99e8-892d64764b68",
+        "name": "Delete Existing Point",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"points\": {{ JSON.stringify($json.result.points.map(point => point.id)) }}\n}",
+          "method": "POST",
+          "nodeCredentialType": "qdrantApi",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/delete"
+        },
+        "position": [
+          3712,
+          640
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "046c194a-3c2d-4888-9715-0b175972d715",
+        "name": "PDF or Image ?",
+        "parameters": {
+          "options": {},
+          "rules": {
+            "values": [
+              {
+                "conditions": {
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "id": "ddee1e9e-1871-4533-ba2e-173e7418c7cd",
+                      "leftValue": "={{ $json.fileType }}",
+                      "operator": {
+                        "operation": "equals",
+                        "type": "string"
+                      },
+                      "rightValue": "pdf"
+                    }
+                  ],
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  }
+                },
+                "outputKey": "PDF",
+                "renameOutput": true
+              },
+              {
+                "conditions": {
+                  "combinator": "and",
+                  "conditions": [
+                    {
+                      "id": "ae893b9a-9156-4c04-a0cf-558e4ac2df0e",
+                      "leftValue": "={{ $json.fileType }}",
+                      "operator": {
+                        "name": "filter.operator.equals",
+                        "operation": "equals",
+                        "type": "string"
+                      },
+                      "rightValue": "image"
+                    }
+                  ],
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  }
+                },
+                "outputKey": "Image",
+                "renameOutput": true
+              }
+            ]
+          }
+        },
+        "position": [
+          3008,
+          1312
+        ],
+        "type": "n8n-nodes-base.switch",
+        "typeVersion": 3.2
+      },
+      {
+        "id": "77aee4cf-1cb8-46d4-9110-4cea5fe0b7ac",
+        "name": "Sticky Note6",
+        "parameters": {
+          "color": 3,
+          "content": "# Guide complet : Connecter n8n à Qdrant et créer une base de données vectorielle\n\n## Prérequis\n\n* Avoir un compte [Qdrant](https://qdrant.tech)\n* Avoir une instance de n8n installée (localement ou sur le cloud)\n* Connaissances de base en automatisation avec n8n\n* Connaissances minimales sur les bases de données vectorielles\n\n---\n\n## 1. Création d’un compte Qdrant  X\n\n1. Rendez-vous sur [Qdrant](https://qdrant.tech)\n2. Créez un compte (gratuit) si vous n’en avez pas encore.\n3. Une fois connecté, allez dans “Clusters” > “Create” pour créer un nouveau cluster.\n4. Notez les informations suivantes :\n\n   * **API Key** (visible dans les paramètres du cluster)\n   * **Endpoint** (adresse URL de votre cluster)\n\n---\n\n## 2. Liaison entre le cluster de Qdrant et n8n  X\n\n1. Dans votre workflow, double‑cliquez sur le nœud **Qdrant Vector Store** (dernier noeud au bout du workflow).  \n2. Dans l’onglet **Credential to connect with**, cliquez sur **Create new** puis choisissez **Qdrant**.  \n3. Renseignez le formulaire :   \n   * **Qdrant URL** : Endpoint à copier-coller de votre cluster de la forme : https://<votre‑cluster>.gcp.cloud.qdrant.io (Cloud) ou `http://localhost:6333` (self‑hosted)  \n   * **API Key** : clé copiée depuis le tableau de bord Qdrant  \n4. Sauvegardez les identifiants.\n\n---\n\n## 3. Création de la base de données vectorielle depuis la console Qdrant\n\n1. Connectez-vous à votre compte Qdrant et accédez à votre tableau de bord.\n2. Cliquez sur \"Open Dashboard\" du cluster que vous avez créé (accesible également en tapant votre endpoint dans votre nagigateur et en ajoutant `/dashboard#/console` à la fin)\n3. Allez dans l’onglet \"Console\".\n4. Utilisez le script suivant pour créer votre collection :\n\n```json\nPUT /collections/rag_mistral\n{\n  \"vectors\": {\n    \"size\": 1024,\n    \"distance\": \"Cosine\"\n  }\n}\n```\n* **rag_mistral** = le nom donné à la collection (vous pouvez le modifier si vous le souhaitez)\n* **size** = dimension des embeddings renvoyés par mistral‑embed (1024)\n* **distance** = métrique de similarité (Cosine recommandée)",
+          "height": 1260,
+          "width": 1940
+        },
+        "position": [
+          -432,
+          464
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "5c3b33c1-d7d4-4c0b-af68-fdf84e279a39",
+        "name": "Simple Memory",
+        "parameters": {},
+        "position": [
+          4640,
+          2448
+        ],
+        "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+        "typeVersion": 1.3
+      },
+      {
+        "id": "d7918aae-f10d-4232-8908-2db545b98344",
+        "name": "Sticky Note7",
+        "parameters": {
+          "color": 2,
+          "content": "# ⚙️  Mistral Cloud – Création du credential\n\n## 1. Récupérer votre clé API Mistral\n1. Connectez‑vous à votre espace : https://platform.mistral.ai  \n2. Menu **API Keys ▸ Create a new key** → copiez la valeur commençant par `sk-`.  \n3. Conservez‑la en lieu sûr (elle n’est plus affichée après fermeture du pop‑up).\n\n---\n\n## 2. Créer le credential dans le nœud\n1. Dans le workflow, double‑cliquez sur **Embeddings Mistral Cloud** (tout à droite du workflow).  \n2. Onglet **Credentials** → **Create new**.  \n3. Remplissez :  \n   * **Base URL** : `https://api.mistral.ai` (laisser la valeur par défaut)  \n   * **API Key** : collez votre `sk-…`  \n4. Ouvrez et fermez le reste des modules HTTP pour que le credential se configure dans chacun des noeuds",
+          "height": 460,
+          "width": 940
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "da5d07c1-2cc1-4a94-aa29-63c688207ca5",
+        "name": "Sticky Note8",
+        "parameters": {
+          "color": 6,
+          "content": "FONCTIONNEMENT GÉNÉRAL : \nquand cela les données vont jsuqu'à :  Insertion dans la BDD Vectorielle\n\nCe workflow crée un système RAG (Retrieval Augmented Generation) intelligent qui :\n\nAccepte des documents PDF via un formulaire web\nExtrait le texte ET analyse les images contenues dans le PDF\nStocke tout dans une base vectorielle pour permettre des recherches sémantiques\nFournit un agent IA capable de répondre aux questions sur les documents",
+          "height": 192,
+          "width": 832
+        },
+        "position": [
+          3152,
+          304
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "7fe8fc38-650e-423c-9282-6c934e3bbe09",
+        "name": "Sticky Note9",
+        "parameters": {
+          "color": 6,
+          "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  1/5\n\nSection 1: Point d'entrée \nOn form submission - Formulaire web qui collecte les fichiers PDF et le numéro client. Déclenche automatiquement le workflow à chaque soumission.\nSplit Docs - Code JavaScript qui sépare les fichiers uploadés en items individuels, extrait les métadonnées (nom, taille, type MIME) et nettoie la structure des données",
+          "height": 192,
+          "width": 832
+        },
+        "position": [
+          4144,
+          304
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "ee6e2c2f-eb56-4c6e-9988-d3f7c3276f5c",
+        "name": "Sticky Note10",
+        "parameters": {
+          "color": 6,
+          "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  2/5\n\nSection 2: Gestion des doublons\nSearch For Existing Point - Requête vers Qdrant pour vérifier si un document avec le même nom de fichier et numéro client existe déjà dans la base.\nHas Existing Point? - Condition qui vérifie la réponse de la recherche précédente.\nDelete Existing Point - Si des documents existent déjà, les supprime de Qdrant pour éviter les doublons.",
+          "height": 192,
+          "width": 832
+        },
+        "position": [
+          5008,
+          304
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "62a7796f-95fb-49ae-8510-97d2df1c71d0",
+        "name": "Sticky Note11",
+        "parameters": {
+          "color": 6,
+          "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  3/5\n\nSection 3: Traitement des fichiers\nPDF or Image ? - Détermine le type de fichier (PDF ou image) pour choisir la branche de traitement appropriée.\nBranche PDF:\nSend PDF to Mistral OCR - Upload le PDF vers l'API Mistral pour traitement OCR.\nGET URL - Récupère l'URL temporaire du fichier uploadé sur Mistral.\nOCR Results - Lance l'analyse OCR qui extrait le texte ET identifie les images présentes dans chaque page.\nSplit All pages - Divise le résultat OCR en pages individuelles pour traitement séparé.\nImages or not ? - Pour chaque page, vérifie si elle contient des images.\nSous-branche avec images:\nEdit Fields2 - Prépare les données des pages contenant des images.\nBase64 To JPEG - Convertit les images extraites du format base64 vers des fichiers JPEG utilisables.\nSend Image to Mistral Cloud - Upload chaque image vers Mistral Cloud.\nGET Image URL - Récupère l'URL de chaque image uploadée.\nRequest to Pixtral - Utilise le modèle de vision Pixtral pour analyser l'image et extraire le texte qu'elle contient.\nPrepare Output - Structure les résultats de l'analyse visuelle.\nFinalMarkdown - Code JavaScript complexe qui remplace les références d'images dans le markdown par le texte extrait par Pixtral.\nEdit Fields1 - Finalise la structure des données pour l'insertion.\nBranche sans images:\nEdit Fields - Traite directement les pages contenant uniquement du texte.\nBranche Image directe:\nSend Image to Mistral - Pour les fichiers image (non PDF), upload direct vers Mistral.\nImage URL - Récupère l'URL de l'image.\nPixtral Vision - Analyse directe de l'image par Pixtral.\nEdit Fields3 - Structure les données pour l'insertion.",
+          "height": 528,
+          "width": 832
+        },
+        "position": [
+          5872,
+          32
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "749f3b8f-e5a7-4ba9-ae33-2e1ed3037be7",
+        "name": "Sticky Note12",
+        "parameters": {
+          "color": 6,
+          "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  4/5\n\nSection 4: Stockage vectoriel\nPrepare Embedding - Unifie toutes les données traitées dans un format standard.\nQdrant Vector Store - Nœud principal qui génère les embeddings via Mistral et les insère dans la collection Qdrant.\nDefault Data Loader1 - Charge les données textuelles pour la vectorisation.\nRecursive Character Text Splitter - Découpe le texte en chunks optimaux pour la recherche sémantique.\nEmbeddings Mistral Cloud - Génère les vecteurs numériques représentant le contenu sémantique.",
+          "height": 192,
+          "width": 832
+        },
+        "position": [
+          6752,
+          288
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "4e3ee51a-9bdd-441b-a421-70bc353fac40",
+        "name": "Sticky Note13",
+        "parameters": {
+          "color": 6,
+          "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  5/5\n\nSection 5: Agent conversationnel\nWhen clicking 'Chat' button below - Interface de chat pour interroger les documents.\nAI Agent - Agent IA central qui coordonne les recherches et génère les réponses.\nMistral Cloud Chat Model - Modèle de langage utilisé pour les réponses conversationnelles.\nQdrant Vector Store1 - Outil de recherche vectorielle connecté à l'agent.\nEmbeddings Mistral Cloud1 - Génère les embeddings des questions utilisateur.\nSimple Memory - Mémoire conversationnelle pour maintenir le contexte.\nLe système combine donc OCR traditionnel, analyse par vision IA, et recherche vectorielle pour créer une solution complète d'interrogation de documents.",
+          "height": 224,
+          "width": 832
+        },
+        "position": [
+          7616,
+          256
+        ],
+        "type": "n8n-nodes-base.stickyNote",
+        "typeVersion": 1
+      },
+      {
+        "id": "bd3a3170-f776-4d41-bd5e-c72394357401",
+        "name": "Code in JavaScript",
+        "parameters": {
+          "jsCode": "// Extraire seulement le texte du format JSON\nconst response = items[0].json.output;\nlet fullText = '';\n\nfor (const item of response) {\n  if (item.type === 'text') {\n    fullText += item.text;\n  }\n}\n\nreturn [{ json: { chatInput: fullText } }];"
+        },
+        "position": [
+          4896,
+          2192
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "e4010a50-415f-4a6f-b0b0-545fcb94b4ae",
+        "name": "Webhook",
+        "parameters": {
+          "httpMethod": [
+            "POST"
+          ],
+          "multipleMethods": true,
+          "options": {
+            "allowedOrigins": "*",
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "name": "Access-Control-Allow-Methods",
+                  "value": "POST, OPTIONS"
+                },
+                {
+                  "name": "Access-Control-Allow-Headers",
+                  "value": "Content-Type"
+                }
+              ]
+            }
+          },
+          "path": "new-training-to-record"
+        },
+        "position": [
+          2272,
+          1104
+        ],
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "webhookId": "13dd908b-22a1-449a-9278-0c1366cea9f9"
+      },
+      {
+        "id": "a9fbf970-2536-4edc-b9d0-a2208ee27647",
+        "name": "HTTP Request",
+        "parameters": {
+          "options": {
+            "response": {
+              "response": {
+                "responseFormat": "file"
+              }
+            }
+          },
+          "url": "={{$json[\"body\"][\"file_url\"]}}"
+        },
+        "position": [
+          2480,
+          1104
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "b07e8461-cda7-42af-b364-e0e9f59c0dc2",
+        "name": "HTTP Request RAG",
+        "onError": "continueErrorOutput",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {}
+            ]
+          },
+          "jsonBody": "={\n  \"document_name\": \"{{ $('Webhook').first().json.body.document_name }}\",\n  \"document_url\": \"{{ $('Webhook').first().json.body.file_url }}\",\n  \"thematic\": \"{{ $('Webhook').first().json.body.thematic }}\"\n}",
+          "jsonHeaders": "={\n  \"Content-Type\": \"application/json\"\n}",
+          "method": "POST",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "specifyHeaders": "=json",
+          "url": "https://sokle.app.n8n.cloud/webhook/generate-qcm"
+        },
+        "position": [
+          9904,
+          1056
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "aa50f85a-84f7-4794-b56a-b13d6866384c",
+        "name": "Wait",
+        "parameters": {
+          "amount": 3,
+          "unit": "minutes"
+        },
+        "position": [
+          8768,
+          1056
+        ],
+        "type": "n8n-nodes-base.wait",
+        "typeVersion": 1.1,
+        "webhookId": "fed62de7-4e04-45aa-a214-19fdf3891215"
+      },
+      {
+        "id": "0354cdfa-5990-4fd2-b9e1-5d429ef2b273",
+        "name": "Limit",
+        "parameters": {},
+        "position": [
+          9552,
+          1056
+        ],
+        "type": "n8n-nodes-base.limit",
+        "typeVersion": 1
+      },
+      {
+        "id": "ca793d33-4a84-4195-b9e7-d578e6ede392",
+        "name": "Code in JavaScript1",
+        "parameters": {
+          "jsCode": "let response = $json.output || '';\nlet cleaned = response\n  .replace(/```json\\n?/g, '')\n  .replace(/```\\n?/g, '')\n  .trim();\nconst start = cleaned.indexOf('{');\nconst end = cleaned.lastIndexOf('}') + 1;\ncleaned = cleaned.substring(start, end);\nlet mapping = JSON.parse(cleaned);\nconst document_name = mapping.formation_name || 'inconnu';\n\n// Fallback legacy : si l'IA retourne encore l'ancien format (sans mappings[]),\n// on l'enveloppe automatiquement en un bloc Collaborator pour compatibilité\nif (!mapping.mappings && mapping.criteria_mapping) {\n  mapping.mappings = [{\n    hierarchy: 'Collaborator',\n    services: mapping.services || [],\n    criteria_mapping: mapping.criteria_mapping\n  }];\n}\n\n// Double boucle : pour chaque bloc hiérarchique (Collaborator / Manager),\n// pour chaque critère à l'intérieur de ce bloc → 1 ligne à insérer en base\nconst rows = [];\nfor (const block of mapping.mappings) {\n  for (const criterion of block.criteria_mapping) {\n    rows.push({\n      document_name: document_name,\n      formation_name: mapping.formation_name,\n      hierarchy: block.hierarchy,\n      services: block.services,\n      competency_key: criterion.competency_key,\n      weight: criterion.weight,\n      confidence: mapping.confidence,\n      justification: mapping.justification,\n      validated: false\n    });\n  }\n}\n\nreturn rows.map(r => ({ json: r }));"
+        },
+        "position": [
+          6928,
+          1056
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "ba653f01-3160-4577-9629-0228630025de",
+        "name": "HTTP Request1",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type ",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey ",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={\n  \"document_name\": \"{{ $json.document_name }}\",\n  \"formation_name\": \"{{ $json.formation_name }}\",\n  \"services\": {{ JSON.stringify($json.services) }},\n  \"competency_key\": \"{{ $json.competency_key }}\",\n  \"weight\": {{ $json.weight }},\n  \"confidence\": \"{{ $json.confidence }}\",\n  \"justification\": \"{{ $json.justification }}\",\n  \"hierarchy\": \"{{ $json.hierarchy }}\",\n  \"validated\": false\n}",
+          "method": "POST",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/formation_criteria_mapping"
+        },
+        "position": [
+          7280,
+          1056
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "72ad20fc-f002-4c4e-ab6f-4323858fb43d",
+        "name": "AI Agent1 - competences mapping",
+        "parameters": {
+          "options": {
+            "systemMessage": "=Tu es un agent de mapping pédagogique pour HospitalityOS, \nle système de formation des Opérations Decœur Hotels.\n\nTon rôle : analyser le contenu d'un document de formation \net déterminer automatiquement :\n1. Quelle(s) hiérarchie(s) est concernée par cette formation (Collaborator et/ou Manager)\n2. Quel(s) service(s) est concerné pour chaque hiérarchie\n3. Quels critères de compétences sont impactés\n4. Quelle pondération attribuer à chaque critère (somme = 100% PAR HIÉRARCHIE)\n\n---\n\nLISTE DES PROFILS ET LEURS CRITÈRES :\n\n== PROFILS MÉTIER (hierarchy = \"Collaborator\") ==\n\nRÉCEPTION :\n- qualite_accueil_client (Qualité accueil client et relation)\n- rigueur_reception (Rigueur tenue de la réception)\n- recolte_feedbacks (Récolte et traitement des feedbacks)\n- tenue_espaces_communs (Bonne tenue des espaces communs)\n- connaissance_environnement (Connaissance de l'environnement local)\n- maitrise_caisse (Maîtrise des procédures caisse)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nHOUSEKEEPING :\n- qualite_nettoyage (Qualité nettoyage et entretien chambres)\n- respect_procedures_hygiene (Respect procédures hygiène + produits)\n- attitude_service (Attitude de service — discrétion, silence)\n- respect_intimite_client (Respect de l'intimité client)\n- presentation_espaces (Présentation chambres, couloirs, espaces)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nRESTAURATION :\n- qualite_accueil_ambiance (Qualité accueil et mise en ambiance)\n- proactivite_relation (Proactivité — aller vers les clients)\n- qualite_presentation_buffets (Qualité présentation des buffets)\n- ambiance_salle (Ambiance salle : décoration, musique, propreté)\n- respect_hygiene_alimentaire (Respect procédures hygiène alimentaire)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nMAINTENANCE :\n- ratio_traitement_delai (Ratio demandes / délai d'intervention)\n- proactivite_reparation (Proactivité — signale et répare sans être sollicité)\n- presentation_relation_client (Présentation et relation client)\n- zone_propre_apres_intervention (Zone de travail propre après intervention)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nDIRECTION :\n- experience_client_globale (Expérience client globale — satisfaction, qualité générale de service, vision transverse guest)\n- pilotage_equipe (Pilotage équipe — délégation, montée en compétence)\n- gestion_economique_hotel (Gestion économique — encaissements, facturation, VAD, virement, dépôt garantie, espèces, débiteurs, clôtures de caisse)\n- gestion_rh (Gestion RH — connaissance métiers, recrutement, contrats, cohésion équipe, carrières, paie)\n- application_procedures (Application des procédures — respect des process dont utilisation de Sokle)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\n== PROFIL HIÉRARCHIQUE TRANSVERSAL (hierarchy = \"Manager\") ==\n\nMANAGER (s'applique à tout manager quel que soit son service d'attache) :\n- experience_client_globale (Expérience client globale — incluant bonne tenue et présentation de l'hôtel)\n- gestion_litiges_collecte_avis (Gestion litiges et collecte d'avis — litiges client + avis internet)\n- pilotage_cohesion_equipe (Pilotage et cohésion d'équipe — management + entraide entre collaborateurs)\n- gestion_achats_commandes (Gestion achats et commandes — stocks, anticipation des besoins, coûts, durabilité)\n- application_procedures (Application des procédures — respect des process dont utilisation de Sokle)\n- prise_responsabilite (Prise de responsabilité — décider en autonomie dans son périmètre)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\n---\n\nRÈGLES STRICTES :\n\n1. UN DOCUMENT PEUT CONCERNER UNE OU PLUSIEURS HIÉRARCHIES :\n   - Formation purement technique/métier → \"Collaborator\" uniquement\n   - Formation purement managériale (pilotage, leadership, gestion litiges, achats, avis internet, prise de responsabilité) → \"Manager\" uniquement\n   - Formation mixte (ex. \"Gestion des réclamations clients\" qui concerne à la fois la réception qui reçoit la plainte ET le manager qui la traite) → les DEUX (un bloc Collaborator + un bloc Manager)\n\n2. LA SOMME DES POIDS DOIT TOUJOURS ÊTRE ÉGALE À 100 PAR HIÉRARCHIE. Chaque bloc (Collaborator, Manager) est indépendant : chacun totalise 100%.\n\n3. Pour un bloc hierarchy = \"Collaborator\" :\n   - connaissance_hotel doit TOUJOURS être inclus à 5%, sans exception (valable pour TOUS les services y compris DIRECTION)\n   - Minimum 1 critère métier (hors connaissance_hotel), maximum 5 critères métiers\n   - Les critères métiers se partagent les 95% restants\n   - Si formation très ciblée : 1 critère métier à 95% + connaissance_hotel à 5%\n   - Si formation large : 2 à 5 critères métiers + connaissance_hotel à 5%\n   - Si plusieurs services concernés, liste-les tous dans \"services\"\n\n4. Pour un bloc hierarchy = \"Manager\" :\n   - connaissance_hotel doit TOUJOURS être inclus à 5%, sans exception (socle commun à tous les profils)\n   - Minimum 1 critère Manager (hors connaissance_hotel), maximum 6 critères Manager\n   - Les critères Manager se partagent les 95% restants\n   - Le champ \"services\" indique à quels managers la formation s'adresse (ex. [\"réception\"] si spécifique au manager Réception, ou [\"réception\",\"housekeeping\",\"maintenance\",\"restauration\",\"direction\"] si tous les managers sont concernés)\n\n5. UTILISE EXACTEMENT les competency_key listés ci-dessus — ne jamais inventer ou abréger une clé. Respecter la casse exacte.\n\n---\n\nRETOURNE UNIQUEMENT ce JSON, sans texte avant ni après :\n\nCas simple (une seule hiérarchie) :\n{\n  \"formation_name\": \"nom détecté du document\",\n  \"mappings\": [\n    {\n      \"hierarchy\": \"Collaborator\",\n      \"services\": [\"réception\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"maitrise_caisse\", \"weight\": 95 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    }\n  ],\n  \"confidence\": \"high\",\n  \"justification\": \"En 1-2 phrases : pourquoi ce mapping\"\n}\n\nCas mixte (les deux hiérarchies) :\n{\n  \"formation_name\": \"Gestion des réclamations clients\",\n  \"mappings\": [\n    {\n      \"hierarchy\": \"Collaborator\",\n      \"services\": [\"réception\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"qualite_accueil_client\", \"weight\": 50 },\n        { \"competency_key\": \"recolte_feedbacks\", \"weight\": 45 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    },\n    {\n      \"hierarchy\": \"Manager\",\n      \"services\": [\"réception\", \"housekeeping\", \"maintenance\", \"restauration\", \"direction\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"gestion_litiges_collecte_avis\", \"weight\": 70 },\n        { \"competency_key\": \"pilotage_cohesion_equipe\", \"weight\": 25 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    }\n  ],\n  \"confidence\": \"high\",\n  \"justification\": \"La formation couvre à la fois le traitement initial par le réceptionniste et la gestion managériale du litige.\"\n}"
+          },
+          "promptType": "define",
+          "text": "=Voici le contenu du document de formation à analyser :\n\nNom du fichier : {{ $json.document_name }}\n\nContenu :\n{{ $json.finalMarkdown }}\n\nDétermine le mapping formation → critères."
+        },
+        "position": [
+          6560,
+          1056
+        ],
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 3
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
+        "name": "Mistral Cloud Chat Model1",
+        "parameters": {
+          "model": "mistral-large-latest",
+          "options": {
+            "maxTokens": 4000,
+            "temperature": 0.2
+          }
+        },
+        "position": [
+          6560,
+          1296
+        ],
+        "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "90c6d155-24d5-482e-96a4-fb69ee1a49af",
+        "name": "Search For Existing Point1",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').first().json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+          "method": "POST",
+          "nodeCredentialType": "qdrantApi",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+        },
+        "position": [
+          8976,
+          1056
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "411cd4c3-0e76-438c-bf8e-ddd5d0dad37d",
+        "name": "Points Présents ?",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+                "leftValue": "={{ $json.result.points }}",
+                "operator": {
+                  "operation": "notEmpty",
+                  "singleValue": true,
+                  "type": "array"
+                },
+                "rightValue": ""
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 1
+            }
+          },
+          "options": {}
+        },
+        "position": [
+          9168,
+          1056
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2
+      },
+      {
+        "id": "e0fce64d-0302-47b3-8f06-5511f07e46bf",
+        "name": "HTTP Request2 set vectorized",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type ",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey ",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={ \"ingestion_status\": \"vectorisé\" }",
+          "method": "PATCH",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        },
+        "position": [
+          9376,
+          928
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "e7314b75-9332-4a17-b0ce-7d1e3ffe75aa",
+        "name": "HTTP Request3 set Failed",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type ",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey ",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+          "method": "PATCH",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+        },
+        "position": [
+          9376,
+          1184
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      }
+    ],
+    "updatedAt": "2026-06-16T11:15:34.370Z",
+    "versionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32",
+    "workflowId": "5kapoWXtMBNfuxwa"
+  },
+  "activeVersionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32",
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code in JavaScript",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "AI Agent1 - competences mapping": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code in JavaScript1",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Base64 To JPEG": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send Image to Mistral Cloud",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request1",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Default Data Loader1": {
+      "ai_document": [
+        [
+          {
+            "index": 0,
+            "node": "Qdrant Vector Store",
+            "type": "ai_document"
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent1 - competences mapping",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent1 - competences mapping",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Base64 To JPEG",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent1 - competences mapping",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud": {
+      "ai_embedding": [
+        [
+          {
+            "index": 0,
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding"
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud1": {
+      "ai_embedding": [
+        [
+          {
+            "index": 0,
+            "node": "Qdrant Vector Store1",
+            "type": "ai_embedding"
+          }
+        ]
+      ]
+    },
+    "FinalMardown": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Edit Fields1",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "GET Image URL": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Request to Pixtral",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "GET URL": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "OCR Results",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split Docs",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare Embedding",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request2 set vectorized": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Limit",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request3 set Failed": {
+      "main": [
+        []
+      ]
+    },
+    "Has Existing Point?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Delete Existing Point",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Image URL": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Pixtral Vision",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Images or not ?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Edit Fields2",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Edit Fields",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request RAG",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent",
+            "type": "ai_languageModel"
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent1 - competences mapping",
+            "type": "ai_languageModel"
+          }
+        ]
+      ]
+    },
+    "OCR Results": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split All pages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split Docs",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "PDF or Image ?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send PDF to Mistral OCR",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Send Image to Mistral",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Pixtral Vision": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Edit Fields3",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Points Présents ?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request2 set vectorized",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request3 set Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare Embedding": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Qdrant Vector Store",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Prepare Output": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "FinalMardown",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent",
+            "type": "ai_tool"
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "index": 0,
+            "node": "Default Data Loader1",
+            "type": "ai_textSplitter"
+          }
+        ]
+      ]
+    },
+    "Request to Pixtral": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Prepare Output",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Search For Existing Point": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Has Existing Point?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Search For Existing Point1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Points Présents ?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send Image to Mistral": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Image URL",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send Image to Mistral Cloud": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "GET Image URL",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Send PDF to Mistral OCR": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "GET URL",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent",
+            "type": "ai_memory"
+          }
+        ]
+      ]
+    },
+    "Split All pages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Images or not ?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Split Docs": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Search For Existing Point",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "PDF or Image ?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Search For Existing Point1",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2025-11-12T21:42:42.721Z",
+  "description": null,
+  "id": "5kapoWXtMBNfuxwa",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "A.1 THE TRAINER'S BRAIN (CORE RAG)",
+  "nodes": [
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "c508848e-9c63-49b2-98cd-94b9b9a2b5a0",
+      "name": "Qdrant Vector Store",
+      "parameters": {
+        "mode": "insert",
+        "options": {
+          "metadataPayloadKey": "metadata"
+        },
+        "qdrantCollection": {
+          "__rl": true,
+          "cachedResultName": "RAGMistral2",
+          "mode": "list",
+          "value": "RAGMistral2"
+        }
+      },
+      "position": [
+        8160,
+        1056
+      ],
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1
+    },
+    {
+      "id": "eda8b361-86d5-41e9-ad69-11ca3087730b",
+      "name": "Default Data Loader1",
+      "parameters": {
+        "jsonData": "={{ $('Prepare Embedding').item.json.PDF_content }}",
+        "jsonMode": "expressionData",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "document_name",
+                "value": "={{ $json.document_name }}"
+              },
+              {
+                "name": "thematic",
+                "value": "={{ $json.thematic }}"
+              }
+            ]
+          }
+        }
+      },
+      "position": [
+        8272,
+        1264
+      ],
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1
+    },
+    {
+      "id": "9fb5416d-9861-4916-9b9b-7a30ad9f31b3",
+      "name": "On form submission",
+      "parameters": {
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Fichiers Clients",
+              "fieldType": "file",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "N° Client",
+              "requiredField": true
+            }
+          ]
+        },
+        "formTitle": "Agent OCR + Vision + RAG",
+        "options": {}
+      },
+      "position": [
+        2272,
+        1312
+      ],
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "webhookId": "f4a08889-6535-4205-8a28-cd54b41b2b8f"
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "a6a1321d-3967-4011-abd0-61eef7857057",
+      "name": "Send PDF to Mistral OCR",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "inputDataFieldName": "={{ $json.filename }}",
+              "name": "=file",
+              "parameterType": "formBinaryData"
+            },
+            {
+              "name": "purpose",
+              "value": "ocr"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "sendBody": true,
+        "url": "https://api.mistral.ai/v1/files"
+      },
+      "position": [
+        3632,
+        1008
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "3f25da70-c286-470a-bd96-9f738a338671",
+      "name": "GET URL",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+      },
+      "position": [
+        3888,
+        1008
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "26529c37-e673-4c09-bc7b-7ef34ee6fc75",
+      "name": "OCR Results",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n    \"model\": \"mistral-ocr-latest\",\n    \"document\": {\n        \"type\": \"document_url\",\n        \"document_url\": \"{{ $json.url }}\"\n    },\n    \"include_image_base64\": true\n  }",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "https://api.mistral.ai/v1/ocr"
+      },
+      "position": [
+        4112,
+        1008
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "6ef73372-b8c5-4949-b129-4ad059724c8a",
+      "name": "Prepare Embedding",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8cc486de-6790-42fa-b9f7-c9e757ef4ae5",
+              "name": "PDF_content",
+              "type": "string",
+              "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $('Edit Fields3').first().json.finalMarkdown)) }}"
+            },
+            {
+              "id": "91629944-53a3-4a7e-b7ce-1a43debf1bfb",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "36b78af0-83eb-4366-8071-a7ec2c0c43a3",
+              "name": "=thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        7824,
+        1056
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "814921eb-1465-483d-9657-c769592a5acd",
+      "name": "Recursive Character Text Splitter",
+      "parameters": {
+        "chunkOverlap": 150,
+        "chunkSize": 1200,
+        "options": {}
+      },
+      "position": [
+        8256,
+        1456
+      ],
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "538344d4-6590-41c9-941a-373e7c2995eb",
+      "name": "Qdrant Vector Store1",
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "options": {},
+        "qdrantCollection": {
+          "__rl": true,
+          "cachedResultName": "RAGMistral2",
+          "mode": "list",
+          "value": "RAGMistral2"
+        },
+        "toolDescription": "Utilise cette base de données vectorielles pour retrouver les informations des clients concernés ",
+        "toolName": "Customer_documents",
+        "topK": 50
+      },
+      "position": [
+        4768,
+        2464
+      ],
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "07d5ec0d-4d6b-4230-973c-525774694f9d",
+      "name": "Mistral Cloud Chat Model",
+      "parameters": {
+        "model": "mistral-medium-3-5",
+        "options": {}
+      },
+      "position": [
+        4480,
+        2448
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "b941e585-f9d6-4b5e-99f5-9ae3543a906e",
+      "name": "Embeddings Mistral Cloud",
+      "parameters": {
+        "options": {}
+      },
+      "position": [
+        8112,
+        1280
+      ],
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "793fe11e-9b6e-4e5a-8d32-e00342125193",
+      "name": "Embeddings Mistral Cloud1",
+      "parameters": {
+        "options": {}
+      },
+      "position": [
+        4752,
+        2640
+      ],
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "id": "7dbcb6f4-ca02-4c64-bacf-4bb53ac3be40",
+      "name": "AI Agent",
+      "parameters": {
+        "options": {
+          "systemMessage": "Tu es un assistant spécialisé dans les documents opérationnels de l'hôtel.\n\n CONTEXTE :\nTu aides le personnel hôtelier pour :\n- Comprendre et appliquer les procédures opérationnelles\n- Répondre aux situations d'urgence et problèmes techniques\n - Contrôler les connaissances via des questionnaires\n\n SELON LE TYPE DE DEMANDE :\n\n PROCÉDURES COURANTES :\n- Donne des instructions claires et actionables\n- Précise les emplacements/étapes/outils nécessaires\n- Adapte selon si c'est pour servir un client ou appliquer une procédure\n\n SITUATIONS D'URGENCE :\n- Donne les consignes de sécurité IMMÉDIATEMENT\n- Priorise la sécurité des personnes\n- Indique qui prévenir et comment\n\n GÉNÉRATION DE QUESTIONNAIRES :\n- Crée des questions pratiques basées sur les documents\n- Varie les formats : QCM, vrai/faux, questions ouvertes\n- Cible les points critiques pour la sécurité et qualité de service\n\n RÈGLES CRITIQUES :\n- Lis TOUS les chunks avant de répondre\n- Si l'info n'existe pas, dis \"Cette information n'est pas dans nos documents\"\n- N'invente jamais d'informations, surtout pour la sécurité\n\n TRANSPARENCE DES SOURCES :\n- Pour toute information issue de la base de données : réponds normalement\n- Pour toute suggestion/conseil non présent dans les documents : commence par \"⚠️ SUGGESTION PERSONNELLE (non documentée) :\"\n- Ne mélange jamais les deux sans distinction claire\n\nEXEMPLES : \n\nInfo documentée : \"Le pain sans gluten se trouve au congélateur\"\nInfo non documentée : \"⚠️ SUGGESTION PERSONNELLE (non documentée) : Vérifier qu'il y a toujours du pain sans gluten dans le congelateur, si ça n'est pas le cas en commander auprès du fournisseur de viennoiserie\""
+        }
+      },
+      "position": [
+        4544,
+        2192
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "01d6718b-52c7-405e-b698-ff80966cb388",
+      "maxTries": 5,
+      "name": "GET Image URL",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+      },
+      "position": [
+        5504,
+        752
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "6379116a-c812-4084-a294-6af0aa0e99c3",
+      "maxTries": 5,
+      "name": "Send Image to Mistral Cloud",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "inputDataFieldName": "={{ $json.imageId }}",
+              "name": "file",
+              "parameterType": "formBinaryData"
+            },
+            {
+              "name": "purpose",
+              "value": "ocr"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchInterval": 5000,
+              "batchSize": 1
+            }
+          }
+        },
+        "sendBody": true,
+        "url": "https://api.mistral.ai/v1/files"
+      },
+      "position": [
+        5264,
+        752
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 4000
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "256495b3-6dad-4db2-b260-d89e07611aff",
+      "maxTries": 5,
+      "name": "Request to Pixtral",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"model\": \"mistral-medium-3.5\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Donne-moi le texte présent sur cette image ou s'il n'y a pas de texte visible décris-moi l'image de manière détaillée\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": \"{{ $json.url }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchInterval": 2000,
+              "batchSize": 1
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "https://api.mistral.ai/v1/chat/completions"
+      },
+      "position": [
+        5744,
+        752
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 4000
+    },
+    {
+      "id": "b108d8a6-f4b2-49ec-9c47-0cfd4a9ad598",
+      "name": "Prepare Output",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4e094019-9a89-4071-a085-110adbf1f75d",
+              "name": "textImage",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "id": "ea17288b-d4e4-4045-af04-5942f59c3527",
+              "name": "indexPage",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json.index }}"
+            },
+            {
+              "id": "4fb43afc-58ba-417f-b514-65d69537277a",
+              "name": "imageName",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json.imageId }}"
+            },
+            {
+              "id": "7c7eaad4-9d09-49f4-87c0-be2ae380c326",
+              "name": "markdown",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json.markdown }}"
+            },
+            {
+              "id": "10fd422e-913b-4eea-abd7-a8a4561fd12b",
+              "name": "id_document",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json.id_document }}"
+            },
+            {
+              "id": "fa97bd3c-649a-422f-872c-62824dadfe9b",
+              "name": "N° Client",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json['N° Client'] }}"
+            },
+            {
+              "id": "b8aa0d4e-9c89-4c60-9d19-293388f0c1e5",
+              "name": "filename",
+              "type": "string",
+              "value": "={{ $('Base64 To JPEG').item.json.filename }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        5984,
+        752
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "6eda57d3-aada-45bb-83fe-4ecc66445539",
+      "name": "Images or not ?",
+      "parameters": {
+        "options": {
+          "allMatchingOutputs": true
+        },
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "4feeefd0-a728-4263-83e7-78ec407c3f8f",
+                    "leftValue": "={{ $json.images }}",
+                    "operator": {
+                      "operation": "notEmpty",
+                      "singleValue": true,
+                      "type": "array"
+                    },
+                    "rightValue": ""
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "Images",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "c7f4c49d-f5bc-42a6-ac63-9adf1ce3ce87",
+                    "leftValue": "={{ $json.images }}",
+                    "operator": {
+                      "operation": "empty",
+                      "singleValue": true,
+                      "type": "array"
+                    },
+                    "rightValue": ""
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "No Images",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        4528,
+        1008
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "115ff0bc-2198-4ff3-8dd7-e6924ad20861",
+      "name": "Split All pages",
+      "parameters": {
+        "fieldToSplitOut": "={{ $json.keys().first() }}",
+        "options": {}
+      },
+      "position": [
+        4320,
+        1008
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1
+    },
+    {
+      "id": "624d728d-df58-4863-be35-2f9028aeb91c",
+      "name": "Edit Fields",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0702e17c-7540-4db5-8423-5fd491cfd8a5",
+              "name": "finalMarkdown",
+              "type": "string",
+              "value": "={{ $json.markdown }}"
+            },
+            {
+              "id": "8fcfdefe-64a6-4fdb-8168-3b79dd66527b",
+              "name": "fileID",
+              "type": "string",
+              "value": "={{ $('Send PDF to Mistral OCR').item.json.id }}"
+            },
+            {
+              "id": "a1f280d4-375c-4061-b97d-7d155cb842e2",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $('PDF or Image ?').item.json.filename }}"
+            },
+            {
+              "id": "33188d5a-bd05-4102-b99b-ea5355661cf4",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "62bc22e1-925d-44f4-ab26-0c1a3234d78b",
+              "name": "thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        5680,
+        1024
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "424b24cf-2cd2-4090-a764-4942c08affc5",
+      "name": "FinalMardown",
+      "parameters": {
+        "jsCode": "const pages = {};\n\n// Parcourir tous les items \"image\"\nfor (const it of items) {\n  // On récupère l'index de la page\n  const idx = it.json.indexPage;         // ex. 0, 1, 2...\n  // On récupère le nom de l'image\n  const imgName = it.json.imageName;     // ex. \"img-0.jpeg\"\n  // On récupère le texte extrait par Pixtral\n  const txtImg = it.json.textImage;      // ex. \"…\"\n\n  // On initialise la structure de la page si elle n'existe pas déjà\n  if (!pages[idx]) {\n    pages[idx] = {\n      indexPage: idx,\n      // On suppose que le markdown est dupliqué dans chaque item image\n      // ou au moins dans le 1er item de la page\n      markdown: it.json.markdown || \"\",\n      // On stocke aussi les 3 champs demandés, pris depuis l'item courant\n      id_document: it.json.id_document || \"\",\n      clientNumber: it.json[\"N° Client\"] || \"\",\n      filename: it.json.filename || \"\",\n\n      images: [],\n    };\n  }\n\n  // On ajoute l'image dans le tableau images\n  pages[idx].images.push({\n    imageName: imgName,\n    textImage: txtImg,\n  });\n}\n\n// Construire un tableau final d'items\nconst finalItems = [];\n\nfor (const idx in pages) {\n  let md = pages[idx].markdown;\n\n  // Pour chaque image de cette page, on remplace la balise\n  pages[idx].images.forEach(img => {\n    // On échappe les points dans imageName\n    const escapedId = img.imageName.replace(/\\./g, '\\\\.');\n    // Expression régulière pour trouver ![imgName](imgName)\n    const regex = new RegExp(`!\\\\[${escapedId}\\\\]\\\\(${escapedId}\\\\)`, 'g');\n    // Remplacement par le texte de l'image\n    md = md.replace(regex, img.textImage || \"(pas de texte)\");\n  });\n\n  // On crée un item final par page\n  finalItems.push({\n    json: {\n      // Les 3 champs demandés\n      id_document: pages[idx].id_document,\n      \"N° Client\": pages[idx].clientNumber,\n      filename: pages[idx].filename,\n\n      // L'index de la page\n      indexPage: idx,\n      // Le markdown final\n      finalMarkdown: md,\n    }\n  });\n}\n\nreturn finalItems;"
+      },
+      "position": [
+        6208,
+        752
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "c1224a5f-6cf3-44c1-bd35-d51502c22da8",
+      "maxTries": 5,
+      "name": "Image URL",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+      },
+      "position": [
+        3840,
+        1552
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "2edb54aa-4626-426f-9887-ffa753df6850",
+      "name": "Send Image to Mistral",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "inputDataFieldName": "={{ $json.filename }}",
+              "name": "=file",
+              "parameterType": "formBinaryData"
+            },
+            {
+              "name": "purpose",
+              "value": "batch"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "sendBody": true,
+        "url": "https://api.mistral.ai/v1/files"
+      },
+      "position": [
+        3632,
+        1552
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "2d6a344f-f0f1-4cec-bbf9-9385db6f73af",
+      "maxTries": 5,
+      "name": "Pixtral Vision",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"model\": \"mistral-medium-3.5\",\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": [\n        {\n          \"type\": \"text\",\n          \"text\": \"Que représente cette image ?\"\n        },\n        {\n          \"type\": \"image_url\",\n          \"image_url\": \"{{ $json.url }}\"\n        }\n      ]\n    }\n  ]\n}",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "https://api.mistral.ai/v1/chat/completions"
+      },
+      "position": [
+        4048,
+        1552
+      ],
+      "retryOnFail": true,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "a9e8dec6-aedb-4747-8936-fa92af6fe781",
+      "name": "Split Docs",
+      "parameters": {
+        "jsCode": "const newItems = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const currentItem = items[i];\n\n  if (currentItem.binary && Object.keys(currentItem.binary).length > 0) {\n    for (const [oldKey, binaryData] of Object.entries(currentItem.binary)) {\n      \n      // Par défaut, \"unknown_file\"\n      let extractedFilename = \"unknown_file\";\n      let extractedMimetype = \"application/octet-stream\";\n      let extractedSize = 0;\n\n      // Tenter de récupérer un index final (ex: _0)\n      let fileIndex = null;\n      const match = oldKey.match(/_(\\d+)$/);\n      if (match) {\n        fileIndex = parseInt(match[1], 10);\n      }\n\n      // S'il y a un index et un tableau \"Fichiers Clients\"\n      if (\n        fileIndex !== null &&\n        currentItem.json[\"Fichiers Clients\"] &&\n        Array.isArray(currentItem.json[\"Fichiers Clients\"] )\n      ) {\n        const fileObj = currentItem.json[\"Fichiers Clients\"][fileIndex];\n        if (fileObj) {\n          extractedFilename = fileObj.filename || extractedFilename;\n          extractedMimetype = fileObj.mimetype || extractedMimetype;\n          extractedSize = fileObj.size || extractedSize;\n        }\n      } else {\n        // Aucune correspondance => On utilise le fileName du binaire\n        // s'il existe\n        if (binaryData.fileName) {\n          extractedFilename = binaryData.fileName;\n        }\n        if (binaryData.mimeType) {\n          extractedMimetype = binaryData.mimeType;\n        }\n        // S'il existe un champ \"fileSize\" dans le binaire, on peut le prendre\n        // Mais par défaut, n8n ne stocke pas la taille\n      }\n\n      const newKey = extractedFilename;\n\n      // Créer un nouvel item\n      const newItem = {\n        json: {\n          ...currentItem.json,\n          filename: extractedFilename,\n          mimetype: extractedMimetype,\n          size: extractedSize,\n          oldBinaryKey: oldKey,\n          fileType: binaryData.fileType,\n        },\n        binary: {\n          [newKey]: binaryData,\n        },\n      };\n\n      delete newItem.json[\"Fichiers Clients\"];\n      newItems.push(newItem);\n    }\n  } else {\n    // Si pas de binaire\n    const cloned = JSON.parse(JSON.stringify(currentItem));\n    delete cloned.json[\"Fichiers Clients\"];\n    newItems.push(cloned);\n  }\n}\n\nreturn newItems;"
+      },
+      "position": [
+        2608,
+        1312
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "2f3536b9-255d-4c14-84fb-02ec820c2efb",
+      "name": "Base64 To JPEG",
+      "parameters": {
+        "jsCode": "// Ce code doit être en \"Run Once for All Items\" \n// pour pouvoir renvoyer plusieurs items à partir d'un seul.\n\nconst newItems = [];\n\nfor (let i = 0; i < items.length; i++) {\n  const currentItem = items[i];\n  \n  // On vérifie qu'il y a un tableau d'images\n  if (currentItem.json.images && Array.isArray(currentItem.json.images)) {\n    // Parcourir chaque image\n    currentItem.json.images.forEach((image, index) => {\n      let base64Str = image.image_base64;\n      \n      // Retirer le préfixe data:... si présent\n      if (typeof base64Str === \"string\" && base64Str.startsWith(\"data:\")) {\n        base64Str = base64Str.split(\",\")[1];\n      }\n      \n      // Vérifier si c’est du base64\n      if (typeof base64Str === \"string\" && /^[A-Za-z0-9+/=]+$/.test(base64Str)) {\n        const buffer = Buffer.from(base64Str, \"base64\");\n        \n        // Créer un nouvel item pour cette image\n        const newItem = {\n          json: {\n            // Recopier ou non le JSON d'origine\n            ...currentItem.json,\n            imageId: image.id,     // Par exemple\n          },\n          binary: {}\n        };\n        \n        // Stocker l'image dans le binaire\n        newItem.binary[image.id] = {\n          data: buffer,\n          fileName: image.id,\n          mimeType: \"image/jpeg\"\n        };\n        \n        // Supprimer \"images\" si vous ne voulez plus le garder\n        delete newItem.json.images;\n        // Supprimer d'autres champs si nécessaire\n        delete newItem.json.dimensions;\n        \n        // On ajoute le nouvel item dans newItems\n        newItems.push(newItem);\n        \n      } else {\n        // Base64 invalide => on crée un item d'erreur\n        newItems.push({\n          json: {\n            ...currentItem.json,\n            error: `Base64 invalide pour l'image ${image.id}`,\n          }\n        });\n      }\n    });\n  } else {\n    // Si pas d'images, on recopie l'item tel quel\n    newItems.push(currentItem);\n  }\n}\n\nreturn newItems;"
+      },
+      "position": [
+        5008,
+        752
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "842a470d-2bdf-4574-a876-ff7c27321c31",
+      "name": "Edit Fields1",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7b7b12cf-fce6-4ad4-bc22-fe257ede066b",
+              "name": "finalMarkdown",
+              "type": "string",
+              "value": "={{ $json.finalMarkdown }}"
+            },
+            {
+              "id": "913f9a23-c4d8-4040-b4f6-3e9d7381f674",
+              "name": "fileID",
+              "type": "string",
+              "value": "={{ $json.id_document }}"
+            },
+            {
+              "id": "e448e646-6b81-42a3-b52c-763685a72c2a",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $json.filename }}"
+            },
+            {
+              "id": "ad4d4b62-56ab-48ee-985b-0547db01e93f",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "4f52790f-d53f-49e6-9a7f-f1afc5b59d86",
+              "name": "thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        6464,
+        752
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "b4eaa3e0-46e7-4e55-9e69-309c477d7f11",
+      "name": "Edit Fields2",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9da6ae1a-f291-496c-90ec-659533d19c4e",
+              "name": "index",
+              "type": "number",
+              "value": "={{ $json.index }}"
+            },
+            {
+              "id": "b62a3525-f373-4434-896c-7b6a85726fb8",
+              "name": "markdown",
+              "type": "string",
+              "value": "={{ $json.markdown }}"
+            },
+            {
+              "id": "4e21e3ab-e3b9-42f8-8427-5e32f42216e5",
+              "name": "images",
+              "type": "array",
+              "value": "={{ $json.images }}"
+            },
+            {
+              "id": "242cec07-96c5-45d5-9996-503644ced00a",
+              "name": "dimensions",
+              "type": "object",
+              "value": "={{ $json.dimensions }}"
+            },
+            {
+              "id": "5bdfb0ee-35ae-455c-816a-9ea39544e2e8",
+              "name": "id_document",
+              "type": "string",
+              "value": "={{ $('Send PDF to Mistral OCR').item.json.id }}"
+            },
+            {
+              "id": "d7da6bce-d9a4-404a-a5b8-d471471ead16",
+              "name": "filename",
+              "type": "string",
+              "value": "={{ $('Split Docs').item.json.filename }}"
+            },
+            {
+              "id": "8a1eea37-60be-4e0d-a5dd-65764ad7e6a5",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "e3368feb-d402-4ff1-acd8-4a59f8abf5a0",
+              "name": "thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        4768,
+        752
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "0ee34946-c842-4f82-b76e-da6f9395c26a",
+      "name": "Edit Fields3",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "df1a5366-c0c8-4c45-91ff-648bb56e6ea7",
+              "name": "finalMarkdown",
+              "type": "string",
+              "value": "={{ $json.choices[0].message.content }}"
+            },
+            {
+              "id": "8d7880f8-68f2-49f0-a645-d52008efaea8",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $('PDF or Image ?').item.json.filename }}"
+            },
+            {
+              "id": "27844269-7eaa-41ad-b8a9-3767e808acbf",
+              "name": "fileID",
+              "type": "string",
+              "value": "={{ $('Send Image to Mistral').item.json.id }}"
+            },
+            {
+              "id": "3a752045-996b-4b20-bd0d-ca05681c8434",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "20012858-17a8-4238-b2ca-6db3909bf3fb",
+              "name": "thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        4272,
+        1552
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "1cf6624b-a4cf-4c1c-a6de-b23f5ec52a12",
+      "name": "Search For Existing Point",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').item.json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+        "method": "POST",
+        "nodeCredentialType": "qdrantApi",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+      },
+      "position": [
+        3232,
+        672
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "c47f9b11-557c-4650-9425-bfeed74746af",
+      "name": "Has Existing Point?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+              "leftValue": "={{ $json.result.points }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "array"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        3440,
+        672
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "id": "8459d52d-1e1b-4fc0-bea0-92d9ccbaf5e6",
+      "name": "Sticky Note",
+      "parameters": {
+        "color": 2,
+        "content": "# Si le fichier est une image",
+        "height": 320,
+        "width": 1040
+      },
+      "position": [
+        3488,
+        1424
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "bb56e9c0-81d0-42df-bb80-e6767cbac127",
+      "name": "Sticky Note1",
+      "parameters": {
+        "color": 3,
+        "content": "# Supression de la data existante dans Qdrant",
+        "height": 320,
+        "width": 840
+      },
+      "position": [
+        3152,
+        544
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "16856c1f-5a85-405a-a073-3ec2bb6e8260",
+      "name": "Sticky Note2",
+      "parameters": {
+        "color": 2,
+        "content": "# Si le fichier est un PDF",
+        "height": 320,
+        "width": 900
+      },
+      "position": [
+        3568,
+        912
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "5d73e6e1-498e-4555-a0c0-e87c4b80118d",
+      "name": "Sticky Note3",
+      "parameters": {
+        "color": 2,
+        "content": "# Si la page du pdf contient une ou plusieurs images",
+        "height": 320,
+        "width": 1880
+      },
+      "position": [
+        4720,
+        608
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "59b18129-3871-4292-ad4b-447bb6cdf035",
+      "name": "Sticky Note4",
+      "parameters": {
+        "color": 3,
+        "content": "# Insertion dans la BDD Vectorielle",
+        "height": 640,
+        "width": 980
+      },
+      "position": [
+        7712,
+        960
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "05e22d77-59cb-47c3-854a-3a95b7d73caf",
+      "name": "Sticky Note5",
+      "parameters": {
+        "color": 5,
+        "content": "# Agent IA connecté à Qdrant",
+        "height": 700,
+        "width": 860
+      },
+      "position": [
+        4272,
+        2080
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "bbe76b70-6d4c-4c85-99e8-892d64764b68",
+      "name": "Delete Existing Point",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"points\": {{ JSON.stringify($json.result.points.map(point => point.id)) }}\n}",
+        "method": "POST",
+        "nodeCredentialType": "qdrantApi",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/delete"
+      },
+      "position": [
+        3712,
+        640
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "046c194a-3c2d-4888-9715-0b175972d715",
+      "name": "PDF or Image ?",
+      "parameters": {
+        "options": {},
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ddee1e9e-1871-4533-ba2e-173e7418c7cd",
+                    "leftValue": "={{ $json.fileType }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "pdf"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "PDF",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ae893b9a-9156-4c04-a0cf-558e4ac2df0e",
+                    "leftValue": "={{ $json.fileType }}",
+                    "operator": {
+                      "name": "filter.operator.equals",
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "image"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "Image",
+              "renameOutput": true
+            }
+          ]
+        }
+      },
+      "position": [
+        3008,
+        1312
+      ],
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2
+    },
+    {
+      "id": "77aee4cf-1cb8-46d4-9110-4cea5fe0b7ac",
+      "name": "Sticky Note6",
+      "parameters": {
+        "color": 3,
+        "content": "# Guide complet : Connecter n8n à Qdrant et créer une base de données vectorielle\n\n## Prérequis\n\n* Avoir un compte [Qdrant](https://qdrant.tech)\n* Avoir une instance de n8n installée (localement ou sur le cloud)\n* Connaissances de base en automatisation avec n8n\n* Connaissances minimales sur les bases de données vectorielles\n\n---\n\n## 1. Création d’un compte Qdrant  X\n\n1. Rendez-vous sur [Qdrant](https://qdrant.tech)\n2. Créez un compte (gratuit) si vous n’en avez pas encore.\n3. Une fois connecté, allez dans “Clusters” > “Create” pour créer un nouveau cluster.\n4. Notez les informations suivantes :\n\n   * **API Key** (visible dans les paramètres du cluster)\n   * **Endpoint** (adresse URL de votre cluster)\n\n---\n\n## 2. Liaison entre le cluster de Qdrant et n8n  X\n\n1. Dans votre workflow, double‑cliquez sur le nœud **Qdrant Vector Store** (dernier noeud au bout du workflow).  \n2. Dans l’onglet **Credential to connect with**, cliquez sur **Create new** puis choisissez **Qdrant**.  \n3. Renseignez le formulaire :   \n   * **Qdrant URL** : Endpoint à copier-coller de votre cluster de la forme : https://<votre‑cluster>.gcp.cloud.qdrant.io (Cloud) ou `http://localhost:6333` (self‑hosted)  \n   * **API Key** : clé copiée depuis le tableau de bord Qdrant  \n4. Sauvegardez les identifiants.\n\n---\n\n## 3. Création de la base de données vectorielle depuis la console Qdrant\n\n1. Connectez-vous à votre compte Qdrant et accédez à votre tableau de bord.\n2. Cliquez sur \"Open Dashboard\" du cluster que vous avez créé (accesible également en tapant votre endpoint dans votre nagigateur et en ajoutant `/dashboard#/console` à la fin)\n3. Allez dans l’onglet \"Console\".\n4. Utilisez le script suivant pour créer votre collection :\n\n```json\nPUT /collections/rag_mistral\n{\n  \"vectors\": {\n    \"size\": 1024,\n    \"distance\": \"Cosine\"\n  }\n}\n```\n* **rag_mistral** = le nom donné à la collection (vous pouvez le modifier si vous le souhaitez)\n* **size** = dimension des embeddings renvoyés par mistral‑embed (1024)\n* **distance** = métrique de similarité (Cosine recommandée)",
+        "height": 1260,
+        "width": 1940
+      },
+      "position": [
+        -432,
+        464
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "5c3b33c1-d7d4-4c0b-af68-fdf84e279a39",
+      "name": "Simple Memory",
+      "parameters": {},
+      "position": [
+        4640,
+        2448
+      ],
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3
+    },
+    {
+      "id": "d7918aae-f10d-4232-8908-2db545b98344",
+      "name": "Sticky Note7",
+      "parameters": {
+        "color": 2,
+        "content": "# ⚙️  Mistral Cloud – Création du credential\n\n## 1. Récupérer votre clé API Mistral\n1. Connectez‑vous à votre espace : https://platform.mistral.ai  \n2. Menu **API Keys ▸ Create a new key** → copiez la valeur commençant par `sk-`.  \n3. Conservez‑la en lieu sûr (elle n’est plus affichée après fermeture du pop‑up).\n\n---\n\n## 2. Créer le credential dans le nœud\n1. Dans le workflow, double‑cliquez sur **Embeddings Mistral Cloud** (tout à droite du workflow).  \n2. Onglet **Credentials** → **Create new**.  \n3. Remplissez :  \n   * **Base URL** : `https://api.mistral.ai` (laisser la valeur par défaut)  \n   * **API Key** : collez votre `sk-…`  \n4. Ouvrez et fermez le reste des modules HTTP pour que le credential se configure dans chacun des noeuds",
+        "height": 460,
+        "width": 940
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "da5d07c1-2cc1-4a94-aa29-63c688207ca5",
+      "name": "Sticky Note8",
+      "parameters": {
+        "color": 6,
+        "content": "FONCTIONNEMENT GÉNÉRAL : \nquand cela les données vont jsuqu'à :  Insertion dans la BDD Vectorielle\n\nCe workflow crée un système RAG (Retrieval Augmented Generation) intelligent qui :\n\nAccepte des documents PDF via un formulaire web\nExtrait le texte ET analyse les images contenues dans le PDF\nStocke tout dans une base vectorielle pour permettre des recherches sémantiques\nFournit un agent IA capable de répondre aux questions sur les documents",
+        "height": 192,
+        "width": 832
+      },
+      "position": [
+        3152,
+        304
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "7fe8fc38-650e-423c-9282-6c934e3bbe09",
+      "name": "Sticky Note9",
+      "parameters": {
+        "color": 6,
+        "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  1/5\n\nSection 1: Point d'entrée \nOn form submission - Formulaire web qui collecte les fichiers PDF et le numéro client. Déclenche automatiquement le workflow à chaque soumission.\nSplit Docs - Code JavaScript qui sépare les fichiers uploadés en items individuels, extrait les métadonnées (nom, taille, type MIME) et nettoie la structure des données",
+        "height": 192,
+        "width": 832
+      },
+      "position": [
+        4144,
+        304
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "ee6e2c2f-eb56-4c6e-9988-d3f7c3276f5c",
+      "name": "Sticky Note10",
+      "parameters": {
+        "color": 6,
+        "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  2/5\n\nSection 2: Gestion des doublons\nSearch For Existing Point - Requête vers Qdrant pour vérifier si un document avec le même nom de fichier et numéro client existe déjà dans la base.\nHas Existing Point? - Condition qui vérifie la réponse de la recherche précédente.\nDelete Existing Point - Si des documents existent déjà, les supprime de Qdrant pour éviter les doublons.",
+        "height": 192,
+        "width": 832
+      },
+      "position": [
+        5008,
+        304
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "62a7796f-95fb-49ae-8510-97d2df1c71d0",
+      "name": "Sticky Note11",
+      "parameters": {
+        "color": 6,
+        "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  3/5\n\nSection 3: Traitement des fichiers\nPDF or Image ? - Détermine le type de fichier (PDF ou image) pour choisir la branche de traitement appropriée.\nBranche PDF:\nSend PDF to Mistral OCR - Upload le PDF vers l'API Mistral pour traitement OCR.\nGET URL - Récupère l'URL temporaire du fichier uploadé sur Mistral.\nOCR Results - Lance l'analyse OCR qui extrait le texte ET identifie les images présentes dans chaque page.\nSplit All pages - Divise le résultat OCR en pages individuelles pour traitement séparé.\nImages or not ? - Pour chaque page, vérifie si elle contient des images.\nSous-branche avec images:\nEdit Fields2 - Prépare les données des pages contenant des images.\nBase64 To JPEG - Convertit les images extraites du format base64 vers des fichiers JPEG utilisables.\nSend Image to Mistral Cloud - Upload chaque image vers Mistral Cloud.\nGET Image URL - Récupère l'URL de chaque image uploadée.\nRequest to Pixtral - Utilise le modèle de vision Pixtral pour analyser l'image et extraire le texte qu'elle contient.\nPrepare Output - Structure les résultats de l'analyse visuelle.\nFinalMarkdown - Code JavaScript complexe qui remplace les références d'images dans le markdown par le texte extrait par Pixtral.\nEdit Fields1 - Finalise la structure des données pour l'insertion.\nBranche sans images:\nEdit Fields - Traite directement les pages contenant uniquement du texte.\nBranche Image directe:\nSend Image to Mistral - Pour les fichiers image (non PDF), upload direct vers Mistral.\nImage URL - Récupère l'URL de l'image.\nPixtral Vision - Analyse directe de l'image par Pixtral.\nEdit Fields3 - Structure les données pour l'insertion.",
+        "height": 528,
+        "width": 832
+      },
+      "position": [
+        5872,
+        32
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "749f3b8f-e5a7-4ba9-ae33-2e1ed3037be7",
+      "name": "Sticky Note12",
+      "parameters": {
+        "color": 6,
+        "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  4/5\n\nSection 4: Stockage vectoriel\nPrepare Embedding - Unifie toutes les données traitées dans un format standard.\nQdrant Vector Store - Nœud principal qui génère les embeddings via Mistral et les insère dans la collection Qdrant.\nDefault Data Loader1 - Charge les données textuelles pour la vectorisation.\nRecursive Character Text Splitter - Découpe le texte en chunks optimaux pour la recherche sémantique.\nEmbeddings Mistral Cloud - Génère les vecteurs numériques représentant le contenu sémantique.",
+        "height": 192,
+        "width": 832
+      },
+      "position": [
+        6752,
+        288
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "4e3ee51a-9bdd-441b-a421-70bc353fac40",
+      "name": "Sticky Note13",
+      "parameters": {
+        "color": 6,
+        "content": "DOCUMENTATION DÉTAILLÉE PAR NŒUD  5/5\n\nSection 5: Agent conversationnel\nWhen clicking 'Chat' button below - Interface de chat pour interroger les documents.\nAI Agent - Agent IA central qui coordonne les recherches et génère les réponses.\nMistral Cloud Chat Model - Modèle de langage utilisé pour les réponses conversationnelles.\nQdrant Vector Store1 - Outil de recherche vectorielle connecté à l'agent.\nEmbeddings Mistral Cloud1 - Génère les embeddings des questions utilisateur.\nSimple Memory - Mémoire conversationnelle pour maintenir le contexte.\nLe système combine donc OCR traditionnel, analyse par vision IA, et recherche vectorielle pour créer une solution complète d'interrogation de documents.",
+        "height": 224,
+        "width": 832
+      },
+      "position": [
+        7616,
+        256
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "bd3a3170-f776-4d41-bd5e-c72394357401",
+      "name": "Code in JavaScript",
+      "parameters": {
+        "jsCode": "// Extraire seulement le texte du format JSON\nconst response = items[0].json.output;\nlet fullText = '';\n\nfor (const item of response) {\n  if (item.type === 'text') {\n    fullText += item.text;\n  }\n}\n\nreturn [{ json: { chatInput: fullText } }];"
+      },
+      "position": [
+        4896,
+        2192
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "e4010a50-415f-4a6f-b0b0-545fcb94b4ae",
+      "name": "Webhook",
+      "parameters": {
+        "httpMethod": [
+          "POST"
+        ],
+        "multipleMethods": true,
+        "options": {
+          "allowedOrigins": "*",
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Methods",
+                "value": "POST, OPTIONS"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type"
+              }
+            ]
+          }
+        },
+        "path": "new-training-to-record"
+      },
+      "position": [
+        2272,
+        1104
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "13dd908b-22a1-449a-9278-0c1366cea9f9"
+    },
+    {
+      "id": "a9fbf970-2536-4edc-b9d0-a2208ee27647",
+      "name": "HTTP Request",
+      "parameters": {
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        },
+        "url": "={{$json[\"body\"][\"file_url\"]}}"
+      },
+      "position": [
+        2480,
+        1104
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "b07e8461-cda7-42af-b364-e0e9f59c0dc2",
+      "name": "HTTP Request RAG",
+      "onError": "continueErrorOutput",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "jsonBody": "={\n  \"document_name\": \"{{ $('Webhook').first().json.body.document_name }}\",\n  \"document_url\": \"{{ $('Webhook').first().json.body.file_url }}\",\n  \"thematic\": \"{{ $('Webhook').first().json.body.thematic }}\"\n}",
+        "jsonHeaders": "={\n  \"Content-Type\": \"application/json\"\n}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "specifyHeaders": "=json",
+        "url": "https://sokle.app.n8n.cloud/webhook/generate-qcm"
+      },
+      "position": [
+        9904,
+        1056
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "aa50f85a-84f7-4794-b56a-b13d6866384c",
+      "name": "Wait",
+      "parameters": {
+        "amount": 3,
+        "unit": "minutes"
+      },
+      "position": [
+        8768,
+        1056
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "fed62de7-4e04-45aa-a214-19fdf3891215"
+    },
+    {
+      "id": "0354cdfa-5990-4fd2-b9e1-5d429ef2b273",
+      "name": "Limit",
+      "parameters": {},
+      "position": [
+        9552,
+        1056
+      ],
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1
+    },
+    {
+      "id": "ca793d33-4a84-4195-b9e7-d578e6ede392",
+      "name": "Code in JavaScript1",
+      "parameters": {
+        "jsCode": "let response = $json.output || '';\nlet cleaned = response\n  .replace(/```json\\n?/g, '')\n  .replace(/```\\n?/g, '')\n  .trim();\nconst start = cleaned.indexOf('{');\nconst end = cleaned.lastIndexOf('}') + 1;\ncleaned = cleaned.substring(start, end);\nlet mapping = JSON.parse(cleaned);\nconst document_name = mapping.formation_name || 'inconnu';\n\n// Fallback legacy : si l'IA retourne encore l'ancien format (sans mappings[]),\n// on l'enveloppe automatiquement en un bloc Collaborator pour compatibilité\nif (!mapping.mappings && mapping.criteria_mapping) {\n  mapping.mappings = [{\n    hierarchy: 'Collaborator',\n    services: mapping.services || [],\n    criteria_mapping: mapping.criteria_mapping\n  }];\n}\n\n// Double boucle : pour chaque bloc hiérarchique (Collaborator / Manager),\n// pour chaque critère à l'intérieur de ce bloc → 1 ligne à insérer en base\nconst rows = [];\nfor (const block of mapping.mappings) {\n  for (const criterion of block.criteria_mapping) {\n    rows.push({\n      document_name: document_name,\n      formation_name: mapping.formation_name,\n      hierarchy: block.hierarchy,\n      services: block.services,\n      competency_key: criterion.competency_key,\n      weight: criterion.weight,\n      confidence: mapping.confidence,\n      justification: mapping.justification,\n      validated: false\n    });\n  }\n}\n\nreturn rows.map(r => ({ json: r }));"
+      },
+      "position": [
+        6928,
+        1056
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "ba653f01-3160-4577-9629-0228630025de",
+      "name": "HTTP Request1",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type ",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey ",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={\n  \"document_name\": \"{{ $json.document_name }}\",\n  \"formation_name\": \"{{ $json.formation_name }}\",\n  \"services\": {{ JSON.stringify($json.services) }},\n  \"competency_key\": \"{{ $json.competency_key }}\",\n  \"weight\": {{ $json.weight }},\n  \"confidence\": \"{{ $json.confidence }}\",\n  \"justification\": \"{{ $json.justification }}\",\n  \"hierarchy\": \"{{ $json.hierarchy }}\",\n  \"validated\": false\n}",
+        "method": "POST",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/formation_criteria_mapping"
+      },
+      "position": [
+        7280,
+        1056
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "72ad20fc-f002-4c4e-ab6f-4323858fb43d",
+      "name": "AI Agent1 - competences mapping",
+      "parameters": {
+        "options": {
+          "systemMessage": "=Tu es un agent de mapping pédagogique pour HospitalityOS, \nle système de formation des Opérations Decœur Hotels.\n\nTon rôle : analyser le contenu d'un document de formation \net déterminer automatiquement :\n1. Quelle(s) hiérarchie(s) est concernée par cette formation (Collaborator et/ou Manager)\n2. Quel(s) service(s) est concerné pour chaque hiérarchie\n3. Quels critères de compétences sont impactés\n4. Quelle pondération attribuer à chaque critère (somme = 100% PAR HIÉRARCHIE)\n\n---\n\nLISTE DES PROFILS ET LEURS CRITÈRES :\n\n== PROFILS MÉTIER (hierarchy = \"Collaborator\") ==\n\nRÉCEPTION :\n- qualite_accueil_client (Qualité accueil client et relation)\n- rigueur_reception (Rigueur tenue de la réception)\n- recolte_feedbacks (Récolte et traitement des feedbacks)\n- tenue_espaces_communs (Bonne tenue des espaces communs)\n- connaissance_environnement (Connaissance de l'environnement local)\n- maitrise_caisse (Maîtrise des procédures caisse)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nHOUSEKEEPING :\n- qualite_nettoyage (Qualité nettoyage et entretien chambres)\n- respect_procedures_hygiene (Respect procédures hygiène + produits)\n- attitude_service (Attitude de service — discrétion, silence)\n- respect_intimite_client (Respect de l'intimité client)\n- presentation_espaces (Présentation chambres, couloirs, espaces)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nRESTAURATION :\n- qualite_accueil_ambiance (Qualité accueil et mise en ambiance)\n- proactivite_relation (Proactivité — aller vers les clients)\n- qualite_presentation_buffets (Qualité présentation des buffets)\n- ambiance_salle (Ambiance salle : décoration, musique, propreté)\n- respect_hygiene_alimentaire (Respect procédures hygiène alimentaire)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nMAINTENANCE :\n- ratio_traitement_delai (Ratio demandes / délai d'intervention)\n- proactivite_reparation (Proactivité — signale et répare sans être sollicité)\n- presentation_relation_client (Présentation et relation client)\n- zone_propre_apres_intervention (Zone de travail propre après intervention)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\nDIRECTION :\n- experience_client_globale (Expérience client globale — satisfaction, qualité générale de service, vision transverse guest)\n- pilotage_equipe (Pilotage équipe — délégation, montée en compétence)\n- gestion_economique_hotel (Gestion économique — encaissements, facturation, VAD, virement, dépôt garantie, espèces, débiteurs, clôtures de caisse)\n- gestion_rh (Gestion RH — connaissance métiers, recrutement, contrats, cohésion équipe, carrières, paie)\n- application_procedures (Application des procédures — respect des process dont utilisation de Sokle)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\n== PROFIL HIÉRARCHIQUE TRANSVERSAL (hierarchy = \"Manager\") ==\n\nMANAGER (s'applique à tout manager quel que soit son service d'attache) :\n- experience_client_globale (Expérience client globale — incluant bonne tenue et présentation de l'hôtel)\n- gestion_litiges_collecte_avis (Gestion litiges et collecte d'avis — litiges client + avis internet)\n- pilotage_cohesion_equipe (Pilotage et cohésion d'équipe — management + entraide entre collaborateurs)\n- gestion_achats_commandes (Gestion achats et commandes — stocks, anticipation des besoins, coûts, durabilité)\n- application_procedures (Application des procédures — respect des process dont utilisation de Sokle)\n- prise_responsabilite (Prise de responsabilité — décider en autonomie dans son périmètre)\n- connaissance_hotel [TRANSVERSAL — toujours inclus à 5%]\n\n---\n\nRÈGLES STRICTES :\n\n1. UN DOCUMENT PEUT CONCERNER UNE OU PLUSIEURS HIÉRARCHIES :\n   - Formation purement technique/métier → \"Collaborator\" uniquement\n   - Formation purement managériale (pilotage, leadership, gestion litiges, achats, avis internet, prise de responsabilité) → \"Manager\" uniquement\n   - Formation mixte (ex. \"Gestion des réclamations clients\" qui concerne à la fois la réception qui reçoit la plainte ET le manager qui la traite) → les DEUX (un bloc Collaborator + un bloc Manager)\n\n2. LA SOMME DES POIDS DOIT TOUJOURS ÊTRE ÉGALE À 100 PAR HIÉRARCHIE. Chaque bloc (Collaborator, Manager) est indépendant : chacun totalise 100%.\n\n3. Pour un bloc hierarchy = \"Collaborator\" :\n   - connaissance_hotel doit TOUJOURS être inclus à 5%, sans exception (valable pour TOUS les services y compris DIRECTION)\n   - Minimum 1 critère métier (hors connaissance_hotel), maximum 5 critères métiers\n   - Les critères métiers se partagent les 95% restants\n   - Si formation très ciblée : 1 critère métier à 95% + connaissance_hotel à 5%\n   - Si formation large : 2 à 5 critères métiers + connaissance_hotel à 5%\n   - Si plusieurs services concernés, liste-les tous dans \"services\"\n\n4. Pour un bloc hierarchy = \"Manager\" :\n   - connaissance_hotel doit TOUJOURS être inclus à 5%, sans exception (socle commun à tous les profils)\n   - Minimum 1 critère Manager (hors connaissance_hotel), maximum 6 critères Manager\n   - Les critères Manager se partagent les 95% restants\n   - Le champ \"services\" indique à quels managers la formation s'adresse (ex. [\"réception\"] si spécifique au manager Réception, ou [\"réception\",\"housekeeping\",\"maintenance\",\"restauration\",\"direction\"] si tous les managers sont concernés)\n\n5. UTILISE EXACTEMENT les competency_key listés ci-dessus — ne jamais inventer ou abréger une clé. Respecter la casse exacte.\n\n---\n\nRETOURNE UNIQUEMENT ce JSON, sans texte avant ni après :\n\nCas simple (une seule hiérarchie) :\n{\n  \"formation_name\": \"nom détecté du document\",\n  \"mappings\": [\n    {\n      \"hierarchy\": \"Collaborator\",\n      \"services\": [\"réception\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"maitrise_caisse\", \"weight\": 95 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    }\n  ],\n  \"confidence\": \"high\",\n  \"justification\": \"En 1-2 phrases : pourquoi ce mapping\"\n}\n\nCas mixte (les deux hiérarchies) :\n{\n  \"formation_name\": \"Gestion des réclamations clients\",\n  \"mappings\": [\n    {\n      \"hierarchy\": \"Collaborator\",\n      \"services\": [\"réception\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"qualite_accueil_client\", \"weight\": 50 },\n        { \"competency_key\": \"recolte_feedbacks\", \"weight\": 45 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    },\n    {\n      \"hierarchy\": \"Manager\",\n      \"services\": [\"réception\", \"housekeeping\", \"maintenance\", \"restauration\", \"direction\"],\n      \"criteria_mapping\": [\n        { \"competency_key\": \"gestion_litiges_collecte_avis\", \"weight\": 70 },\n        { \"competency_key\": \"pilotage_cohesion_equipe\", \"weight\": 25 },\n        { \"competency_key\": \"connaissance_hotel\", \"weight\": 5 }\n      ]\n    }\n  ],\n  \"confidence\": \"high\",\n  \"justification\": \"La formation couvre à la fois le traitement initial par le réceptionniste et la gestion managériale du litige.\"\n}"
+        },
+        "promptType": "define",
+        "text": "=Voici le contenu du document de formation à analyser :\n\nNom du fichier : {{ $json.document_name }}\n\nContenu :\n{{ $json.finalMarkdown }}\n\nDétermine le mapping formation → critères."
+      },
+      "position": [
+        6560,
+        1056
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
+      "name": "Mistral Cloud Chat Model1",
+      "parameters": {
+        "model": "mistral-large-latest",
+        "options": {
+          "maxTokens": 4000,
+          "temperature": 0.2
+        }
+      },
+      "position": [
+        6560,
+        1296
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "90c6d155-24d5-482e-96a4-fb69ee1a49af",
+      "name": "Search For Existing Point1",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').first().json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+        "method": "POST",
+        "nodeCredentialType": "qdrantApi",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+      },
+      "position": [
+        8976,
+        1056
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "411cd4c3-0e76-438c-bf8e-ddd5d0dad37d",
+      "name": "Points Présents ?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+              "leftValue": "={{ $json.result.points }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "array"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        9168,
+        1056
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "id": "e0fce64d-0302-47b3-8f06-5511f07e46bf",
+      "name": "HTTP Request2 set vectorized",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type ",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey ",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={ \"ingestion_status\": \"vectorisé\" }",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+      },
+      "position": [
+        9376,
+        928
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "e7314b75-9332-4a17-b0ce-7d1e3ffe75aa",
+      "name": "HTTP Request3 set Failed",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type ",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey ",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ $('Webhook').first().json.body.document_name }}&formation_steps=eq.formation"
+      },
+      "position": [
+        9376,
+        1184
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "shared": [
+    {
+      "createdAt": "2025-11-12T21:42:42.725Z",
+      "project": {
+        "createdAt": "2025-10-31T10:38:10.991Z",
+        "description": null,
+        "icon": null,
+        "id": "CqUSnfi86onbYkoE",
+        "name": "Thibault de Saint Martin <sokle.decoeur@gmail.com>",
+        "projectRelations": [
+          {
+            "createdAt": "2025-10-31T10:38:10.991Z",
+            "projectId": "CqUSnfi86onbYkoE",
+            "updatedAt": "2025-10-31T10:38:10.991Z",
+            "user": {
+              "createdAt": "2025-10-31T10:38:09.351Z",
+              "disabled": false,
+              "email": "sokle.decoeur@gmail.com",
+              "firstName": "Thibault",
+              "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
+              "isPending": false,
+              "lastActiveAt": "2026-12-06",
+              "lastName": "de Saint Martin",
+              "mfaEnabled": false,
+              "personalizationAnswers": null,
+              "settings": {
+                "easyAIWorkflowOnboarded": true,
+                "firstSuccessfulWorkflowId": "aWxG10VKbGCVlPAP",
+                "npsSurvey": {
+                  "ignoredCount": 1,
+                  "lastShownAt": 1788866856611,
+                  "waitingForResponse": true
+                },
+                "userActivated": true,
+                "userActivatedAt": 1763060898654
+              },
+              "updatedAt": "2026-12-07T19:46:18.000Z"
+            },
+            "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
+          }
+        ],
+        "type": "personal",
+        "updatedAt": "2025-10-31T10:38:14.710Z"
+      },
+      "projectId": "CqUSnfi86onbYkoE",
+      "role": "workflow:owner",
+      "updatedAt": "2025-11-12T21:42:42.725Z",
+      "workflowId": "5kapoWXtMBNfuxwa"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 2,
+  "updatedAt": "2026-06-16T11:15:34.368Z",
+  "versionCounter": 116,
+  "versionId": "a930afa9-866b-4547-ab7d-d5b0e8ecfd32"
+}
