@@ -519,7 +519,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-07T19:54:55.080Z",
+    "createdAt": "2026-12-07T23:00:44.521Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -2074,7 +2074,7 @@
         "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
         "name": "Mistral Cloud Chat Model1",
         "parameters": {
-          "model": "mistral-large-latest",
+          "model": "mistral-medium-3-5",
           "options": {
             "maxTokens": 4000,
             "temperature": 0.2
@@ -2220,11 +2220,11 @@
         "typeVersion": 4.3
       }
     ],
-    "updatedAt": "2026-12-07T19:54:55.080Z",
-    "versionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6",
+    "updatedAt": "2026-12-07T23:00:44.521Z",
+    "versionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff",
     "workflowId": "5kapoWXtMBNfuxwa"
   },
-  "activeVersionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6",
+  "activeVersionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff",
   "connections": {
     "AI Agent": {
       "main": [
@@ -4302,7 +4302,7 @@
       "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
       "name": "Mistral Cloud Chat Model1",
       "parameters": {
-        "model": "mistral-large-latest",
+        "model": "mistral-medium-3-5",
         "options": {
           "maxTokens": 4000,
           "temperature": 0.2
@@ -4478,7 +4478,7 @@
               "firstName": "Thibault",
               "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
               "isPending": false,
-              "lastActiveAt": "2026-12-06",
+              "lastActiveAt": "2026-12-07",
               "lastName": "de Saint Martin",
               "mfaEnabled": false,
               "personalizationAnswers": null,
@@ -4493,7 +4493,7 @@
                 "userActivated": true,
                 "userActivatedAt": 1763060898654
               },
-              "updatedAt": "2026-12-07T19:46:18.000Z"
+              "updatedAt": "2026-12-07T23:00:10.000Z"
             },
             "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
           }
@@ -4510,7 +4510,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-12-07T19:54:55.078Z",
-  "versionCounter": 120,
-  "versionId": "c96de457-b7c1-4fac-9b15-eb2818f719c6"
+  "updatedAt": "2026-12-07T23:00:44.519Z",
+  "versionCounter": 122,
+  "versionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff"
 }

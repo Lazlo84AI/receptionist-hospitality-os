@@ -121,7 +121,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-07T19:54:56.358Z",
+    "createdAt": "2026-12-07T23:00:45.712Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -292,7 +292,7 @@
         "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
         "name": "Mistral Cloud Chat Model",
         "parameters": {
-          "model": "mistral-large-latest",
+          "model": "mistral-medium-3-5",
           "options": {
             "maxTokens": 8000,
             "temperature": 0.3
@@ -469,11 +469,11 @@
         "typeVersion": 3.4
       }
     ],
-    "updatedAt": "2026-12-07T19:54:56.358Z",
-    "versionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b",
+    "updatedAt": "2026-12-07T23:00:45.712Z",
+    "versionId": "499dd368-b1bb-423b-9b9d-c50a840606f2",
     "workflowId": "UCnvxBbADJ9s6HKK"
   },
-  "activeVersionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b",
+  "activeVersionId": "499dd368-b1bb-423b-9b9d-c50a840606f2",
   "connections": {
     "AI Agent - QCM builder": {
       "main": [
@@ -769,7 +769,7 @@
       "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
       "name": "Mistral Cloud Chat Model",
       "parameters": {
-        "model": "mistral-large-latest",
+        "model": "mistral-medium-3-5",
         "options": {
           "maxTokens": 8000,
           "temperature": 0.3
@@ -976,7 +976,7 @@
               "firstName": "Thibault",
               "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
               "isPending": false,
-              "lastActiveAt": "2026-12-06",
+              "lastActiveAt": "2026-12-07",
               "lastName": "de Saint Martin",
               "mfaEnabled": false,
               "personalizationAnswers": null,
@@ -991,7 +991,7 @@
                 "userActivated": true,
                 "userActivatedAt": 1763060898654
               },
-              "updatedAt": "2026-12-07T19:46:18.000Z"
+              "updatedAt": "2026-12-07T23:00:10.000Z"
             },
             "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
           }
@@ -1008,7 +1008,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-07T19:54:56.357Z",
-  "versionCounter": 78,
-  "versionId": "e941d4eb-2988-4b4e-b108-410ee201ab4b"
+  "updatedAt": "2026-12-07T23:00:45.711Z",
+  "versionCounter": 80,
+  "versionId": "499dd368-b1bb-423b-9b9d-c50a840606f2"
 }
