@@ -519,7 +519,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-07T23:00:44.521Z",
+    "createdAt": "2026-12-08T04:36:02.942Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -800,7 +800,7 @@
         "id": "07d5ec0d-4d6b-4230-973c-525774694f9d",
         "name": "Mistral Cloud Chat Model",
         "parameters": {
-          "model": "mistral-medium-3-5",
+          "model": "mistral-medium-latest",
           "options": {}
         },
         "position": [
@@ -2074,7 +2074,7 @@
         "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
         "name": "Mistral Cloud Chat Model1",
         "parameters": {
-          "model": "mistral-medium-3-5",
+          "model": "mistral-medium-latest",
           "options": {
             "maxTokens": 4000,
             "temperature": 0.2
@@ -2220,11 +2220,11 @@
         "typeVersion": 4.3
       }
     ],
-    "updatedAt": "2026-12-07T23:00:44.521Z",
-    "versionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff",
+    "updatedAt": "2026-12-08T04:36:02.942Z",
+    "versionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62",
     "workflowId": "5kapoWXtMBNfuxwa"
   },
-  "activeVersionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff",
+  "activeVersionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62",
   "connections": {
     "AI Agent": {
       "main": [
@@ -3028,7 +3028,7 @@
       "id": "07d5ec0d-4d6b-4230-973c-525774694f9d",
       "name": "Mistral Cloud Chat Model",
       "parameters": {
-        "model": "mistral-medium-3-5",
+        "model": "mistral-medium-latest",
         "options": {}
       },
       "position": [
@@ -4302,7 +4302,7 @@
       "id": "e69d12e5-65c0-4b48-93ec-24f95c1c8181",
       "name": "Mistral Cloud Chat Model1",
       "parameters": {
-        "model": "mistral-medium-3-5",
+        "model": "mistral-medium-latest",
         "options": {
           "maxTokens": 4000,
           "temperature": 0.2
@@ -4510,7 +4510,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-12-07T23:00:44.519Z",
-  "versionCounter": 122,
-  "versionId": "f86c4cea-dcc0-4fe4-a4c8-e90df21807ff"
+  "updatedAt": "2026-12-08T04:36:02.941Z",
+  "versionCounter": 124,
+  "versionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62"
 }

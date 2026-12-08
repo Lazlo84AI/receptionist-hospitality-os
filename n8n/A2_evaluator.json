@@ -121,7 +121,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-07T23:00:45.712Z",
+    "createdAt": "2026-12-08T04:36:03.940Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -292,7 +292,7 @@
         "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
         "name": "Mistral Cloud Chat Model",
         "parameters": {
-          "model": "mistral-medium-3-5",
+          "model": "mistral-medium-latest",
           "options": {
             "maxTokens": 8000,
             "temperature": 0.3
@@ -469,11 +469,11 @@
         "typeVersion": 3.4
       }
     ],
-    "updatedAt": "2026-12-07T23:00:45.712Z",
-    "versionId": "499dd368-b1bb-423b-9b9d-c50a840606f2",
+    "updatedAt": "2026-12-08T04:36:03.940Z",
+    "versionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8",
     "workflowId": "UCnvxBbADJ9s6HKK"
   },
-  "activeVersionId": "499dd368-b1bb-423b-9b9d-c50a840606f2",
+  "activeVersionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8",
   "connections": {
     "AI Agent - QCM builder": {
       "main": [
@@ -769,7 +769,7 @@
       "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
       "name": "Mistral Cloud Chat Model",
       "parameters": {
-        "model": "mistral-medium-3-5",
+        "model": "mistral-medium-latest",
         "options": {
           "maxTokens": 8000,
           "temperature": 0.3
@@ -1008,7 +1008,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-07T23:00:45.711Z",
-  "versionCounter": 80,
-  "versionId": "499dd368-b1bb-423b-9b9d-c50a840606f2"
+  "updatedAt": "2026-12-08T04:36:03.939Z",
+  "versionCounter": 82,
+  "versionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8"
 }
