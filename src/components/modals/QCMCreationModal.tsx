@@ -45,7 +45,8 @@ export function QCMCreationModal({ isOpen, onClose }: QCMCreationModalProps) {
       return;
     }
 
-    // Fire-and-forget — A2 prend ~3min, on n'attend pas la réponse
+    // On n'attend pas la réponse pour rendre la main (A2 prend ~3min), mais on
+    // la lit : un échec doit être visible le jour même, pas cinq mois plus tard.
     fetch('https://sokle.app.n8n.cloud/webhook/generate-qcm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -54,7 +55,22 @@ export function QCMCreationModal({ isOpen, onClose }: QCMCreationModalProps) {
         document_url: selectedFormation.document_url,
         thematic: selectedFormation.thematic
       })
-    }).catch(() => {}); // timeout attendu, on ignore
+    })
+      .then(async (response) => {
+        if (!response.ok) return false;
+        // La branche "document non vectorisé" de A2 répond { ok: false, reason }.
+        const payload = await response.json().catch(() => null);
+        return !(payload && payload.ok === false);
+      })
+      .catch(() => false) // réseau injoignable
+      .then((succeeded) => {
+        if (succeeded) return;
+        toast({
+          title: "Generation failed",
+          description: "The training could not be processed. Please try again or contact support.",
+          variant: "destructive",
+        });
+      });
 
     toast({
       title: "✅ Génération lancée",

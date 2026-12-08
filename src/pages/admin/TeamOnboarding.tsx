@@ -1501,7 +1501,18 @@ function TabRoleHierarchy() {
           staff_directory_id: deleteTarget.p.id,
         },
       });
-      if (error) throw error;
+      // Sur un statut non-2xx, supabase.functions.invoke renvoie un
+      // FunctionsHttpError générique : le message réel de la fonction est dans
+      // le corps de la réponse (error.context). On le lit pour l'afficher.
+      if (error) {
+        let serverMessage = '';
+        const response = (error as { context?: { json?: () => Promise<unknown> } }).context;
+        if (response && typeof response.json === 'function') {
+          const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+          if (payload?.error) serverMessage = String(payload.error);
+        }
+        throw new Error(serverMessage || error.message);
+      }
       // L'Edge Function peut répondre avec { error, code } en cas de violation FK
       // (membre lié à des shifts/tâches/etc.) -> on l'expose en toast clair.
       if (data?.error) {

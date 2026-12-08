@@ -22,22 +22,36 @@
 //   B. auth_user_id seul                  -> profile orphelin sans sd (ex: Shami)
 //   C. staff_directory_id seul            -> sd sans auth (ex: Remy)
 //
-// Ordre des operations (important) :
-//   1. auth.admin.deleteUser(auth_user_id)
+// Ordre des operations (R1, 2026-12-07 — voir AUDIT_2026-11.md §2.b) :
+//   1. Retrait de staff_directory_id des tableaux task.assigned_to.
+//      assigned_to n'a aucune FK (uuid[]), donc rien ne l'aurait nettoye : garder
+//      l'id d'un membre supprime laisse des cartes attribuees a un fantome.
+//   2. profiles.staff_directory_id = NULL pour ce membre.
+//   3. DELETE staff_directory
+//   4. auth.admin.deleteUser(auth_user_id)
 //      -> cascade automatique vers profiles via FK profiles.id -> auth.users.id (ON DELETE CASCADE)
-//   2. DELETE staff_directory
-//      -> la FK profiles.staff_directory_id etant en NO ACTION, on doit avoir supprime
-//        profiles AVANT, sinon blocage.
+//
+// Pourquoi cet ordre : l'ordre precedent (auth.users d'abord) echouait systematiquement,
+// parce que staff_directory.auth_user_id -> auth.users est en NO ACTION. Postgres
+// renvoyait 23503 des l'etape 1 et RIEN n'etait supprime. Il faut supprimer l'enfant
+// (staff_directory) avant le parent (auth.users).
+//
+// Prerequis base : migration supabase/migrations/20261207_r1_staff_delete_fk.sql
+// (FK d'attribution en ON DELETE SET NULL, task_members en ON DELETE CASCADE).
+// Sans elle, la suppression reste bloquee en 23503 des qu'un historique existe.
 //
 // Gestion FK violation :
-//   - 11 tables (shifts, incidents, comments, checklists, reminders, attachments,
-//     escalations x2, task_members x2, profiles) ont une FK vers staff_directory.id en NO ACTION.
+//   - Les FK vers staff_directory.id portees par des colonnes NOT NULL restent en
+//     NO ACTION (shifts.user_id, comments.user_id, attachments.uploaded_by,
+//     reminders.created_by, checklists.created_by, escalations.escalated_by) :
+//     un ON DELETE SET NULL y echouerait a l'execution (23502).
 //   - Si une donnee liee existe -> Postgres retourne code 23503.
 //   - On catch et on remonte { code: 'FK_VIOLATION' } -> le front affichera un toast clair.
+//     A ce stade auth.users n'a pas encore ete touche : pas d'etat intermediaire.
 //
 // Audit :
 //   - Log dans system_events avec event_type='staff_deleted' (succes) ou 'staff_deleted_partial'
-//     (cas ou auth a ete supprime mais sd a plante en FK).
+//     (cas ou staff_directory a ete supprime mais auth.admin.deleteUser a echoue).
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
 
@@ -113,18 +127,66 @@ Deno.serve(async (req) => {
       return json({ error: 'Action reservee aux Managers et a la Direction.' }, 403)
     }
 
-    // -- 4. Suppression auth.users (si auth_user_id fourni) -----------------
-    // Cascade automatique vers profiles via FK ON DELETE CASCADE
-    let authDeleted = false
-    if (auth_user_id) {
-      const { error: delAuthErr } = await supabaseAdmin.auth.admin.deleteUser(auth_user_id)
-      if (delAuthErr) {
-        return json({ error: `Suppression auth.users echouee : ${delAuthErr.message}` }, 500)
+    // -- 4. Retrait de l'id des tableaux task.assigned_to -------------------
+    // assigned_to est un uuid[] sans aucune FK : rien ne l'aurait nettoye.
+    // array_remove cote applicatif, avec regroupement des cartes par tableau
+    // resultant -> une requete par valeur distincte, pas une par carte.
+    // Aucune notification n'est emise : trg_notify_task_assigned est AFTER INSERT
+    // uniquement, et les triggers AFTER UPDATE de task sont tous gardes par un
+    // changement de status. Seul task.updated_at bouge.
+    let tasksCleaned = 0
+    if (staff_directory_id) {
+      const { data: taskRows, error: taskSelErr } = await supabaseAdmin
+        .from('task')
+        .select('id, assigned_to')
+        .contains('assigned_to', [staff_directory_id])
+
+      if (taskSelErr) {
+        return json({ error: `Lecture task.assigned_to echouee : ${taskSelErr.message}` }, 500)
       }
-      authDeleted = true
+
+      const groups = new Map<string, { ids: string[]; assignedTo: string[] }>()
+      for (const row of taskRows ?? []) {
+        const next = ((row.assigned_to ?? []) as string[]).filter(
+          (id) => id !== staff_directory_id
+        )
+        const key = JSON.stringify(next)
+        const group = groups.get(key)
+        if (group) group.ids.push(row.id)
+        else groups.set(key, { ids: [row.id], assignedTo: next })
+      }
+
+      for (const group of groups.values()) {
+        const { error: taskUpdErr } = await supabaseAdmin
+          .from('task')
+          .update({ assigned_to: group.assignedTo })
+          .in('id', group.ids)
+
+        if (taskUpdErr) {
+          return json(
+            { error: `Nettoyage de task.assigned_to echoue : ${taskUpdErr.message}` },
+            500
+          )
+        }
+        tasksCleaned += group.ids.length
+      }
     }
 
-    // -- 5. Suppression staff_directory (si staff_directory_id fourni) ------
+    // -- 5. Detachement de profiles.staff_directory_id ----------------------
+    // Fait explicitement, meme apres passage de la FK en ON DELETE SET NULL :
+    // la fonction doit rester correcte si la migration n'est pas encore appliquee.
+    if (staff_directory_id) {
+      const { error: detachErr } = await supabaseAdmin
+        .from('profiles')
+        .update({ staff_directory_id: null })
+        .eq('staff_directory_id', staff_directory_id)
+
+      if (detachErr) {
+        return json({ error: `Detachement du profil echoue : ${detachErr.message}` }, 500)
+      }
+    }
+
+    // -- 6. Suppression staff_directory (si staff_directory_id fourni) ------
     let sdDeleted = false
     if (staff_directory_id) {
       const { error: delSdErr } = await supabaseAdmin
@@ -137,14 +199,15 @@ Deno.serve(async (req) => {
           (delSdErr as any).code === '23503' || /foreign key/i.test(delSdErr.message)
 
         if (isFkViolation) {
-          // Audit partiel : auth est peut-etre deja supprime, on doit le tracer
+          // auth.users n'a pas encore ete touche : on trace, mais rien n'est casse.
           await supabaseAdmin.from('system_events').insert({
             event_type: 'staff_deleted_partial',
             payload: {
               auth_user_id: auth_user_id ?? null,
               staff_directory_id,
-              auth_deleted: authDeleted,
+              auth_deleted: false,
               sd_deleted: false,
+              tasks_cleaned: tasksCleaned,
               fk_error: delSdErr.message,
             },
             created_by: callerId,
@@ -156,7 +219,7 @@ Deno.serve(async (req) => {
                 'Ce membre est lie a des donnees (shifts, taches, incidents...). ' +
                 'Desactivez-le plutot via is_active=false.',
               code: 'FK_VIOLATION',
-              partial: { auth_deleted: authDeleted },
+              partial: { auth_deleted: false },
             },
             409
           )
@@ -167,7 +230,32 @@ Deno.serve(async (req) => {
       sdDeleted = true
     }
 
-    // -- 6. Audit succes ----------------------------------------------------
+    // -- 7. Suppression auth.users (si auth_user_id fourni) -----------------
+    // Cascade automatique vers profiles via FK profiles.id -> auth.users.id
+    let authDeleted = false
+    if (auth_user_id) {
+      const { error: delAuthErr } = await supabaseAdmin.auth.admin.deleteUser(auth_user_id)
+      if (delAuthErr) {
+        // staff_directory est peut-etre deja supprime : etat partiel a tracer.
+        await supabaseAdmin.from('system_events').insert({
+          event_type: 'staff_deleted_partial',
+          payload: {
+            auth_user_id,
+            staff_directory_id: staff_directory_id ?? null,
+            auth_deleted: false,
+            sd_deleted: sdDeleted,
+            tasks_cleaned: tasksCleaned,
+            auth_error: delAuthErr.message,
+          },
+          created_by: callerId,
+        })
+
+        return json({ error: `Suppression auth.users echouee : ${delAuthErr.message}` }, 500)
+      }
+      authDeleted = true
+    }
+
+    // -- 8. Audit succes ----------------------------------------------------
     await supabaseAdmin.from('system_events').insert({
       event_type: 'staff_deleted',
       payload: {
@@ -175,6 +263,7 @@ Deno.serve(async (req) => {
         staff_directory_id: staff_directory_id ?? null,
         auth_deleted: authDeleted,
         sd_deleted: sdDeleted,
+        tasks_cleaned: tasksCleaned,
       },
       created_by: callerId,
     })

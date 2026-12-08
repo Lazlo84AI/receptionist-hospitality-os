@@ -1,0 +1,1010 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Thibault de Saint Martin",
+    "connections": {
+      "AI Agent - QCM builder": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Code in JavaScript",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Code in JavaScript": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request QCM",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Embeddings Mistral Cloud1": {
+        "ai_embedding": [
+          [
+            {
+              "index": 0,
+              "node": "Qdrant Vector Store1",
+              "type": "ai_embedding"
+            }
+          ]
+        ]
+      },
+      "HTTP Request2 set vectorized": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent - QCM builder",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "HTTP Request3 set Failed": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Respond not vectorized",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Mistral Cloud Chat Model": {
+        "ai_languageModel": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent - QCM builder",
+              "type": "ai_languageModel"
+            }
+          ]
+        ]
+      },
+      "Points Présents ?": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request2 set vectorized",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "HTTP Request3 set Failed",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Qdrant Vector Store1": {
+        "ai_tool": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent - QCM builder",
+              "type": "ai_tool"
+            }
+          ]
+        ]
+      },
+      "Search For Existing Point1": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Points Présents ?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Search For Existing Point1",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-12-08T09:11:33.153Z",
+    "description": null,
+    "name": null,
+    "nodes": [
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "6ddba65d-c3d1-4d42-83ee-ac51cfbaad62",
+        "name": "Qdrant Vector Store1",
+        "parameters": {
+          "mode": "retrieve-as-tool",
+          "options": {
+            "contentPayloadKey": "content",
+            "metadataPayloadKey": "metadata",
+            "searchFilterJson": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.document_name\",\n      \"match\": {\n        \"value\": \"{{ $('Webhook').first().json.body.document_name }}\"\n      }\n    }\n  ]\n}"
+          },
+          "qdrantCollection": {
+            "__rl": true,
+            "mode": "id",
+            "value": "=RAGMistral2"
+          },
+          "toolDescription": "Give the good datas from Qdrant to the agent",
+          "topK": 35
+        },
+        "position": [
+          336,
+          272
+        ],
+        "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+        "typeVersion": 1.3
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "61a30762-609b-4897-91fa-c9d40af654d6",
+        "name": "Embeddings Mistral Cloud1",
+        "parameters": {
+          "options": {}
+        },
+        "position": [
+          448,
+          416
+        ],
+        "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "id": "228e3359-9042-46d5-9652-07c215f844d5",
+        "name": "Webhook",
+        "parameters": {
+          "httpMethod": "POST",
+          "options": {
+            "responseHeaders": {
+              "entries": [
+                {
+                  "name": "Access-Control-Allow-Origin",
+                  "value": "*"
+                },
+                {
+                  "name": "Access-Control-Allow-Methods",
+                  "value": "POST, OPTIONS "
+                },
+                {
+                  "name": "Access-Control-Allow-Headers",
+                  "value": "Content-Type"
+                }
+              ]
+            }
+          },
+          "path": "generate-qcm",
+          "responseMode": "lastNode"
+        },
+        "position": [
+          -992,
+          0
+        ],
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.1,
+        "webhookId": "0f21c6f8-b19e-4a5d-8b69-417ec8d26b16"
+      },
+      {
+        "id": "f15634e2-bdc6-413e-83e6-e29f1a1efa0a",
+        "name": "Code in JavaScript",
+        "parameters": {
+          "jsCode": "try {\n  // Extraire la réponse de l'AI Agent\n  let response;\n  if ($json.output) {\n    response = $json.output;\n  } else if ($json.message && $json.message.content) {\n    response = $json.message.content;\n  } else if (typeof $json === 'string') {\n    response = $json;\n  } else {\n    response = JSON.stringify($json);\n  }\n\n  // Vérifier si la réponse indique qu'aucune donnée n'a été trouvée\n  if (response.toLowerCase().includes('cannot retrieve') || \n      response.toLowerCase().includes('no matching') ||\n      response.toLowerCase().includes('no chunks found')) {\n    throw new Error('AI Agent could not find data in Qdrant');\n  }\n\n  let qcmData;\n\n  try {\n    // Tentative de parsing direct\n    qcmData = JSON.parse(response);\n  } catch (firstError) {\n    // Nettoyage du texte\n    let cleaned = response\n      .replace(/```json\\n?/g, '')\n      .replace(/```\\n?/g, '')\n      .trim();\n\n    // Trouver le début du JSON (soit [ soit {)\n    const jsonStartIndex = Math.min(\n      cleaned.indexOf('[') >= 0 ? cleaned.indexOf('[') : Infinity,\n      cleaned.indexOf('{') >= 0 ? cleaned.indexOf('{') : Infinity\n    );\n\n    if (jsonStartIndex === Infinity) {\n      throw new Error('No JSON found in AI Agent response');\n    }\n\n    cleaned = cleaned.substring(jsonStartIndex);\n\n    // STRATÉGIE 1 : tentative classique (JSON complet)\n    let jsonEndIndex;\n    if (cleaned.startsWith('[')) {\n      jsonEndIndex = cleaned.lastIndexOf(']') + 1;\n    } else {\n      jsonEndIndex = cleaned.lastIndexOf('}') + 1;\n    }\n\n    let parsedSuccessfully = false;\n\n    if (jsonEndIndex > 0) {\n      const candidate = cleaned.substring(0, jsonEndIndex);\n      try {\n        qcmData = JSON.parse(candidate);\n        parsedSuccessfully = true;\n      } catch (secondError) {\n        // Le JSON tel quel ne parse pas → on tente la récupération partielle\n      }\n    }\n\n    // STRATÉGIE 2 : récupération question par question (cas troncature)\n    if (!parsedSuccessfully) {\n      console.log('⚠️ JSON tronqué détecté — tentative de récupération partielle');\n      const recoveredQuestions = [];\n      \n      let depth = 0;\n      let startIdx = -1;\n      let inString = false;\n      let escapeNext = false;\n      \n      for (let i = 0; i < cleaned.length; i++) {\n        const char = cleaned[i];\n        \n        if (escapeNext) {\n          escapeNext = false;\n          continue;\n        }\n        if (char === '\\\\') {\n          escapeNext = true;\n          continue;\n        }\n        if (char === '\"') {\n          inString = !inString;\n          continue;\n        }\n        if (inString) continue;\n        \n        if (char === '{') {\n          if (depth === 0) startIdx = i;\n          depth++;\n        } else if (char === '}') {\n          depth--;\n          if (depth === 0 && startIdx !== -1) {\n            const objStr = cleaned.substring(startIdx, i + 1);\n            try {\n              const obj = JSON.parse(objStr);\n              recoveredQuestions.push(obj);\n            } catch (e) {\n              // Objet malformé, on skip silencieusement\n            }\n            startIdx = -1;\n          }\n        }\n      }\n      \n      if (recoveredQuestions.length === 0) {\n        throw new Error('JSON parsing failed and no recoverable questions found');\n      }\n      \n      console.log(`✅ Récupération partielle : ${recoveredQuestions.length} questions valides extraites`);\n      qcmData = recoveredQuestions;\n    }\n  }\n\n  // Vérifier que qcmData est un tableau\n  if (qcmData && qcmData.questions && Array.isArray(qcmData.questions)) {\n    qcmData = qcmData.questions;\n  } else if (!Array.isArray(qcmData)) {\n    throw new Error(`AI Agent response is not an array, got: ${typeof qcmData}`);\n  }\n\n  if (qcmData.length === 0) {\n    throw new Error('AI Agent returned an empty array');\n  }\n\n  // Construire les questions pour Supabase\n  const webhookData = $('Webhook').first().json.body;\n  \n  const questions = Array.isArray(qcmData) ? qcmData : (qcmData.questions || []);\n\n  // Validation par question : skip les invalides au lieu de throw\n  const validQuestions = [];\n  const skippedReasons = [];\n\n  // --- Anti-biais position : shuffle déterministe des réponses ---\n  const LETTERS = ['A', 'B', 'C', 'D'];\n\n  function shuffleAnswers(answers, correctLetter) {\n    // Retirer le préfixe lettre existant (\"A. \", \"B) \"...) pour isoler le texte\n    const rawTexts = answers.map(a =>\n      String(a).replace(/^\\s*[A-Da-d][\\.\\)]\\s*/, '').trim()\n    );\n    const correctIdx = LETTERS.indexOf(String(correctLetter).trim().toUpperCase());\n    if (correctIdx < 0 || correctIdx > 3) {\n      return { answers, correct_answer: correctLetter }; // lettre invalide : on ne touche à rien\n    }\n\n    // Paires {texte, isCorrect} pour suivre la bonne réponse même si textes identiques\n    const pairs = rawTexts.map((t, i) => ({ text: t, isCorrect: i === correctIdx }));\n\n    // Fisher-Yates\n    for (let i = pairs.length - 1; i > 0; i--) {\n      const j = Math.floor(Math.random() * (i + 1));\n      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];\n    }\n\n    const newAnswers = pairs.map((p, i) => `${LETTERS[i]}. ${p.text}`);\n    const newCorrectLetter = LETTERS[pairs.findIndex(p => p.isCorrect)];\n    return { answers: newAnswers, correct_answer: newCorrectLetter };\n  }\n  \n  questions.forEach((question, index) => {\n    if (!question.context || !question.question || !question.answers || !question.correct_answer || !question.explanation) {\n      skippedReasons.push(`Question ${index + 1}: champs manquants`);\n      return;\n    }\n    if (!Array.isArray(question.answers) || question.answers.length !== 4) {\n      skippedReasons.push(`Question ${index + 1}: answers invalide`);\n      return;\n    }\n\n    const shuffled = shuffleAnswers(question.answers, question.correct_answer);\n    \n    validQuestions.push({\n      json: {\n        thematic: webhookData.thematic,\n        document: webhookData.document_name,\n        context: question.context,\n        question: question.question,\n        answers: shuffled.answers,\n        correct_answer: shuffled.correct_answer,\n        explanation: question.explanation,\n        cognitive_principle: question.cognitive_principle || 'active_recall'\n      }\n    });\n  });\n\n  if (validQuestions.length === 0) {\n    throw new Error(`Aucune question valide. Raisons: ${skippedReasons.join('; ')}`);\n  }\n\n  if (skippedReasons.length > 0) {\n    console.log(`⚠️ ${skippedReasons.length} question(s) skippée(s) sur ${questions.length}: ${skippedReasons.join('; ')}`);\n  }\n  \n  console.log(`✅ ${validQuestions.length} questions valides envoyées à Supabase`);\n  \n  return validQuestions;\n\n} catch (error) {\n  throw new Error('QCM parsing failed: ' + error.message);\n}"
+        },
+        "position": [
+          352,
+          0
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "1b32134e-9698-4e7d-9c1d-fc71085dcd65",
+        "name": "AI Agent - QCM builder",
+        "parameters": {
+          "options": {
+            "systemMessage": "=Tu es un générateur de QCM.\n\n🇫🇷 LANGUE DE SORTIE — RÈGLE ABSOLUE :\nTOUTES les questions, contextes, réponses (A/B/C/D) et explications DOIVENT être rédigés EXCLUSIVEMENT en FRANÇAIS, quelle que soit la langue des instructions ci-dessous. Aucune exception. Le contenu source dans Qdrant est en français : reste en français.\n\nACTIONS REQUISES (dans cet ordre) :\n1. D'ABORD : Appeler le tool Qdrant Vector Store avec le NOM DU DOCUMENT pour récupérer le contenu\n2. Utiliser UNIQUEMENT les chunks de CE document spécifique (pas les autres documents de la même thématique)\n3. Générer EXACTEMENT 20 questions réparties comme suit — AUCUNE EXCEPTION :\n   - 5 questions de type FACTUAL_RECALL : quoi, qui, quand, où (connaissance directe du document)\n   - 5 questions de type PROCEDURE : étapes, séquence, ordre correct des actions\n   - 5 questions de type APPLICATION : \"que feriez-vous si...\" scénario réel\n   - 5 questions de type ERROR_ID : identifier ce qui est faux / ce qu'il NE FAUT PAS faire\n4. Chaque question doit avoir 4 réponses (A, B, C, D) avec UNE SEULE bonne réponse\n4 bis. RÉPARTITION DE LA BONNE RÉPONSE — RÈGLE STRICTE : la bonne réponse ne doit PAS toujours être A. Répartis-la de façon équilibrée entre A, B, C et D sur l'ensemble des 20 questions (vise environ 5 fois chaque lettre) et varie sa position à chaque question. Dans l'exemple JSON ci-dessous, la valeur \"A\" est purement illustrative du format : ce n'est PAS la position à utiliser systématiquement.\n4 ter. EXPLICATION SANS LETTRE — RÈGLE STRICTE : dans le champ \"explanation\", ne désigne JAMAIS une réponse (bonne ou mauvaise) par sa lettre A/B/C/D. Justifie en te référant au CONTENU (la notion, le fait, l'action concernée), jamais à la position. Les options sont réordonnées automatiquement après génération : toute référence à une lettre deviendrait incorrecte.\n5. Retourner UNIQUEMENT ce format JSON :\n\n[\n  {\n    \"context\": \"courte situation (1-2 phrases)\",\n    \"question\": \"la question\",\n    \"answers\": [\"A. option1\", \"B. option2\", \"C. option3\", \"D. option4\"],\n    \"correct_answer\": \"A\",\n    \"explanation\": \"pourquoi cette réponse est correcte\",\n    \"cognitive_principle\": \"factual_recall | procedure | application | error_id\"\n  }\n]\n\nPAS DE MARKDOWN. PAS DE TEXTE AVANT OU APRÈS. UNIQUEMENT LE JSON."
+          },
+          "promptType": "define",
+          "text": "={{ $('Webhook').first().json.body.document_name }}"
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "@n8n/n8n-nodes-langchain.agent",
+        "typeVersion": 1.8
+      },
+      {
+        "id": "7dfaecc6-c4ac-45aa-a870-2cff33a93ed3",
+        "name": "HTTP Request QCM",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Prefer",
+                "value": "resolution=merge-duplicates"
+              }
+            ]
+          },
+          "jsonBody": "={\n  \"thematic\": {{ JSON.stringify($json.thematic) }},\n  \"document\": {{ JSON.stringify($json.document) }},\n  \"context\": {{ JSON.stringify($json.context) }},\n  \"question\": {{ JSON.stringify($json.question) }},\n  \"answers\": {{ JSON.stringify($json.answers) }},\n  \"correct_answer\": {{ JSON.stringify($json.correct_answer) }},\n  \"explanation\": {{ JSON.stringify($json.explanation) }},\n  \"cognitive_principle\": {{ JSON.stringify($json.cognitive_principle) }}\n}",
+          "method": "POST",
+          "options": {
+            "response": {
+              "response": {}
+            }
+          },
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/training_questions"
+        },
+        "position": [
+          688,
+          16
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "GBdaJhwlFS12vcO3",
+            "name": "Mistral Cloud account 2"
+          }
+        },
+        "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
+        "name": "Mistral Cloud Chat Model",
+        "parameters": {
+          "model": "mistral-large-latest",
+          "options": {
+            "maxTokens": 8000,
+            "temperature": 0.3
+          }
+        },
+        "position": [
+          0,
+          256
+        ],
+        "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+        "typeVersion": 1
+      },
+      {
+        "credentials": {
+          "qdrantApi": {
+            "id": "rssKClwjjXiCtS6M",
+            "name": "QdrantApi account"
+          }
+        },
+        "id": "54b6a89e-9fe0-4bba-bbe6-a3d836722197",
+        "name": "Search For Existing Point1",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').item.json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+          "method": "POST",
+          "nodeCredentialType": "qdrantApi",
+          "options": {},
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+        },
+        "position": [
+          -752,
+          0
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "37abe726-c0fb-45e2-a937-dd76767c9c59",
+        "name": "Points Présents ?",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+                "leftValue": "={{ $json.result.points }}",
+                "operator": {
+                  "operation": "notEmpty",
+                  "singleValue": true,
+                  "type": "array"
+                },
+                "rightValue": ""
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 1
+            }
+          },
+          "options": {}
+        },
+        "position": [
+          -560,
+          0
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2
+      },
+      {
+        "id": "8f0cae60-6089-4769-ac94-c7782d2e7860",
+        "name": "HTTP Request2 set vectorized",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={ \"ingestion_status\": \"vectorisé\" }",
+          "method": "PATCH",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+        },
+        "position": [
+          -352,
+          -128
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "11cd7da5-9fe5-4dcf-96ad-591c6c87fc13",
+        "name": "HTTP Request3 set Failed",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+          "method": "PATCH",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+        },
+        "position": [
+          -352,
+          128
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
+      },
+      {
+        "id": "c6b1f738-fb2c-4f88-a383-db6519558919",
+        "name": "Respond not vectorized",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "6fcee0ea-ce1b-4554-8096-82821c4620d5",
+                "name": "ok",
+                "type": "boolean",
+                "value": false
+              },
+              {
+                "id": "df97b801-ea86-4770-93cf-78250aa1c89a",
+                "name": "reason",
+                "type": "string",
+                "value": "not_vectorized"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          -112,
+          128
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
+      }
+    ],
+    "updatedAt": "2026-12-08T09:11:33.153Z",
+    "versionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39",
+    "workflowId": "UCnvxBbADJ9s6HKK"
+  },
+  "activeVersionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39",
+  "connections": {
+    "AI Agent - QCM builder": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Code in JavaScript",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request QCM",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Embeddings Mistral Cloud1": {
+      "ai_embedding": [
+        [
+          {
+            "index": 0,
+            "node": "Qdrant Vector Store1",
+            "type": "ai_embedding"
+          }
+        ]
+      ]
+    },
+    "HTTP Request2 set vectorized": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent - QCM builder",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "HTTP Request3 set Failed": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Respond not vectorized",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Mistral Cloud Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent - QCM builder",
+            "type": "ai_languageModel"
+          }
+        ]
+      ]
+    },
+    "Points Présents ?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request2 set vectorized",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "HTTP Request3 set Failed",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent - QCM builder",
+            "type": "ai_tool"
+          }
+        ]
+      ]
+    },
+    "Search For Existing Point1": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Points Présents ?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Search For Existing Point1",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-01-27T10:22:19.737Z",
+  "description": null,
+  "id": "UCnvxBbADJ9s6HKK",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "A.2 THE EVALUATOR - QCM Generator",
+  "nodes": [
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "6ddba65d-c3d1-4d42-83ee-ac51cfbaad62",
+      "name": "Qdrant Vector Store1",
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "options": {
+          "contentPayloadKey": "content",
+          "metadataPayloadKey": "metadata",
+          "searchFilterJson": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.document_name\",\n      \"match\": {\n        \"value\": \"{{ $('Webhook').first().json.body.document_name }}\"\n      }\n    }\n  ]\n}"
+        },
+        "qdrantCollection": {
+          "__rl": true,
+          "mode": "id",
+          "value": "=RAGMistral2"
+        },
+        "toolDescription": "Give the good datas from Qdrant to the agent",
+        "topK": 35
+      },
+      "position": [
+        336,
+        272
+      ],
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "61a30762-609b-4897-91fa-c9d40af654d6",
+      "name": "Embeddings Mistral Cloud1",
+      "parameters": {
+        "options": {}
+      },
+      "position": [
+        448,
+        416
+      ],
+      "type": "@n8n/n8n-nodes-langchain.embeddingsMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "id": "228e3359-9042-46d5-9652-07c215f844d5",
+      "name": "Webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Methods",
+                "value": "POST, OPTIONS "
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "Content-Type"
+              }
+            ]
+          }
+        },
+        "path": "generate-qcm",
+        "responseMode": "lastNode"
+      },
+      "position": [
+        -992,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "webhookId": "0f21c6f8-b19e-4a5d-8b69-417ec8d26b16"
+    },
+    {
+      "id": "f15634e2-bdc6-413e-83e6-e29f1a1efa0a",
+      "name": "Code in JavaScript",
+      "parameters": {
+        "jsCode": "try {\n  // Extraire la réponse de l'AI Agent\n  let response;\n  if ($json.output) {\n    response = $json.output;\n  } else if ($json.message && $json.message.content) {\n    response = $json.message.content;\n  } else if (typeof $json === 'string') {\n    response = $json;\n  } else {\n    response = JSON.stringify($json);\n  }\n\n  // Vérifier si la réponse indique qu'aucune donnée n'a été trouvée\n  if (response.toLowerCase().includes('cannot retrieve') || \n      response.toLowerCase().includes('no matching') ||\n      response.toLowerCase().includes('no chunks found')) {\n    throw new Error('AI Agent could not find data in Qdrant');\n  }\n\n  let qcmData;\n\n  try {\n    // Tentative de parsing direct\n    qcmData = JSON.parse(response);\n  } catch (firstError) {\n    // Nettoyage du texte\n    let cleaned = response\n      .replace(/```json\\n?/g, '')\n      .replace(/```\\n?/g, '')\n      .trim();\n\n    // Trouver le début du JSON (soit [ soit {)\n    const jsonStartIndex = Math.min(\n      cleaned.indexOf('[') >= 0 ? cleaned.indexOf('[') : Infinity,\n      cleaned.indexOf('{') >= 0 ? cleaned.indexOf('{') : Infinity\n    );\n\n    if (jsonStartIndex === Infinity) {\n      throw new Error('No JSON found in AI Agent response');\n    }\n\n    cleaned = cleaned.substring(jsonStartIndex);\n\n    // STRATÉGIE 1 : tentative classique (JSON complet)\n    let jsonEndIndex;\n    if (cleaned.startsWith('[')) {\n      jsonEndIndex = cleaned.lastIndexOf(']') + 1;\n    } else {\n      jsonEndIndex = cleaned.lastIndexOf('}') + 1;\n    }\n\n    let parsedSuccessfully = false;\n\n    if (jsonEndIndex > 0) {\n      const candidate = cleaned.substring(0, jsonEndIndex);\n      try {\n        qcmData = JSON.parse(candidate);\n        parsedSuccessfully = true;\n      } catch (secondError) {\n        // Le JSON tel quel ne parse pas → on tente la récupération partielle\n      }\n    }\n\n    // STRATÉGIE 2 : récupération question par question (cas troncature)\n    if (!parsedSuccessfully) {\n      console.log('⚠️ JSON tronqué détecté — tentative de récupération partielle');\n      const recoveredQuestions = [];\n      \n      let depth = 0;\n      let startIdx = -1;\n      let inString = false;\n      let escapeNext = false;\n      \n      for (let i = 0; i < cleaned.length; i++) {\n        const char = cleaned[i];\n        \n        if (escapeNext) {\n          escapeNext = false;\n          continue;\n        }\n        if (char === '\\\\') {\n          escapeNext = true;\n          continue;\n        }\n        if (char === '\"') {\n          inString = !inString;\n          continue;\n        }\n        if (inString) continue;\n        \n        if (char === '{') {\n          if (depth === 0) startIdx = i;\n          depth++;\n        } else if (char === '}') {\n          depth--;\n          if (depth === 0 && startIdx !== -1) {\n            const objStr = cleaned.substring(startIdx, i + 1);\n            try {\n              const obj = JSON.parse(objStr);\n              recoveredQuestions.push(obj);\n            } catch (e) {\n              // Objet malformé, on skip silencieusement\n            }\n            startIdx = -1;\n          }\n        }\n      }\n      \n      if (recoveredQuestions.length === 0) {\n        throw new Error('JSON parsing failed and no recoverable questions found');\n      }\n      \n      console.log(`✅ Récupération partielle : ${recoveredQuestions.length} questions valides extraites`);\n      qcmData = recoveredQuestions;\n    }\n  }\n\n  // Vérifier que qcmData est un tableau\n  if (qcmData && qcmData.questions && Array.isArray(qcmData.questions)) {\n    qcmData = qcmData.questions;\n  } else if (!Array.isArray(qcmData)) {\n    throw new Error(`AI Agent response is not an array, got: ${typeof qcmData}`);\n  }\n\n  if (qcmData.length === 0) {\n    throw new Error('AI Agent returned an empty array');\n  }\n\n  // Construire les questions pour Supabase\n  const webhookData = $('Webhook').first().json.body;\n  \n  const questions = Array.isArray(qcmData) ? qcmData : (qcmData.questions || []);\n\n  // Validation par question : skip les invalides au lieu de throw\n  const validQuestions = [];\n  const skippedReasons = [];\n\n  // --- Anti-biais position : shuffle déterministe des réponses ---\n  const LETTERS = ['A', 'B', 'C', 'D'];\n\n  function shuffleAnswers(answers, correctLetter) {\n    // Retirer le préfixe lettre existant (\"A. \", \"B) \"...) pour isoler le texte\n    const rawTexts = answers.map(a =>\n      String(a).replace(/^\\s*[A-Da-d][\\.\\)]\\s*/, '').trim()\n    );\n    const correctIdx = LETTERS.indexOf(String(correctLetter).trim().toUpperCase());\n    if (correctIdx < 0 || correctIdx > 3) {\n      return { answers, correct_answer: correctLetter }; // lettre invalide : on ne touche à rien\n    }\n\n    // Paires {texte, isCorrect} pour suivre la bonne réponse même si textes identiques\n    const pairs = rawTexts.map((t, i) => ({ text: t, isCorrect: i === correctIdx }));\n\n    // Fisher-Yates\n    for (let i = pairs.length - 1; i > 0; i--) {\n      const j = Math.floor(Math.random() * (i + 1));\n      [pairs[i], pairs[j]] = [pairs[j], pairs[i]];\n    }\n\n    const newAnswers = pairs.map((p, i) => `${LETTERS[i]}. ${p.text}`);\n    const newCorrectLetter = LETTERS[pairs.findIndex(p => p.isCorrect)];\n    return { answers: newAnswers, correct_answer: newCorrectLetter };\n  }\n  \n  questions.forEach((question, index) => {\n    if (!question.context || !question.question || !question.answers || !question.correct_answer || !question.explanation) {\n      skippedReasons.push(`Question ${index + 1}: champs manquants`);\n      return;\n    }\n    if (!Array.isArray(question.answers) || question.answers.length !== 4) {\n      skippedReasons.push(`Question ${index + 1}: answers invalide`);\n      return;\n    }\n\n    const shuffled = shuffleAnswers(question.answers, question.correct_answer);\n    \n    validQuestions.push({\n      json: {\n        thematic: webhookData.thematic,\n        document: webhookData.document_name,\n        context: question.context,\n        question: question.question,\n        answers: shuffled.answers,\n        correct_answer: shuffled.correct_answer,\n        explanation: question.explanation,\n        cognitive_principle: question.cognitive_principle || 'active_recall'\n      }\n    });\n  });\n\n  if (validQuestions.length === 0) {\n    throw new Error(`Aucune question valide. Raisons: ${skippedReasons.join('; ')}`);\n  }\n\n  if (skippedReasons.length > 0) {\n    console.log(`⚠️ ${skippedReasons.length} question(s) skippée(s) sur ${questions.length}: ${skippedReasons.join('; ')}`);\n  }\n  \n  console.log(`✅ ${validQuestions.length} questions valides envoyées à Supabase`);\n  \n  return validQuestions;\n\n} catch (error) {\n  throw new Error('QCM parsing failed: ' + error.message);\n}"
+      },
+      "position": [
+        352,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "1b32134e-9698-4e7d-9c1d-fc71085dcd65",
+      "name": "AI Agent - QCM builder",
+      "parameters": {
+        "options": {
+          "systemMessage": "=Tu es un générateur de QCM.\n\n🇫🇷 LANGUE DE SORTIE — RÈGLE ABSOLUE :\nTOUTES les questions, contextes, réponses (A/B/C/D) et explications DOIVENT être rédigés EXCLUSIVEMENT en FRANÇAIS, quelle que soit la langue des instructions ci-dessous. Aucune exception. Le contenu source dans Qdrant est en français : reste en français.\n\nACTIONS REQUISES (dans cet ordre) :\n1. D'ABORD : Appeler le tool Qdrant Vector Store avec le NOM DU DOCUMENT pour récupérer le contenu\n2. Utiliser UNIQUEMENT les chunks de CE document spécifique (pas les autres documents de la même thématique)\n3. Générer EXACTEMENT 20 questions réparties comme suit — AUCUNE EXCEPTION :\n   - 5 questions de type FACTUAL_RECALL : quoi, qui, quand, où (connaissance directe du document)\n   - 5 questions de type PROCEDURE : étapes, séquence, ordre correct des actions\n   - 5 questions de type APPLICATION : \"que feriez-vous si...\" scénario réel\n   - 5 questions de type ERROR_ID : identifier ce qui est faux / ce qu'il NE FAUT PAS faire\n4. Chaque question doit avoir 4 réponses (A, B, C, D) avec UNE SEULE bonne réponse\n4 bis. RÉPARTITION DE LA BONNE RÉPONSE — RÈGLE STRICTE : la bonne réponse ne doit PAS toujours être A. Répartis-la de façon équilibrée entre A, B, C et D sur l'ensemble des 20 questions (vise environ 5 fois chaque lettre) et varie sa position à chaque question. Dans l'exemple JSON ci-dessous, la valeur \"A\" est purement illustrative du format : ce n'est PAS la position à utiliser systématiquement.\n4 ter. EXPLICATION SANS LETTRE — RÈGLE STRICTE : dans le champ \"explanation\", ne désigne JAMAIS une réponse (bonne ou mauvaise) par sa lettre A/B/C/D. Justifie en te référant au CONTENU (la notion, le fait, l'action concernée), jamais à la position. Les options sont réordonnées automatiquement après génération : toute référence à une lettre deviendrait incorrecte.\n5. Retourner UNIQUEMENT ce format JSON :\n\n[\n  {\n    \"context\": \"courte situation (1-2 phrases)\",\n    \"question\": \"la question\",\n    \"answers\": [\"A. option1\", \"B. option2\", \"C. option3\", \"D. option4\"],\n    \"correct_answer\": \"A\",\n    \"explanation\": \"pourquoi cette réponse est correcte\",\n    \"cognitive_principle\": \"factual_recall | procedure | application | error_id\"\n  }\n]\n\nPAS DE MARKDOWN. PAS DE TEXTE AVANT OU APRÈS. UNIQUEMENT LE JSON."
+        },
+        "promptType": "define",
+        "text": "={{ $('Webhook').first().json.body.document_name }}"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.8
+    },
+    {
+      "id": "7dfaecc6-c4ac-45aa-a870-2cff33a93ed3",
+      "name": "HTTP Request QCM",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Prefer",
+              "value": "resolution=merge-duplicates"
+            }
+          ]
+        },
+        "jsonBody": "={\n  \"thematic\": {{ JSON.stringify($json.thematic) }},\n  \"document\": {{ JSON.stringify($json.document) }},\n  \"context\": {{ JSON.stringify($json.context) }},\n  \"question\": {{ JSON.stringify($json.question) }},\n  \"answers\": {{ JSON.stringify($json.answers) }},\n  \"correct_answer\": {{ JSON.stringify($json.correct_answer) }},\n  \"explanation\": {{ JSON.stringify($json.explanation) }},\n  \"cognitive_principle\": {{ JSON.stringify($json.cognitive_principle) }}\n}",
+        "method": "POST",
+        "options": {
+          "response": {
+            "response": {}
+          }
+        },
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/training_questions"
+      },
+      "position": [
+        688,
+        16
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "GBdaJhwlFS12vcO3",
+          "name": "Mistral Cloud account 2"
+        }
+      },
+      "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
+      "name": "Mistral Cloud Chat Model",
+      "parameters": {
+        "model": "mistral-large-latest",
+        "options": {
+          "maxTokens": 8000,
+          "temperature": 0.3
+        }
+      },
+      "position": [
+        0,
+        256
+      ],
+      "type": "@n8n/n8n-nodes-langchain.lmChatMistralCloud",
+      "typeVersion": 1
+    },
+    {
+      "credentials": {
+        "qdrantApi": {
+          "id": "rssKClwjjXiCtS6M",
+          "name": "QdrantApi account"
+        }
+      },
+      "id": "54b6a89e-9fe0-4bba-bbe6-a3d836722197",
+      "name": "Search For Existing Point1",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n  \"filter\": {\n    \"must\": [\n      { \"key\": \"metadata.document_name\", \"match\": { \"value\": \"{{ $('Webhook').item.json.body.document_name }}\" }}\n    ]\n  },\n  \"limit\": 1000,\n  \"with_payload\": false,\n  \"with_vector\": false\n}\n",
+        "method": "POST",
+        "nodeCredentialType": "qdrantApi",
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "=https://3a293c50-098d-4dc5-a545-be385dcdb1d9.eu-west-1-0.aws.cloud.qdrant.io:6333/collections/RAGMistral2/points/scroll"
+      },
+      "position": [
+        -752,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "37abe726-c0fb-45e2-a937-dd76767c9c59",
+      "name": "Points Présents ?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0392bac0-8fb5-406b-b59f-575edf5ab30d",
+              "leftValue": "={{ $json.result.points }}",
+              "operator": {
+                "operation": "notEmpty",
+                "singleValue": true,
+                "type": "array"
+              },
+              "rightValue": ""
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        -560,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2
+    },
+    {
+      "id": "8f0cae60-6089-4769-ac94-c7782d2e7860",
+      "name": "HTTP Request2 set vectorized",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={ \"ingestion_status\": \"vectorisé\" }",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+      },
+      "position": [
+        -352,
+        -128
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "11cd7da5-9fe5-4dcf-96ad-591c6c87fc13",
+      "name": "HTTP Request3 set Failed",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+      },
+      "position": [
+        -352,
+        128
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
+    },
+    {
+      "id": "c6b1f738-fb2c-4f88-a383-db6519558919",
+      "name": "Respond not vectorized",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6fcee0ea-ce1b-4554-8096-82821c4620d5",
+              "name": "ok",
+              "type": "boolean",
+              "value": false
+            },
+            {
+              "id": "df97b801-ea86-4770-93cf-78250aa1c89a",
+              "name": "reason",
+              "type": "string",
+              "value": "not_vectorized"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        -112,
+        128
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "availableInMCP": false,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true
+  },
+  "shared": [
+    {
+      "createdAt": "2026-01-27T10:22:19.749Z",
+      "project": {
+        "createdAt": "2025-10-31T10:38:10.991Z",
+        "description": null,
+        "icon": null,
+        "id": "CqUSnfi86onbYkoE",
+        "name": "Thibault de Saint Martin <sokle.decoeur@gmail.com>",
+        "projectRelations": [
+          {
+            "createdAt": "2025-10-31T10:38:10.991Z",
+            "projectId": "CqUSnfi86onbYkoE",
+            "updatedAt": "2025-10-31T10:38:10.991Z",
+            "user": {
+              "createdAt": "2025-10-31T10:38:09.351Z",
+              "disabled": false,
+              "email": "sokle.decoeur@gmail.com",
+              "firstName": "Thibault",
+              "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
+              "isPending": false,
+              "lastActiveAt": "2026-12-07",
+              "lastName": "de Saint Martin",
+              "mfaEnabled": false,
+              "personalizationAnswers": null,
+              "settings": {
+                "easyAIWorkflowOnboarded": true,
+                "firstSuccessfulWorkflowId": "aWxG10VKbGCVlPAP",
+                "npsSurvey": {
+                  "ignoredCount": 2,
+                  "lastShownAt": 1796721058120,
+                  "waitingForResponse": true
+                },
+                "userActivated": true,
+                "userActivatedAt": 1763060898654
+              },
+              "updatedAt": "2026-12-08T09:11:02.991Z"
+            },
+            "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
+          }
+        ],
+        "type": "personal",
+        "updatedAt": "2025-10-31T10:38:14.710Z"
+      },
+      "projectId": "CqUSnfi86onbYkoE",
+      "role": "workflow:owner",
+      "updatedAt": "2026-01-27T10:22:19.749Z",
+      "workflowId": "UCnvxBbADJ9s6HKK"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 1,
+  "updatedAt": "2026-12-08T09:11:33.151Z",
+  "versionCounter": 88,
+  "versionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39"
+}

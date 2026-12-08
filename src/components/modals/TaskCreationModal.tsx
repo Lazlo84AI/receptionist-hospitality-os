@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Edit3, AlertTriangle, Heart, Clock, Check } from 'lucide-react';
+import { Edit3, AlertTriangle, Heart, Clock, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { useProfiles, useLocations } from '@/hooks/useSupabaseData';
 import { LocationSection } from '@/components/LocationSection';
@@ -69,7 +71,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
     originType: '',
     priority: 'normal',
     service: '',
-    assignedMember: '',
+    assignedMembers: [] as string[],
     location: '',
     description: '',
     guestName: '',
@@ -154,7 +156,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
       originType: '',
       priority: 'normal',
       service: '',
-      assignedMember: '',
+      assignedMembers: [] as string[],
       location: '',
       description: '',
       guestName: '',
@@ -210,14 +212,14 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
 
 
       // 2. VÉRIFICATION MEMBRE ASSIGNÉ OBLIGATOIRE
-      if (!formData.assignedMember) {
-        throw new Error('Please assign this task to a team member before creating it.');
+      if (formData.assignedMembers.length === 0) {
+        throw new Error('Please assign this task to at least one team member before creating it.');
       }
 
-      // 3. ID DU MEMBRE ASSIGNÉ
-      // La valeur du dropdown est désormais directement staff_directory.id
+      // 3. IDS DES MEMBRES ASSIGNÉS
+      // Les valeurs du sélecteur sont directement des staff_directory.id
       // (plus de re-match texte par full_name → fiable face aux homonymes).
-      const assignedMemberId = formData.assignedMember;
+      const assignedMemberIds = formData.assignedMembers;
 
 
       // 4. DONNÉES DU FORMULAIRE ADAPTÉES AU FORMAT TABLE TASK UNIFIÉE
@@ -228,7 +230,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
         priority: formData.priority || 'normal',   // ✅ VRAIES DONNÉES
         service: formData.service || 'reception', // ✅ VRAIES DONNÉES
         origin_type: formData.originType || 'team', // ✅ VRAIES DONNÉES
-        assigned_to: assignedMemberId ? [assignedMemberId] : null, // ✅ VRAIES DONNÉES
+        assigned_to: assignedMemberIds, // ✅ VRAIES DONNÉES
         location: formData.location || null,      // ✅ VRAIES DONNÉES
         status: 'pending',
         shift_id: activeShift.id,                 // ✅ LIEN VERS LE SHIFT ACTIF
@@ -507,7 +509,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                 onValueChange={(value) => setFormData(prev => ({ 
                   ...prev, 
                   service: value,
-                  assignedMember: ''
+                  assignedMembers: []
                 }))}
               >
                 <SelectTrigger>
@@ -526,23 +528,49 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                 Assigned Members *
               </label>
               {formData.service ? (
-                <Select 
-                  value={formData.assignedMember} 
-                  onValueChange={(value) => setFormData(prev => ({ ...prev, assignedMember: value }))}
-                >
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a member" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {hotelMembers
-                      .filter(member => member.effective_service === formData.service)
-                      .map((member) => (
-                        <SelectItem key={member.id} value={member.id}>
-                          {member.full_name || `${member.first_name} ${member.last_name}`} - {member.effective_hierarchy || '—'}
-                        </SelectItem>
-                      ))}
-                  </SelectContent>
-                </Select>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button
+                      type="button"
+                      className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                    >
+                      <span className={cn('truncate text-left', formData.assignedMembers.length === 0 && 'text-muted-foreground')}>
+                        {formData.assignedMembers.length === 0
+                          ? 'Select members'
+                          : hotelMembers
+                              .filter(member => formData.assignedMembers.includes(member.id))
+                              .map(member => member.full_name || `${member.first_name} ${member.last_name}`)
+                              .join(', ')}
+                      </span>
+                      <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-[--radix-popover-trigger-width] p-2" align="start">
+                    <div className="max-h-60 overflow-y-auto space-y-1">
+                      {hotelMembers
+                        .filter(member => member.effective_service === formData.service)
+                        .map((member) => (
+                          <label
+                            key={member.id}
+                            className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent cursor-pointer text-sm"
+                          >
+                            <Checkbox
+                              checked={formData.assignedMembers.includes(member.id)}
+                              onCheckedChange={() => setFormData(prev => ({
+                                ...prev,
+                                assignedMembers: prev.assignedMembers.includes(member.id)
+                                  ? prev.assignedMembers.filter(id => id !== member.id)
+                                  : [...prev.assignedMembers, member.id],
+                              }))}
+                            />
+                            <span>
+                              {member.full_name || `${member.first_name} ${member.last_name}`} - {member.effective_hierarchy || '—'}
+                            </span>
+                          </label>
+                        ))}
+                    </div>
+                  </PopoverContent>
+                </Popover>
               ) : (
                 <div className="h-10 flex items-center px-3 py-2 border border-input bg-muted text-muted-foreground rounded-md text-sm">
                   Select a service first

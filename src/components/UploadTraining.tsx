@@ -229,6 +229,9 @@ export function UploadTraining() {
 
       if (insertError) throw new Error(`Database insertion error: ${insertError.message}`);
 
+      // La formation est enregistrée quoi qu'il arrive ; seul le traitement N8N
+      // peut échouer. On le remonte au lieu de l'avaler dans un console.warn.
+      let generationFailed = false;
       try {
         const webhookResponse = await fetch('https://sokle.app.n8n.cloud/webhook/new-training-to-record', {
           method: 'POST',
@@ -239,15 +242,30 @@ export function UploadTraining() {
             file_url: publicUrl
           })
         });
-        if (!webhookResponse.ok) console.warn('Webhook failed but training was saved successfully');
+        if (!webhookResponse.ok) {
+          console.warn('Webhook failed but training was saved successfully');
+          generationFailed = true;
+        } else {
+          const payload = await webhookResponse.json().catch(() => null);
+          if (payload && payload.ok === false) generationFailed = true;
+        }
       } catch (webhookError) {
         console.warn('Webhook error (training was still saved):', webhookError);
+        generationFailed = true;
       }
 
       toast({
         title: "Training created successfully",
         description: `"${formData.title}" has been added to the knowledge base`,
       });
+
+      if (generationFailed) {
+        toast({
+          title: "Generation failed",
+          description: "The training could not be processed. Please try again or contact support.",
+          variant: "destructive",
+        });
+      }
 
       setFormData({ title: '', thematic: '', file: null });
       setIsOpen(false);
