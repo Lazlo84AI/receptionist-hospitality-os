@@ -70,7 +70,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
     category: '',
     originType: '',
     priority: 'normal',
-    service: '',
+    services: [] as string[],
     assignedMembers: [] as string[],
     location: '',
     description: '',
@@ -155,7 +155,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
       category: '',
       originType: '',
       priority: 'normal',
-      service: '',
+      services: [] as string[],
       assignedMembers: [] as string[],
       location: '',
       description: '',
@@ -211,7 +211,10 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
       console.log('✅ Active shift found:', activeShift.id);
 
 
-      // 2. VÉRIFICATION MEMBRE ASSIGNÉ OBLIGATOIRE
+      // 2. VÉRIFICATION SERVICE(S) ET MEMBRE(S) ASSIGNÉ(S) OBLIGATOIRES
+      if (formData.services.length === 0) {
+        throw new Error('Please select at least one service.');
+      }
       if (formData.assignedMembers.length === 0) {
         throw new Error('Please assign this task to at least one team member before creating it.');
       }
@@ -228,7 +231,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
         description: formData.description || null, // ✅ VRAIES DONNÉES
         category: formData.category,               // ✅ VRAIES DONNÉES
         priority: formData.priority || 'normal',   // ✅ VRAIES DONNÉES
-        service: formData.service || 'reception', // ✅ VRAIES DONNÉES
+        service: services.find(s => formData.services.includes(s.id))?.id || 'reception', // ✅ premier service coché (colonne enum mono-valeur)
         origin_type: formData.originType || 'team', // ✅ VRAIES DONNÉES
         assigned_to: assignedMemberIds, // ✅ VRAIES DONNÉES
         location: formData.location || null,      // ✅ VRAIES DONNÉES
@@ -363,6 +366,41 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
         variant: "destructive",
       });
     }
+  };
+
+  // Services cochés, dans l'ordre d'affichage de la liste `services`
+  const selectedServiceIds = services
+    .map(service => service.id)
+    .filter(id => formData.services.includes(id));
+
+  const memberDisplayName = (member: { full_name?: string | null; first_name?: string | null; last_name?: string | null }) =>
+    member.full_name || `${member.first_name || ''} ${member.last_name || ''}`.trim();
+
+  // Membres de TOUS les services cochés, triés par service puis par nom
+  const assignableMembers = hotelMembers
+    .filter(member => formData.services.includes(member.effective_service))
+    .sort((a, b) => {
+      const byService =
+        selectedServiceIds.indexOf(a.effective_service) - selectedServiceIds.indexOf(b.effective_service);
+      if (byService !== 0) return byService;
+      return memberDisplayName(a).localeCompare(memberDisplayName(b));
+    });
+
+  // Décocher un service retire de la sélection uniquement ses propres membres
+  const handleToggleService = (serviceId: string) => {
+    setFormData(prev => {
+      const wasSelected = prev.services.includes(serviceId);
+      return {
+        ...prev,
+        services: wasSelected
+          ? prev.services.filter(id => id !== serviceId)
+          : [...prev.services, serviceId],
+        assignedMembers: wasSelected
+          ? prev.assignedMembers.filter(memberId =>
+              hotelMembers.find(member => member.id === memberId)?.effective_service !== serviceId)
+          : prev.assignedMembers,
+      };
+    });
   };
 
   return (
@@ -502,32 +540,49 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-3">
               <label className="text-sm font-medium text-foreground">
-                Service *
+                Service(s) *
               </label>
-              <Select 
-                value={formData.service} 
-                onValueChange={(value) => setFormData(prev => ({ 
-                  ...prev, 
-                  service: value,
-                  assignedMembers: []
-                }))}
-              >
-                <SelectTrigger>
-                  <SelectValue placeholder="Select service" />
-                </SelectTrigger>
-                <SelectContent>
-                  {services.map((service) => (
-                    <SelectItem key={service.id} value={service.id}>{service.label}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                  >
+                    <span className={cn('truncate text-left', selectedServiceIds.length === 0 && 'text-muted-foreground')}>
+                      {selectedServiceIds.length === 0
+                        ? 'Select services'
+                        : services
+                            .filter(service => selectedServiceIds.includes(service.id))
+                            .map(service => service.label)
+                            .join(', ')}
+                    </span>
+                    <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-[--radix-popover-trigger-width] p-2" align="start">
+                  <div className="max-h-60 overflow-y-auto space-y-1">
+                    {services.map((service) => (
+                      <label
+                        key={service.id}
+                        className="flex items-center space-x-3 p-2 rounded-md hover:bg-accent cursor-pointer text-sm"
+                      >
+                        <Checkbox
+                          checked={formData.services.includes(service.id)}
+                          onCheckedChange={() => handleToggleService(service.id)}
+                        />
+                        <span>{service.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </PopoverContent>
+              </Popover>
             </div>
             
             <div className="space-y-3">
               <label className="text-sm font-medium text-foreground">
                 Assigned Members *
               </label>
-              {formData.service ? (
+              {selectedServiceIds.length > 0 ? (
                 <Popover>
                   <PopoverTrigger asChild>
                     <button
@@ -539,7 +594,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                           ? 'Select members'
                           : hotelMembers
                               .filter(member => formData.assignedMembers.includes(member.id))
-                              .map(member => member.full_name || `${member.first_name} ${member.last_name}`)
+                              .map(member => memberDisplayName(member))
                               .join(', ')}
                       </span>
                       <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
@@ -547,8 +602,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                   </PopoverTrigger>
                   <PopoverContent className="w-[--radix-popover-trigger-width] p-2" align="start">
                     <div className="max-h-60 overflow-y-auto space-y-1">
-                      {hotelMembers
-                        .filter(member => member.effective_service === formData.service)
+                      {assignableMembers
                         .map((member) => (
                           <label
                             key={member.id}
@@ -564,7 +618,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                               }))}
                             />
                             <span>
-                              {member.full_name || `${member.first_name} ${member.last_name}`} - {member.effective_hierarchy || '—'}
+                              {memberDisplayName(member)} - {member.effective_hierarchy || '—'}
                             </span>
                           </label>
                         ))}
