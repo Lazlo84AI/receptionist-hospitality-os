@@ -121,7 +121,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-08T04:36:03.940Z",
+    "createdAt": "2026-12-08T09:11:33.153Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -285,14 +285,14 @@
       {
         "credentials": {
           "mistralCloudApi": {
-            "id": "xgLyYKtgiy4IIVp6",
-            "name": "Mistral Cloud account"
+            "id": "GBdaJhwlFS12vcO3",
+            "name": "Mistral Cloud account 2"
           }
         },
         "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
         "name": "Mistral Cloud Chat Model",
         "parameters": {
-          "model": "mistral-medium-latest",
+          "model": "mistral-large-latest",
           "options": {
             "maxTokens": 8000,
             "temperature": 0.3
@@ -457,8 +457,6 @@
               }
             ]
           },
-          "includeOtherFields": false,
-          "mode": "manual",
           "options": {}
         },
         "position": [
@@ -469,11 +467,11 @@
         "typeVersion": 3.4
       }
     ],
-    "updatedAt": "2026-12-08T04:36:03.940Z",
-    "versionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8",
+    "updatedAt": "2026-12-08T09:11:33.153Z",
+    "versionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39",
     "workflowId": "UCnvxBbADJ9s6HKK"
   },
-  "activeVersionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8",
+  "activeVersionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39",
   "connections": {
     "AI Agent - QCM builder": {
       "main": [
@@ -762,14 +760,14 @@
     {
       "credentials": {
         "mistralCloudApi": {
-          "id": "xgLyYKtgiy4IIVp6",
-          "name": "Mistral Cloud account"
+          "id": "GBdaJhwlFS12vcO3",
+          "name": "Mistral Cloud account 2"
         }
       },
       "id": "df39f309-f381-4ce3-a1f2-e7a54da8caec",
       "name": "Mistral Cloud Chat Model",
       "parameters": {
-        "model": "mistral-medium-latest",
+        "model": "mistral-large-latest",
         "options": {
           "maxTokens": 8000,
           "temperature": 0.3
@@ -934,8 +932,6 @@
             }
           ]
         },
-        "includeOtherFields": false,
-        "mode": "manual",
         "options": {}
       },
       "position": [
@@ -984,14 +980,14 @@
                 "easyAIWorkflowOnboarded": true,
                 "firstSuccessfulWorkflowId": "aWxG10VKbGCVlPAP",
                 "npsSurvey": {
-                  "ignoredCount": 1,
-                  "lastShownAt": 1788866856611,
+                  "ignoredCount": 2,
+                  "lastShownAt": 1796721058120,
                   "waitingForResponse": true
                 },
                 "userActivated": true,
                 "userActivatedAt": 1763060898654
               },
-              "updatedAt": "2026-12-07T23:00:10.000Z"
+              "updatedAt": "2026-12-08T09:11:02.991Z"
             },
             "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
           }
@@ -1008,7 +1004,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-08T04:36:03.939Z",
-  "versionCounter": 82,
-  "versionId": "fb4d0558-e7ed-4834-8147-ad8256c57db8"
+  "updatedAt": "2026-12-08T09:11:33.151Z",
+  "versionCounter": 88,
+  "versionId": "42c30de4-43e8-4cd9-a8c6-0e10cce5da39"
 }
