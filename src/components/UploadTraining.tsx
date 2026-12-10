@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Brain, Plus, Upload, Loader2, FileText, X, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -31,6 +32,7 @@ export function UploadTraining() {
   const [showTitleSuggestions, setShowTitleSuggestions] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   // ── Update mode states ──
   const [mode, setMode] = useState<'new' | 'update'>('new');
@@ -321,9 +323,25 @@ export function UploadTraining() {
         console.warn('Webhook responded with non-ok status, update may still be processing');
       }
 
+      // La ligne de la formation doit refleter tout de suite le retraitement :
+      // la date « Maj » affichee dans la bibliotheque vient de updated_at, et A.1
+      // repasse ingestion_status a « vectorise » quand l'ingestion est finie.
+      const { error: refreshError } = await supabase
+        .from('knowledge_queries')
+        .update({ updated_at: new Date().toISOString(), ingestion_status: 'en attente' })
+        .eq('id', selectedDoc.id);
+
+      if (refreshError) throw new Error(`Database update error: ${refreshError.message}`);
+
+      // La bibliotheque garde ses cartes en cache 2 minutes : sans cette
+      // invalidation la date « Maj » resterait l'ancienne a l'ecran.
+      queryClient.invalidateQueries({ queryKey: ['admin_knowledge_queries'] });
+      queryClient.invalidateQueries({ queryKey: ['knowledge_queries'] });
+      queryClient.invalidateQueries({ queryKey: ['knowledge_formations'] });
+
       toast({
         title: "✅ Mise à jour lancée !",
-        description: `"${selectedDoc.document_name}" est en cours de retraitement`,
+        description: "Traitement en cours : les QCM apparaîtront dans la bibliothèque d'ici 5 minutes.",
       });
 
       setSelectedDoc(null);
