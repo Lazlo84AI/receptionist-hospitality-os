@@ -69,6 +69,17 @@
           ]
         ]
       },
+      "Edit Fields Word": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "AI Agent1 - competences mapping",
+              "type": "main"
+            }
+          ]
+        ]
+      },
       "Edit Fields1": {
         "main": [
           [
@@ -152,6 +163,17 @@
             {
               "index": 0,
               "node": "OCR Results",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "GET Word URL": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Word OCR Results",
               "type": "main"
             }
           ]
@@ -303,6 +325,13 @@
             {
               "index": 0,
               "node": "Send Image to Mistral",
+              "type": "main"
+            }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Send Word to Mistral OCR",
               "type": "main"
             }
           ]
@@ -458,6 +487,17 @@
           ]
         ]
       },
+      "Send Word to Mistral OCR": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "GET Word URL",
+              "type": "main"
+            }
+          ]
+        ]
+      },
       "Simple Memory": {
         "ai_memory": [
           [
@@ -496,6 +536,17 @@
           ]
         ]
       },
+      "Split Word pages": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Edit Fields Word",
+              "type": "main"
+            }
+          ]
+        ]
+      },
       "Wait": {
         "main": [
           [
@@ -517,9 +568,20 @@
             }
           ]
         ]
+      },
+      "Word OCR Results": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Split Word pages",
+              "type": "main"
+            }
+          ]
+        ]
       }
     },
-    "createdAt": "2026-12-08T04:36:02.942Z",
+    "createdAt": "2026-12-10T17:36:47.346Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -721,7 +783,7 @@
                 "id": "8cc486de-6790-42fa-b9f7-c9e757ef4ae5",
                 "name": "PDF_content",
                 "type": "string",
-                "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $('Edit Fields3').first().json.finalMarkdown)) }}"
+                "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $if($('Edit Fields3').isExecuted, $('Edit Fields3').first().json.finalMarkdown, $('Edit Fields Word').first().json.finalMarkdown))) }}"
               },
               {
                 "id": "91629944-53a3-4a7e-b7ce-1a43debf1bfb",
@@ -1726,6 +1788,39 @@
                 },
                 "outputKey": "Image",
                 "renameOutput": true
+              },
+              {
+                "conditions": {
+                  "combinator": "or",
+                  "conditions": [
+                    {
+                      "id": "w2d0c1a1-0001-4000-8000-000000000001",
+                      "leftValue": "={{ $json.mimetype }}",
+                      "operator": {
+                        "operation": "equals",
+                        "type": "string"
+                      },
+                      "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                    },
+                    {
+                      "id": "w2d0c1a1-0002-4000-8000-000000000002",
+                      "leftValue": "={{ $json.filename }}",
+                      "operator": {
+                        "operation": "endsWith",
+                        "type": "string"
+                      },
+                      "rightValue": ".docx"
+                    }
+                  ],
+                  "options": {
+                    "caseSensitive": true,
+                    "leftValue": "",
+                    "typeValidation": "strict",
+                    "version": 2
+                  }
+                },
+                "outputKey": "Word",
+                "renameOutput": true
               }
             ]
           }
@@ -2218,13 +2313,178 @@
         ],
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "w2000001-0000-4000-8000-000000000001",
+        "name": "Send Word to Mistral OCR",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "bodyParameters": {
+            "parameters": [
+              {
+                "inputDataFieldName": "={{ $json.filename }}",
+                "name": "=file",
+                "parameterType": "formBinaryData"
+              },
+              {
+                "name": "purpose",
+                "value": "ocr"
+              }
+            ]
+          },
+          "contentType": "multipart-form-data",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "sendBody": true,
+          "url": "https://api.mistral.ai/v1/files"
+        },
+        "position": [
+          -180,
+          1100
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "w2000002-0000-4000-8000-000000000002",
+        "name": "GET Word URL",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+        },
+        "position": [
+          40,
+          1100
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "credentials": {
+          "mistralCloudApi": {
+            "id": "xgLyYKtgiy4IIVp6",
+            "name": "Mistral Cloud account"
+          }
+        },
+        "id": "w2000003-0000-4000-8000-000000000003",
+        "name": "Word OCR Results",
+        "parameters": {
+          "authentication": "predefinedCredentialType",
+          "jsonBody": "={\n    \"model\": \"mistral-ocr-latest\",\n    \"document\": {\n        \"type\": \"document_url\",\n        \"document_url\": \"{{ $json.url }}\"\n    }\n  }",
+          "method": "POST",
+          "nodeCredentialType": "mistralCloudApi",
+          "options": {
+            "batching": {
+              "batch": {
+                "batchSize": 5
+              }
+            }
+          },
+          "sendBody": true,
+          "specifyBody": "json",
+          "url": "https://api.mistral.ai/v1/ocr"
+        },
+        "position": [
+          260,
+          1100
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.2
+      },
+      {
+        "id": "w2000004-0000-4000-8000-000000000004",
+        "name": "Split Word pages",
+        "parameters": {
+          "fieldToSplitOut": "pages",
+          "options": {}
+        },
+        "position": [
+          480,
+          1100
+        ],
+        "type": "n8n-nodes-base.splitOut",
+        "typeVersion": 1
+      },
+      {
+        "id": "w2000005-0000-4000-8000-000000000005",
+        "name": "Edit Fields Word",
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "w2a00001-0000-4000-8000-000000000001",
+                "name": "finalMarkdown",
+                "type": "string",
+                "value": "={{ $json.markdown }}"
+              },
+              {
+                "id": "w2a00002-0000-4000-8000-000000000002",
+                "name": "fileID",
+                "type": "string",
+                "value": "={{ $('Send Word to Mistral OCR').item.json.id }}"
+              },
+              {
+                "id": "w2a00003-0000-4000-8000-000000000003",
+                "name": "fileName",
+                "type": "string",
+                "value": "={{ $('PDF or Image ?').item.json.filename }}"
+              },
+              {
+                "id": "w2a00004-0000-4000-8000-000000000004",
+                "name": "document_name",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.document_name }}"
+              },
+              {
+                "id": "w2a00005-0000-4000-8000-000000000005",
+                "name": "thematic",
+                "type": "string",
+                "value": "={{ $('Webhook').first().json.body.thematic }}"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "position": [
+          700,
+          1100
+        ],
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4
       }
     ],
-    "updatedAt": "2026-12-08T04:36:02.942Z",
-    "versionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62",
+    "updatedAt": "2026-12-10T17:36:47.346Z",
+    "versionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771",
     "workflowId": "5kapoWXtMBNfuxwa"
   },
-  "activeVersionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62",
+  "activeVersionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771",
   "connections": {
     "AI Agent": {
       "main": [
@@ -2282,6 +2542,17 @@
       ]
     },
     "Edit Fields": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "AI Agent1 - competences mapping",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Edit Fields Word": {
       "main": [
         [
           {
@@ -2375,6 +2646,17 @@
           {
             "index": 0,
             "node": "OCR Results",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "GET Word URL": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Word OCR Results",
             "type": "main"
           }
         ]
@@ -2526,6 +2808,13 @@
           {
             "index": 0,
             "node": "Send Image to Mistral",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Send Word to Mistral OCR",
             "type": "main"
           }
         ]
@@ -2681,6 +2970,17 @@
         ]
       ]
     },
+    "Send Word to Mistral OCR": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "GET Word URL",
+            "type": "main"
+          }
+        ]
+      ]
+    },
     "Simple Memory": {
       "ai_memory": [
         [
@@ -2719,6 +3019,17 @@
         ]
       ]
     },
+    "Split Word pages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Edit Fields Word",
+            "type": "main"
+          }
+        ]
+      ]
+    },
     "Wait": {
       "main": [
         [
@@ -2736,6 +3047,17 @@
           {
             "index": 0,
             "node": "HTTP Request",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Word OCR Results": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split Word pages",
             "type": "main"
           }
         ]
@@ -2949,7 +3271,7 @@
               "id": "8cc486de-6790-42fa-b9f7-c9e757ef4ae5",
               "name": "PDF_content",
               "type": "string",
-              "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $('Edit Fields3').first().json.finalMarkdown)) }}"
+              "value": "=={{ $if($('Edit Fields').isExecuted, $('Edit Fields').first().json.finalMarkdown, $if($('Edit Fields1').isExecuted, $('Edit Fields1').first().json.finalMarkdown, $if($('Edit Fields3').isExecuted, $('Edit Fields3').first().json.finalMarkdown, $('Edit Fields Word').first().json.finalMarkdown))) }}"
             },
             {
               "id": "91629944-53a3-4a7e-b7ce-1a43debf1bfb",
@@ -3954,6 +4276,39 @@
               },
               "outputKey": "Image",
               "renameOutput": true
+            },
+            {
+              "conditions": {
+                "combinator": "or",
+                "conditions": [
+                  {
+                    "id": "w2d0c1a1-0001-4000-8000-000000000001",
+                    "leftValue": "={{ $json.mimetype }}",
+                    "operator": {
+                      "operation": "equals",
+                      "type": "string"
+                    },
+                    "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  },
+                  {
+                    "id": "w2d0c1a1-0002-4000-8000-000000000002",
+                    "leftValue": "={{ $json.filename }}",
+                    "operator": {
+                      "operation": "endsWith",
+                      "type": "string"
+                    },
+                    "rightValue": ".docx"
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "outputKey": "Word",
+              "renameOutput": true
             }
           ]
         }
@@ -4446,6 +4801,171 @@
       ],
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "w2000001-0000-4000-8000-000000000001",
+      "name": "Send Word to Mistral OCR",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "inputDataFieldName": "={{ $json.filename }}",
+              "name": "=file",
+              "parameterType": "formBinaryData"
+            },
+            {
+              "name": "purpose",
+              "value": "ocr"
+            }
+          ]
+        },
+        "contentType": "multipart-form-data",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "sendBody": true,
+        "url": "https://api.mistral.ai/v1/files"
+      },
+      "position": [
+        -180,
+        1100
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "w2000002-0000-4000-8000-000000000002",
+      "name": "GET Word URL",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url?expiry=24"
+      },
+      "position": [
+        40,
+        1100
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "credentials": {
+        "mistralCloudApi": {
+          "id": "xgLyYKtgiy4IIVp6",
+          "name": "Mistral Cloud account"
+        }
+      },
+      "id": "w2000003-0000-4000-8000-000000000003",
+      "name": "Word OCR Results",
+      "parameters": {
+        "authentication": "predefinedCredentialType",
+        "jsonBody": "={\n    \"model\": \"mistral-ocr-latest\",\n    \"document\": {\n        \"type\": \"document_url\",\n        \"document_url\": \"{{ $json.url }}\"\n    }\n  }",
+        "method": "POST",
+        "nodeCredentialType": "mistralCloudApi",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 5
+            }
+          }
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "url": "https://api.mistral.ai/v1/ocr"
+      },
+      "position": [
+        260,
+        1100
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "w2000004-0000-4000-8000-000000000004",
+      "name": "Split Word pages",
+      "parameters": {
+        "fieldToSplitOut": "pages",
+        "options": {}
+      },
+      "position": [
+        480,
+        1100
+      ],
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1
+    },
+    {
+      "id": "w2000005-0000-4000-8000-000000000005",
+      "name": "Edit Fields Word",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "w2a00001-0000-4000-8000-000000000001",
+              "name": "finalMarkdown",
+              "type": "string",
+              "value": "={{ $json.markdown }}"
+            },
+            {
+              "id": "w2a00002-0000-4000-8000-000000000002",
+              "name": "fileID",
+              "type": "string",
+              "value": "={{ $('Send Word to Mistral OCR').item.json.id }}"
+            },
+            {
+              "id": "w2a00003-0000-4000-8000-000000000003",
+              "name": "fileName",
+              "type": "string",
+              "value": "={{ $('PDF or Image ?').item.json.filename }}"
+            },
+            {
+              "id": "w2a00004-0000-4000-8000-000000000004",
+              "name": "document_name",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.document_name }}"
+            },
+            {
+              "id": "w2a00005-0000-4000-8000-000000000005",
+              "name": "thematic",
+              "type": "string",
+              "value": "={{ $('Webhook').first().json.body.thematic }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        700,
+        1100
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
     }
   ],
   "pinData": {},
@@ -4478,7 +4998,7 @@
               "firstName": "Thibault",
               "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
               "isPending": false,
-              "lastActiveAt": "2026-12-07",
+              "lastActiveAt": "2026-12-09",
               "lastName": "de Saint Martin",
               "mfaEnabled": false,
               "personalizationAnswers": null,
@@ -4486,14 +5006,14 @@
                 "easyAIWorkflowOnboarded": true,
                 "firstSuccessfulWorkflowId": "aWxG10VKbGCVlPAP",
                 "npsSurvey": {
-                  "ignoredCount": 1,
-                  "lastShownAt": 1788866856611,
+                  "ignoredCount": 2,
+                  "lastShownAt": 1796721058120,
                   "waitingForResponse": true
                 },
                 "userActivated": true,
                 "userActivatedAt": 1763060898654
               },
-              "updatedAt": "2026-12-07T23:00:10.000Z"
+              "updatedAt": "2026-12-10T17:13:14.000Z"
             },
             "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
           }
@@ -4510,7 +5030,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-12-08T04:36:02.941Z",
-  "versionCounter": 124,
-  "versionId": "fd222ee7-1fbd-4f01-856a-6ed5ba99bd62"
+  "updatedAt": "2026-12-10T17:36:47.344Z",
+  "versionCounter": 126,
+  "versionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771"
 }

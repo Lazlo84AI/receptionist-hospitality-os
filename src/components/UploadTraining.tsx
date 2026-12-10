@@ -91,13 +91,12 @@ export function UploadTraining() {
   const handleFileChange = (file: File) => {
     const allowedTypes = [
       'application/pdf',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'application/msword'
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     ];
     if (!allowedTypes.includes(file.type)) {
       toast({
         title: "Unsupported file type",
-        description: "Please select a PDF or Word document (.pdf, .docx, .doc)",
+        description: "Formats acceptés : PDF et Word (.docx).",
         variant: "destructive",
       });
       return;
@@ -136,13 +135,12 @@ export function UploadTraining() {
   const handleUpdateFileChange = (file: File) => {
     const allowedTypes = [
       'application/pdf',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'application/msword'
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     ];
     if (!allowedTypes.includes(file.type)) {
       toast({
         title: "Unsupported file type",
-        description: "Please select a PDF or Word document (.pdf, .docx, .doc)",
+        description: "Formats acceptés : PDF et Word (.docx).",
         variant: "destructive",
       });
       return;
@@ -258,7 +256,7 @@ export function UploadTraining() {
 
       toast({
         title: "Training created successfully",
-        description: `"${formData.title}" has been added to the knowledge base`,
+        description: "Traitement en cours : les QCM apparaîtront dans la bibliothèque d'ici 5 minutes.",
       });
 
       if (generationFailed) {
@@ -617,7 +615,7 @@ export function UploadTraining() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pdf,.doc,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+                  accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   onChange={handleInputFileChange}
                   disabled={isUploading}
                   className="hidden"
@@ -766,7 +764,7 @@ export function UploadTraining() {
                     <input
                       ref={updateFileInputRef}
                       type="file"
-                      accept=".pdf,.doc,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword"
+                      accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                       onChange={handleUpdateInputFileChange}
                       disabled={isUploading}
                       className="hidden"
