@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { useQueryClient } from '@tanstack/react-query';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -57,6 +58,7 @@ export function AssistantFloatingRAGUpload() {
   const [thematic, setThematic] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const queryClient = useQueryClient();
 
   // NOUVEAUX ÉTATS pour le mode UPDATE
   const [mode, setMode] = useState<'new' | 'update'>('new');
@@ -319,6 +321,11 @@ export function AssistantFloatingRAGUpload() {
         throw new Error(`Erreur webhook N8N: ${response.status} - ${errorText}`);
       }
 
+      // Sans cette invalidation, la liste des documents ne montre pas la ligne
+      // avant un rechargement : l'etiquette « En cours d'enregistrement » et le
+      // message de fin ne pourraient jamais s'afficher (A5).
+      queryClient.invalidateQueries({ queryKey: ['assistant_documents'] });
+
       toast({
         title: "✅ Succès !",
         description: `"${selectedFile.name}" est en cours de traitement dans le RAG`,
@@ -440,6 +447,8 @@ export function AssistantFloatingRAGUpload() {
       if (!response.ok) {
         throw new Error(`Erreur webhook N8N: ${response.status}`);
       }
+
+      queryClient.invalidateQueries({ queryKey: ['assistant_documents'] });
 
       toast({
         title: "✅ Mise à jour lancée !",

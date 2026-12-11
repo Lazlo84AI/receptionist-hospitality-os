@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Bell, X, CheckCheck, BookOpen, ClipboardList, CheckSquare, MessageSquare, ChevronDown, ChevronRight } from 'lucide-react';
+import { Bell, X, CheckCheck, BookOpen, ClipboardList, CheckSquare, MessageSquare, ChevronDown, ChevronRight, FileCheck2 } from 'lucide-react';
 import { useNotifications, AppNotification, NotificationType } from '@/hooks/useNotifications';
 import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
@@ -12,6 +12,7 @@ const NOTIFICATION_ICON: Record<NotificationType, React.ReactNode> = {
   quiz_assigned:     <ClipboardList className="h-4 w-4" style={{ color: '#DEAE35' }} />,
   task_assigned:     <CheckSquare className="h-4 w-4" style={{ color: '#6CB4EE' }} />,
   task_comment:      <MessageSquare className="h-4 w-4" style={{ color: '#9CA3AF' }} />,
+  document_processed: <FileCheck2 className="h-4 w-4" style={{ color: '#6ee7b7' }} />,
 };
 
 const NOTIFICATION_ROUTE: Partial<Record<string, (entityId: string) => string>> = {
