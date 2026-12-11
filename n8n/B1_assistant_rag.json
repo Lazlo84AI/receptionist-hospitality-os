@@ -297,6 +297,13 @@
               "node": "Send Word to Mistral OCR",
               "type": "main"
             }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Format non gere",
+              "type": "main"
+            }
           ]
         ]
       },
@@ -504,7 +511,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-11T12:16:28.375Z",
+    "createdAt": "2026-12-11T12:17:10.808Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -1663,7 +1670,9 @@
         "id": "093ec65f-dd19-4b17-ae35-970c96e32886",
         "name": "PDF or Image ?",
         "parameters": {
-          "options": {},
+          "options": {
+            "fallbackOutput": "extra"
+          },
           "rules": {
             "values": [
               {
@@ -2304,13 +2313,59 @@
         ],
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4
+      },
+      {
+        "credentials": {
+          "supabaseApi": {
+            "id": "srAEkwA1pQf9CJpE",
+            "name": "Supabase account"
+          }
+        },
+        "id": "b1a30001-0000-4000-8000-000000000011",
+        "name": "Format non gere",
+        "parameters": {
+          "fieldsUi": {
+            "fieldValues": [
+              {
+                "fieldId": "status",
+                "fieldValue": "failed"
+              },
+              {
+                "fieldId": "error_message",
+                "fieldValue": "=Format de fichier non pris en charge : {{ $json.filename }}"
+              },
+              {
+                "fieldId": "processed_at",
+                "fieldValue": "={{ $now.toISO() }}"
+              }
+            ]
+          },
+          "filters": {
+            "conditions": [
+              {
+                "condition": "eq",
+                "keyName": "id",
+                "keyValue": "={{ $('Extraction des données').first().json.document_id }}"
+              }
+            ]
+          },
+          "matchType": "allFilters",
+          "operation": "update",
+          "tableId": "assistant_documents"
+        },
+        "position": [
+          4048,
+          2100
+        ],
+        "type": "n8n-nodes-base.supabase",
+        "typeVersion": 1
       }
     ],
-    "updatedAt": "2026-12-11T12:16:28.375Z",
-    "versionId": "eaaa6999-0c68-42bc-9ac4-661074070341",
+    "updatedAt": "2026-12-11T12:17:10.808Z",
+    "versionId": "d8e63a6f-107b-41a7-b050-33101ae08447",
     "workflowId": "rag2bhyN6zgrx4le"
   },
-  "activeVersionId": "eaaa6999-0c68-42bc-9ac4-661074070341",
+  "activeVersionId": "d8e63a6f-107b-41a7-b050-33101ae08447",
   "connections": {
     "AI Agent": {
       "main": [
@@ -2604,6 +2659,13 @@
           {
             "index": 0,
             "node": "Send Word to Mistral OCR",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Format non gere",
             "type": "main"
           }
         ]
@@ -3977,7 +4039,9 @@
       "id": "093ec65f-dd19-4b17-ae35-970c96e32886",
       "name": "PDF or Image ?",
       "parameters": {
-        "options": {},
+        "options": {
+          "fallbackOutput": "extra"
+        },
         "rules": {
           "values": [
             {
@@ -4618,6 +4682,52 @@
       ],
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4
+    },
+    {
+      "credentials": {
+        "supabaseApi": {
+          "id": "srAEkwA1pQf9CJpE",
+          "name": "Supabase account"
+        }
+      },
+      "id": "b1a30001-0000-4000-8000-000000000011",
+      "name": "Format non gere",
+      "parameters": {
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": "status",
+              "fieldValue": "failed"
+            },
+            {
+              "fieldId": "error_message",
+              "fieldValue": "=Format de fichier non pris en charge : {{ $json.filename }}"
+            },
+            {
+              "fieldId": "processed_at",
+              "fieldValue": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "filters": {
+          "conditions": [
+            {
+              "condition": "eq",
+              "keyName": "id",
+              "keyValue": "={{ $('Extraction des données').first().json.document_id }}"
+            }
+          ]
+        },
+        "matchType": "allFilters",
+        "operation": "update",
+        "tableId": "assistant_documents"
+      },
+      "position": [
+        4048,
+        2100
+      ],
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1
     }
   ],
   "pinData": {
@@ -4708,7 +4818,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-12-11T12:16:28.371Z",
-  "versionCounter": 51,
-  "versionId": "eaaa6999-0c68-42bc-9ac4-661074070341"
+  "updatedAt": "2026-12-11T12:17:10.806Z",
+  "versionCounter": 53,
+  "versionId": "d8e63a6f-107b-41a7-b050-33101ae08447"
 }

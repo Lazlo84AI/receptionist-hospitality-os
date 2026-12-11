@@ -334,6 +334,13 @@
               "node": "Send Word to Mistral OCR",
               "type": "main"
             }
+          ],
+          [
+            {
+              "index": 0,
+              "node": "Format non gere",
+              "type": "main"
+            }
           ]
         ]
       },
@@ -581,7 +588,7 @@
         ]
       }
     },
-    "createdAt": "2026-12-10T17:36:47.346Z",
+    "createdAt": "2026-12-11T12:17:59.328Z",
     "description": null,
     "name": null,
     "nodes": [
@@ -1737,7 +1744,9 @@
         "id": "046c194a-3c2d-4888-9715-0b175972d715",
         "name": "PDF or Image ?",
         "parameters": {
-          "options": {},
+          "options": {
+            "fallbackOutput": "extra"
+          },
           "rules": {
             "values": [
               {
@@ -2478,13 +2487,48 @@
         ],
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4
+      },
+      {
+        "id": "a1a30001-0000-4000-8000-000000000021",
+        "name": "Format non gere",
+        "parameters": {
+          "headerParameters": {
+            "parameters": [
+              {
+                "name": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "name": "apikey",
+                "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              },
+              {
+                "name": "Authorization",
+                "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+              }
+            ]
+          },
+          "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+          "method": "PATCH",
+          "options": {},
+          "sendBody": true,
+          "sendHeaders": true,
+          "specifyBody": "json",
+          "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+        },
+        "position": [
+          9376,
+          1528
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.3
       }
     ],
-    "updatedAt": "2026-12-10T17:36:47.346Z",
-    "versionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771",
+    "updatedAt": "2026-12-11T12:17:59.328Z",
+    "versionId": "55d016e9-1de8-44ae-8334-bf4439277615",
     "workflowId": "5kapoWXtMBNfuxwa"
   },
-  "activeVersionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771",
+  "activeVersionId": "55d016e9-1de8-44ae-8334-bf4439277615",
   "connections": {
     "AI Agent": {
       "main": [
@@ -2815,6 +2859,13 @@
           {
             "index": 0,
             "node": "Send Word to Mistral OCR",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Format non gere",
             "type": "main"
           }
         ]
@@ -4225,7 +4276,9 @@
       "id": "046c194a-3c2d-4888-9715-0b175972d715",
       "name": "PDF or Image ?",
       "parameters": {
-        "options": {},
+        "options": {
+          "fallbackOutput": "extra"
+        },
         "rules": {
           "values": [
             {
@@ -4966,6 +5019,41 @@
       ],
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4
+    },
+    {
+      "id": "a1a30001-0000-4000-8000-000000000021",
+      "name": "Format non gere",
+      "parameters": {
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "name": "apikey",
+              "value": "__REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            },
+            {
+              "name": "Authorization",
+              "value": "Bearer __REDACTED_SUPABASE_SERVICE_ROLE_KEY__"
+            }
+          ]
+        },
+        "jsonBody": "={ \"ingestion_status\": \"échec\" }",
+        "method": "PATCH",
+        "options": {},
+        "sendBody": true,
+        "sendHeaders": true,
+        "specifyBody": "json",
+        "url": "=https://ypxmzacmwqqvlciwahzw.supabase.co/rest/v1/knowledge_queries?document_name=eq.{{ encodeURIComponent($('Webhook').first().json.body.document_name) }}&formation_steps=eq.formation"
+      },
+      "position": [
+        9376,
+        1528
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3
     }
   ],
   "pinData": {},
@@ -4998,7 +5086,7 @@
               "firstName": "Thibault",
               "id": "ee4c73da-00f0-44cb-8b73-146b1ac340a3",
               "isPending": false,
-              "lastActiveAt": "2026-12-09",
+              "lastActiveAt": "2026-12-10",
               "lastName": "de Saint Martin",
               "mfaEnabled": false,
               "personalizationAnswers": null,
@@ -5013,7 +5101,7 @@
                 "userActivated": true,
                 "userActivatedAt": 1763060898654
               },
-              "updatedAt": "2026-12-10T17:13:14.000Z"
+              "updatedAt": "2026-12-11T12:11:32.000Z"
             },
             "userId": "ee4c73da-00f0-44cb-8b73-146b1ac340a3"
           }
@@ -5030,7 +5118,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 2,
-  "updatedAt": "2026-12-10T17:36:47.344Z",
-  "versionCounter": 126,
-  "versionId": "e7a175f0-25f1-4dd0-b96f-f17373a6c771"
+  "updatedAt": "2026-12-11T12:17:59.325Z",
+  "versionCounter": 129,
+  "versionId": "55d016e9-1de8-44ae-8334-bf4439277615"
 }
