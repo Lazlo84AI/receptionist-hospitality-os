@@ -120,15 +120,13 @@ export function AssistantFloatingRAGUpload() {
   const handleFileChange = (file: File) => {
     const allowedTypes = [
       'application/pdf',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'application/msword',
-      'text/plain'
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
     ];
     
     if (!allowedTypes.includes(file.type)) {
       toast({
         title: "Type de fichier non supporté",
-        description: "Veuillez sélectionner un PDF, Word ou TXT",
+        description: "Formats acceptés : PDF et Word (.docx).",
         variant: "destructive",
       });
       return;
@@ -639,7 +637,7 @@ export function AssistantFloatingRAGUpload() {
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pdf,.doc,.docx,.txt"
+                  accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                   onChange={handleFileSelect}
                   disabled={isUploading}
                   className="hidden"
@@ -837,7 +835,7 @@ export function AssistantFloatingRAGUpload() {
                     <input
                       ref={fileInputRef}
                       type="file"
-                      accept=".pdf,.doc,.docx,.txt"
+                      accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                       onChange={handleFileSelect}
                       disabled={isUploading}
                       className="hidden"
