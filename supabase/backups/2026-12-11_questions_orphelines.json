@@ -1,0 +1,1038 @@
+{
+  "exporte_le": "2026-12-11",
+  "raison": "questions rattachees a aucune formation (aucune ligne knowledge_queries ne porte ce document_name)",
+  "documents": [
+    "Votre role au Duquesne Hotel",
+    "Attitudes de service"
+  ],
+  "nombre": 57,
+  "questions": [
+    {
+      "id": "d44d9db6-25ad-4531-bef9-64ef078e6a69",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes technicien à l'Hôtel Duquesne Eiffel.",
+      "question": "Quel est votre rôle principal à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Fournir un support technique aux clients",
+        "B. Contribuer à l'expérience des hôtes en maintenant l'élégance de l'hôtel",
+        "C. Organiser des événements pour les hôtes",
+        "D. Gérer la réception de l'hôtel"
+      ],
+      "correct_answer": "B",
+      "explanation": "Votre rôle en tant que technicien est de contribuer à l'expérience des hôtes en maintenant l'élégance et la sérénité des lieux.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:42:34.529564+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "f7fb9f2b-1d9c-4a7e-abf6-4feae1114b47",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel, vous devez préserver l'élégance du lieu.",
+      "question": "Pourquoi est-il important de prêter attention à chaque détail dans votre travail?",
+      "answers": [
+        "A. Pour éviter les accidents",
+        "B. Chaque détail contribue à l'expérience globale des clients",
+        "C. Il est plus facile de nettoyer ensuite",
+        "D. Cela diminue les coûts de maintenance"
+      ],
+      "correct_answer": "B",
+      "explanation": "Chaque détail est important pour préserver l'élégance et la sérénité de l'hôtel, ce qui influence directement l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:42:34.533994+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "6b233fb8-27a0-44ed-a8f4-8c196edfca66",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes technicien à l'Hôtel Duquesne Eiffel, où chaque détail compte.",
+      "question": "Quel comportement est inapproprié comme technicien à cet hôtel?",
+      "answers": [
+        "A. Faire preuve de discrétion dans votre travail",
+        "B. Communiquer souvent avec vos collègues au sujet des tâches",
+        "C. Ignorer les petits détails qui semblent insignifiants",
+        "D. Vérifier régulièrement l'état de l'hôtel"
+      ],
+      "correct_answer": "C",
+      "explanation": "Ignorer les petits détails est inapproprié car chaque détail joue un rôle important dans l'expérience globale des invités.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:42:34.539572+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "07dfd428-1bd2-4210-ad14-bc8905d6ecea",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes responsable de maintenir la qualité et l'élégance à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelle est la première étape pour garantir le maintien de l'élégance de l'hôtel?",
+      "answers": [
+        "A. Vérifier tous les appareils électriques",
+        "B. Inspecter la décoration de chaque chambre",
+        "C. Assurez-vous que chaque détail est parfait",
+        "D. Accueillir les hôtes avec courtoisie"
+      ],
+      "correct_answer": "C",
+      "explanation": "L'attention aux détails est cruciale pour maintenir l'élégance et la qualité du cadre offert par l'hôtel.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T08:42:34.560599+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "bf9382b8-4c48-4c5c-b089-aa1e7cf5cc0a",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Dans le scenario où vous remarquez un problème qui pourrait altérer la sérénité de l'hôtel,",
+      "question": "Que feriez-vous immédiatement comme technicien à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Ignorer le problème jusqu'à ce qu'un client se plaigne",
+        "B. Informer votre superviseur immédiatement",
+        "C. Essayer de résoudre le problème sans informer personne",
+        "D. Noter le problème et continuer votre routine"
+      ],
+      "correct_answer": "B",
+      "explanation": "Rapporter immédiatement le problème à votre superviseur est crucial pour maintenir l'élégance et la sérénité de l'hôtel.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T08:42:34.567082+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "9722202d-006c-41c9-9b40-afa10d6047cf",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel,",
+      "question": "Quelle est votre principale responsabilité?",
+      "answers": [
+        "A. Organiser les événements de l'hôtel",
+        "B. Préserver l'élégance et la sérénité du lieu",
+        "C. Gérer les réservations de l'hôtel",
+        "D. Cuisiner pour les invités"
+      ],
+      "correct_answer": "B",
+      "explanation": "La responsabilité principale est de préserver l'élégance et la sérénité du lieu, en accord avec le rôle discrètement derrière les coulisses.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:43:21.739794+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "2cb3bf18-4763-4ff4-92b0-5dbcf682cf88",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Lors de l'examen de votre rôle à l'Hôtel Duquesne Eiffel,",
+      "question": "Quelle caractéristique est primordiale pour le lieu?",
+      "answers": [
+        "A. La modernité des équipements",
+        "B. L'innovation technique",
+        "C. La rapidité du service",
+        "D. L'élégance et la sérénité"
+      ],
+      "correct_answer": "D",
+      "explanation": "Le document souligne l'importance de préserver l'élégance et la sérénité du lieu, ce qui est essentiel pour l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:43:21.767948+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "87ebce95-08cd-43ad-9f2e-551985fe65cd",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel,",
+      "question": "Quelle est la première étape pour répondre à un problème signalé par un hôte?",
+      "answers": [
+        "A. Analyser le problème",
+        "B. Informer la réception",
+        "C. Ignorer jusqu'à ce que plus d'hôtes se plaignent",
+        "D. Quitter l'hôtel"
+      ],
+      "correct_answer": "A",
+      "explanation": "Analyser le problème est la première étape logique pour un technicien avant de commencer la réparation ou le maintien.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T08:43:21.80661+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "f032a6a8-2b6b-4fcd-94fc-78eb4594bccd",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes technicien à l'Hôtel Duquesne Eiffel et vous devez contribuer à l'expérience des hôtes.",
+      "question": "Quel est votre rôle à l'hôtel?",
+      "answers": [
+        "A. Réceptionniste",
+        "B. Responsable de la sécurité",
+        "C. Technicien",
+        "D. Chef cuisinier"
+      ],
+      "correct_answer": "C",
+      "explanation": "Votre rôle spécifié dans le document est celui de technicien, contribuant à l'expérience des hôtes par maintenir les standards de l'établissement.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:43:21.816583+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "1c459843-9a47-425f-8b35-347640be7361",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre rôle en tant que technicien à l'Hôtel Duquesne Eiffel implique",
+      "question": "Quel est l'objectif principal de votre intervention?",
+      "answers": [
+        "A. La décoration intérieure",
+        "B. L'entretien quotidien",
+        "C. Contribuer à l'expérience des hôtes",
+        "D. La planification des événements"
+      ],
+      "correct_answer": "C",
+      "explanation": "Selon le document, l'objectif de votre intervention en tant que technicien est de contribuer directement à l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:43:21.829728+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "033bf4b8-8833-43de-a87b-eba658c95118",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel,",
+      "question": "Quelles actions prendriez-vous en cas de panne d'un équipement essentiel?",
+      "answers": [
+        "A. Attendre des instructions de la gestion",
+        "B. Réparer immédiatement l'équipement",
+        "C. Ignorer la panne",
+        "D. Informer les hôtes de la panne"
+      ],
+      "correct_answer": "B",
+      "explanation": "Réparer immédiatement les pannes est crucial pour maintenir l'élégance et la sérénité de l'établissement, assurant une expérience positive pour les hôtes.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T08:43:21.830695+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "b76c86c3-d38f-488f-beda-371a14520d8e",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En travaillant à l'Hôtel Duquesne Eiffel,",
+      "question": "Que doit-on préserver pour assurer le confort des hôtes?",
+      "answers": [
+        "A. Les normes éducatives",
+        "B. Les normes de sécurité",
+        "C. Les tarifs compétitifs",
+        "D. L'élégance et la sérénité"
+      ],
+      "correct_answer": "D",
+      "explanation": "Le document indique clairement que la préservation de l'élégance et la sérénité sont essentielles pour assurer le confort et l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:43:21.862269+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "5fd6ca24-ef86-4423-9916-63ffb5c6ce2b",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En travaillant à l'Hôtel Duquesne Eiffel,",
+      "question": "Quelle serait une erreur en traitant une requête de maintenance?",
+      "answers": [
+        "A. Suivre les procédures standardisées de maintenance",
+        "B. Prendre des mesures immédiates pour résoudre le problème",
+        "C. Ignorer le problème jusqu'à ce qu'il devienne plus grave",
+        "D. Informer un superviseur du problème"
+      ],
+      "correct_answer": "C",
+      "explanation": "Ignorer un problème jusqu'à ce qu'il devienne plus grave ne correspond pas aux standards de maintien de l'élégance et la sérénité du lieu.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:43:21.874134+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "3376d545-5467-4b68-929c-1fa904d5ddb6",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous réalisez que vous avez oublié de vérifier une installation importante qui est partie intégrante de l'expérience des hôtes.",
+      "question": "Quelle est l'erreur dans l'approche d'un technicien dans cette situation?",
+      "answers": [
+        "A. Vérifier immédiatement l'installation",
+        "B. Ignorer l'oubli et continuer comme si de rien n'était",
+        "C. Reporter la vérification à la fin de la journée",
+        "D. Alerter la direction et vérifier l'installation"
+      ],
+      "correct_answer": "B",
+      "explanation": "Ignorer l'oubli et ne pas prendre de mesures pour rectifier la situation pourrait compromettre la sécurité et la satisfaction des hôtes.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:45:46.215034+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "ad142a53-972b-456e-8a91-1cad7f08ab98",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Imaginons que vous découvrez une fuite d'eau dans un couloir rarement utilisé de l'hôtel.",
+      "question": "Comment réagiriez-vous en tant que technicien pour maintenir la sérénité de l'hôtel?",
+      "answers": [
+        "A. Attendre que quelqu'un d'autre la découvre",
+        "B. Réparer la fuite dès que possible",
+        "C. Ignorer la fuite puisqu'elle est dans un espace rarement utilisé",
+        "D. Faire un rapport la semaine suivante"
+      ],
+      "correct_answer": "B",
+      "explanation": "Réparer la fuite dès que possible évite des dommages potentiels et maintient la norme d'excellence de l'hôtel.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T08:45:46.215076+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "5764e754-03ce-4b70-818b-764aca4d5990",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes confronté à une urgence mineure en milieu de shift à l'hôtel.",
+      "question": "Quel serait le cours d'action incorrect en tant que technicien?",
+      "answers": [
+        "A. Évaluer l'urgence et prendre des actions immédiates",
+        "B. Ignorer l'urgence et continuer les tâches régulières",
+        "C. Informer la direction de l'urgence",
+        "D. Appliquer les protocoles d'urgence appropriés"
+      ],
+      "correct_answer": "B",
+      "explanation": "Ignorer l'urgence pourrait exacerber le problème et nuire à l'expérience des hôtes, ce qui est contraire aux attentes de votre rôle à l'hôtel.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:45:46.215709+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "42fcfba8-d3f4-49f1-b889-0abd118648e8",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre rôle implique une maintenance impeccable à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelle séquence d'actions assure le mieux la maintenance de l'élégance et de la sérénité de l'hôtel?",
+      "answers": [
+        "A. Nettoyage, vérification technique, feedback client",
+        "B. Vérification technique, nettoyage, contrôle de sécurité",
+        "C. Feedback client, vérification technique, nettoyage",
+        "D. Nettoyage, feedback client, vérification technique"
+      ],
+      "correct_answer": "B",
+      "explanation": "Commencer par une vérification technique assure que tout fonctionne correctement, suivi d'un nettoyage pour maintenir l'élégance, et finir avec un contrôle de sécurité pour la sérénité.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T08:45:46.215769+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "29402191-4f08-4c3b-9407-03f6d4138163",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel, vous êtes conscient que chaque détail compte.",
+      "question": "Quel aspect de votre travail est crucial pour l'expérience des hôtes à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. La rapidité de service",
+        "B. L'attention aux détails",
+        "C. L'utilisation de produits écologiques",
+        "D. La flexibilité des horaires"
+      ],
+      "correct_answer": "B",
+      "explanation": "Chaque détail compte dans le travail du technicien pour préserver l'ambiance du lieu et ainsi améliorer l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:45:46.222702+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "08df34c3-b85d-441b-80c4-4a9805671f45",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes technicien à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelle est la contribution principale d'un technicien à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Gestion des réservations de chambre",
+        "B. Préparation des repas",
+        "C. Amélioration directe de l'expérience des hôtes",
+        "D. Décoration des chambres"
+      ],
+      "correct_answer": "C",
+      "explanation": "Le rôle du technicien est de contribuer directement à l'expérience des hôtes en préservant l'élégance et la sérénité du lieu.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:45:46.224968+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "a496f42d-a336-477f-9af4-a78d456a4a86",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous observez que certains équipements de l'hôtel ne sont pas utilisés correctement par le personnel.",
+      "question": "Identifier l'erreur dans la gestion de cette situation en tant que technicien.",
+      "answers": [
+        "A. Informer le personnel sur la bonne utilisation des équipements",
+        "B. Ignorer la situation car cela ne concerne pas directement votre rôle",
+        "C. Organiser une session de formation pour tout le personnel",
+        "D. Documenter les mauvais usages et les rapporter à la direction"
+      ],
+      "correct_answer": "B",
+      "explanation": "Ignorer la situation et ne pas prendre de mesure pour corriger la mauvaise utilisation des équipements peut mener à des défaillances ou accidents, compromettant la sécurité et l'efficacité.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:45:46.231389+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "ae4ccf78-fe1b-4cd5-b6d9-58880ab10891",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous devez préserver l'élégance et la sérénité de votre hôtel.",
+      "question": "Quelle est une caractéristique importante de votre rôle en tant que technicien à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Efficacité énergétique",
+        "B. Discrétion",
+        "C. Connaissance des attractions locales",
+        "D. Expertise en informatique"
+      ],
+      "correct_answer": "B",
+      "explanation": "Le service discret du technicien est essentiel pour maintenir l'élégance et la sérénité du lieu, impactant positivement l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:45:46.242945+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "0c2afd44-dcbe-4a73-9dfc-6e41423f2ef9",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous commencez votre journée en tant que technicien à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelles sont les étapes initiales que vous devriez prendre pour préserver l'élégance de l'hôtel?",
+      "answers": [
+        "A. Répondre aux appels téléphoniques, organiser des documents",
+        "B. Passer immédiatement en revue toutes les chambres d'hôtes",
+        "C. Contrôler toutes les installations pour leur état et fonctionnalité",
+        "D. Préparer les salles de conférence"
+      ],
+      "correct_answer": "C",
+      "explanation": "Contrôler toutes les installations pour leur état et fonctionnalité est crucial pour prévenir tout problème et maintenir la sérénité de l'environnement.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T08:45:46.261524+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "46e4f2dc-dd58-432a-8e90-a0ee14c9664f",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes technicien à l'Hôtel Duquesne Eiffel chargé de maintenir l'élégance du lieu.",
+      "question": "Quel est l'objectif de votre rôle à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Utiliser des technologies avancées",
+        "B. Préserver l'élégance et la sérénité du lieu",
+        "C. Organiser des événements",
+        "D. Accueillir les hôtes à l'entrée"
+      ],
+      "correct_answer": "B",
+      "explanation": "Le technicien doit concentrer ses efforts pour préserver l'élégance et la sérénité du lieu, contribuant ainsi à l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:45:46.263123+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "3c8aa9a6-b2ca-4e09-b811-4095072209da",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Comme technicien à l'Hôtel Duquesne Eiffel, votre travail influe directement sur l'expérience des hôtes.",
+      "question": "Comment décririez-vous le style de service attendu d'un technicien à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Visible et interactif",
+        "B. Style familial",
+        "C. High-tech",
+        "D. Discret mais impeccable"
+      ],
+      "correct_answer": "D",
+      "explanation": "Le style de service attendu d'un technicien à l'Hôtel Duquesne Eiffel est discret mais impeccable, afin de maintenir l'élégance du lieu sans perturber l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T08:45:46.296409+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "99182e2a-7658-4c40-acf6-e9d59709744a",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Un hôte signale un problème dans sa chambre, et cela pourrait impacter son expérience.",
+      "question": "En tant que technicien, quelle serait votre réponse à cette situation?",
+      "answers": [
+        "A. Dire à l'hôte de patienter jusqu'au lendemain",
+        "B. Réparer immédiatement le problème si possible",
+        "C. Laisser le problème pour le prochain quart",
+        "D. Dire à l'hôte qu'il n'y a rien que vous pouvez faire"
+      ],
+      "correct_answer": "B",
+      "explanation": "Réparer immédiatement le problème si possible, montre non seulement efficacité mais aussi considération pour l'expérience de l'hôte.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T08:45:46.296477+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "90631293-0282-4221-affb-d626384bca30",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Il y a une panne inattendue dans une des installations pendant votre shift.",
+      "question": "Que devriez-vous faire en premier pour adresser cette panne à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Ignorer la panne et continuer d'autres tâches",
+        "B. Informer immédiatement la gestion",
+        "C. Essayer de réparer la panque sans en informer personne",
+        "D. Prendre une pause avant de résoudre le problème"
+      ],
+      "correct_answer": "B",
+      "explanation": "Informer immédiatement la gestion permet une approche coordonnée et efficace pour résoudre la panne et maintenir la qualité de l'expérience client.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T08:45:46.296545+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "9e123355-de66-41ba-9dac-499f1efa298f",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Un client se plaint du bruit extérieur perturbant son séjour, mais le problème est hors de votre contrôle.",
+      "question": "Quelle serait la réaction inappropriée d'un technicien dans ce cas?",
+      "answers": [
+        "A. Expliquer calmement que le problème est hors de contrôle",
+        "B. Offrir des solutions alternatives comme un changement de chambre",
+        "C. Ignorer la plainte du client",
+        "D. Suggérer des bouchons d'oreilles ou d'autres aides au sommeil"
+      ],
+      "correct_answer": "C",
+      "explanation": "Ignorer la plainte du client n'est jamais une approche acceptable, cela ne montre aucune empathie ou effort pour améliorer l'expérience de l'hôte.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T08:45:46.297037+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "107facc1-1234-4c84-b91c-8b13ac8f6855",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien, votre intervention impacte l'expérience vécue par les hôtes à l'Hôtel Duquesne Eiffel.",
+      "question": "Si un hôte vous critique publiquement pour un délai dans la résolution d'un problème, quelle serait la meilleure façon de répondre?",
+      "answers": [
+        "A. Justifier le retard par un manque de ressources",
+        "B. Ignorer le commentaire et continuer votre travail",
+        "C. Répondre de manière professionnelle en expliquant les mesures prises",
+        "D. Confronter l'hôte sur son impatience"
+      ],
+      "correct_answer": "C",
+      "explanation": "Répondre professionnellement en expliquant les mesures prises pour résoudre le problème montre à la fois respect et dévouement, renforçant l'expérience positive de l'hôte.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T10:14:55.65896+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "b0eb49a5-855a-40fe-a689-617a7210634e",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre mission de maintenir la sérénité et l'élégance de l'Hôtel Duquesne Eiffel peut requérir des ajustements.",
+      "question": "Que devriez-vous faire si vous observez qu'une réparation pourrait perturber significativement les hôtes?",
+      "answers": [
+        "A. Continuer comme prévu sans faire de changements",
+        "B. Reporter la réparation à un moment plus opportun",
+        "C. Demander aux hôtes de quitter l'hôtel",
+        "D. Compléter la réparation rapidement sans considérer les perturbations"
+      ],
+      "correct_answer": "B",
+      "explanation": "Reporter la réparation à un moment plus opportunité est la meilleure option pour maintenir la sérénité et éviter de perturber l'expérience des hôtes.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T10:14:55.673031+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "c6257826-df90-4649-8a5a-e1a2692f904c",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre rôle d'influer sur l'expérience des hôtes par la maintenance à l'Hôtel Duquesne Eiffel est crucial.",
+      "question": "Comment devriez-vous répondre si un hôte vous demande une assistance immédiate pour un problème technique dans sa chambre?",
+      "answers": [
+        "A. Ignorer la demande et poursuivre votre routine",
+        "B. Informer l'hôte que ce n'est pas votre responsabilité",
+        "C. Aider l'hôte de manière discrète et efficace",
+        "D. Demander à l'hôte d'attendre jusqu'à votre pause"
+      ],
+      "correct_answer": "C",
+      "explanation": "En tant que technicien, votre tâche est de résoudre les problèmes techniques tout en étant discret pour maintenir la sérénité de l'environnement.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-10T10:14:55.673127+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "6154e5e8-b2c1-440f-b256-0424e9fc0e2e",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous travaillez en tant que technicien à l'Hôtel Duquesne Eiffel.",
+      "question": "Quel est l'objectif principal de votre rôle à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Offrir un service technique spécialisé",
+        "B. Contribuer à l'expérience des hôtes",
+        "C. Gérer les réservations de l'hôtel",
+        "D. Fournir des services de restauration"
+      ],
+      "correct_answer": "B",
+      "explanation": "Votre rôle est de contribuer directement à l'expérience des hôtes, en veillant à préserver l'élégance et la sérénité du lieu.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T10:14:55.710278+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "330ea602-f329-447a-940e-265cf3eaa54b",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes un technicien intervenant à l'Hôtel Duquesne Eiffel, chargé de maintenir un environnement élégant et serein.",
+      "question": "Quelle action devriez-vous absolument éviter pour maintenir l'élégance de l'hôtel?",
+      "answers": [
+        "A. Être discret durant vos interventions",
+        "B. Remplacer des équipements brisés au besoin",
+        "C. Laisser des outils ou des équipements visibles après votre travail",
+        "D. Vérifier l'état de fonctionnement de l'équipement régulièrement"
+      ],
+      "correct_answer": "C",
+      "explanation": "Laisser des outils ou des équipements visibles après votre travail peut nuire à l'élégance et l'esthétique de l'hôtel, ce qui est contre les règles de discrétion et d'efficacité requises.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T10:14:55.71835+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "586db33d-747f-415d-8d8a-b909319e4ba9",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel, vous devez être conscient des détails.",
+      "question": "Pourquoi chaque détail est-il important dans votre travail à l'hôtel?",
+      "answers": [
+        "A. Pour économiser du temps",
+        "B. Pour diminuer les coûts",
+        "C. Pour préserver l'élégance et la sérénité du lieu",
+        "D. Pour augmenter le nombre de réservations"
+      ],
+      "correct_answer": "C",
+      "explanation": "Chaque détail compte pour préserver l'élégance et la sérénité du lieu, contribuant ainsi à l'expérience globale des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T10:14:55.718363+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "25dc5457-b075-42da-808b-236a6f080a13",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes chargé de maintenir une maison impeccable à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelle devrait être votre priorité lors de l'exécution de tâches de maintenance?",
+      "answers": [
+        "A. La rapidité",
+        "B. La discrétion",
+        "C. L'interaction avec les hôtes",
+        "D. La vérification des réservations"
+      ],
+      "correct_answer": "B",
+      "explanation": "La discrétion est essentielle pour maintenir l'élégance et la sérénité du lieu, selon les directives énoncées dans votre rôle.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T10:14:55.71891+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "a2a37c59-0f0b-49bf-a343-90ac76c329b3",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "En tant que technicien à l'Hôtel Duquesne Eiffel, vous intervenez discrètement pour maintenir l'élégance du lieu.",
+      "question": "Quelle action devriez-vous éviter de faire en présence des hôtes pour maintenir une atmosphère élégante?",
+      "answers": [
+        "A. Utiliser des outils bruyants",
+        "B. Parler respectueusement",
+        "C. Être bien habillé",
+        "D. Éviter tout contact avec les hôtes"
+      ],
+      "correct_answer": "A",
+      "explanation": "Utiliser des outils bruyants pourrait perturber la sérénité et l'atmosphère élégante de l'hôtel, ce qui est contraire à vos directives de discrétion.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T10:14:55.719677+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "6a489d63-6108-4218-98c2-837200991178",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous êtes un technicien intervenant à l'Hôtel Duquesne Eiffel, contribuant à l'expérience des hôtes.",
+      "question": "Quel rôle joue l'élégance dans votre travail à l'hôtel?",
+      "answers": [
+        "A. Aucun rôle, elle est négligée",
+        "B. Contribue à l'ambiance générale du lieu",
+        "C. Important uniquement dans les suites",
+        "D. Elle est surtout axée sur le personnel"
+      ],
+      "correct_answer": "B",
+      "explanation": "L'élégance est cruciale car elle contribue à la sérénité et à l'ambiance du lieu, ce qui enrichit directement l'expérience des hôtes.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T10:14:55.729131+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "2fcafc25-2aa0-4e5b-b5ab-80984432ef79",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre mission inclut la maintenance discrète à l'Hôtel Duquesne Eiffel.",
+      "question": "Comment devrait être exécuté votre service à l'hôtel?",
+      "answers": [
+        "A. De manière bruyante et rapide",
+        "B. De façon observable pour rassurer les hôtes",
+        "C. De manière discrète",
+        "D. Uniquement en présence des hôtes"
+      ],
+      "correct_answer": "C",
+      "explanation": "Le document stipule que votre service doit être discret tout en s'assurant que la maison reste impeccable.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T10:14:55.749994+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "c228eff3-9531-41f3-8aa8-d00ca604887b",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Vous jouez un rôle crucial dans la préservation de la sérénité à l'Hôtel Duquesne Eiffel.",
+      "question": "Quelle erreur devriez-vous éviter pour ne pas compromettre la tranquillité de l'environnement de l'hôtel?",
+      "answers": [
+        "A. Travailler aux heures où l'hôtel est le moins occupé",
+        "B. Utiliser des outils bruyants à proximité des zones de repos des hôtes",
+        "C. Nettoyer rapidement après avoir terminé votre travail",
+        "D. Informer la réception de toute intervention majeure"
+      ],
+      "correct_answer": "B",
+      "explanation": "Utiliser des outils bruyants à proximité des zones de repos des hôtes est une erreur à éviter absolument pour ne pas perturber la tranquillité de l'hôtel.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T10:14:55.819552+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "c302e0ad-7a27-43c8-9684-70f9db3f13ce",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre rôle implique de contribuer directement à l'expérience des hôtes.",
+      "question": "Quelle serait une erreur à éviter lors de la maintenance pour ne pas perturber l'expérience des hôtes?",
+      "answers": [
+        "A. Travailler discrètement",
+        "B. Coordonner avec l'équipe",
+        "C. Faire du bruit pendant les heures de repos des hôtes",
+        "D. Rester professionnel en tout temps"
+      ],
+      "correct_answer": "C",
+      "explanation": "Faire du bruit pendant les heures de repos perturberait l'expérience des hôtes et irait à l'encontre de l'objectif de maintenir une atmosphère paisible.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-10T10:14:55.820989+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "08656023-20e9-4015-b63c-3e7469c0f625",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "La discrétion est un élément clé de votre rôle à l'Hôtel Duquesne Eiffel.",
+      "question": "Quel est l'ordre correct des actions à suivre pour une intervention technique en présence des hôtes?",
+      "answers": [
+        "A. Saluer le hôte, commencer le travail, utiliser des outils bruyants, nettoyer la zone",
+        "B. Commencer le travail, saluer le hôte, nettoyer la zone, quitter discrètement",
+        "C. Observer la situation, saluer le hôte si nécessaire, résoudre le problème discrètement, nettoyer la zone",
+        "D. Ignorer le hôte, résoudre le problème rapidement, quitter la zone"
+      ],
+      "correct_answer": "C",
+      "explanation": "Il est important de commencer par observer la situation, saluer le hôte si nécessaire, ce qui montre le respect et la professionnalisme, puis résoudre le problème de manière discrète et efficace avant de nettoyer la zone.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T10:14:55.821085+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "5f4b172a-b0e3-4a20-98c6-8c63d78aee80",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre rôle en tant que technicien à l'Hôtel Duquesne Eiffel exige une discrétion maximale.",
+      "question": "Comment devriez-vous gérer une situation où vous devez utiliser des outils bruyants pour une réparation?",
+      "answers": [
+        "A. Les utiliser seulement pendant les heures de sommeil des hôtes",
+        "B. Utiliser les outils bruyants uniquement en cas d'urgence absolue",
+        "C. Prévenir les hôtes à l'avance et utiliser les outils rapidement",
+        "D. Éviter d'utiliser des outils bruyants et trouver des alternatives plus silencieuses"
+      ],
+      "correct_answer": "D",
+      "explanation": "Éviter d'utiliser des outils bruyants et chercher des alternatives plus silencieuses est en accord avec le besoin de discrétion et de minimiser les perturbations pour les hôtes.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-10T10:14:55.821152+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "fcb95f99-c98a-4c5f-a876-1a98336c1b88",
+      "thematic": "Guest Experience",
+      "document": "Votre role au Duquesne Hotel",
+      "context": "Votre tâche de maintenir une maison impeccable à l'Hôtel Duquesne Eiffel est essentielle.",
+      "question": "Quelle est votre fonction principale en tant que technicien à l'Hôtel Duquesne Eiffel?",
+      "answers": [
+        "A. Technicien intervenant",
+        "B. Réceptionniste",
+        "C. Chef de cuisine",
+        "D. Manager général"
+      ],
+      "correct_answer": "A",
+      "explanation": "Le document vous identifie expressément comme un technicien intervenant à l'Hôtel Duquesne Eiffel.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-10T10:14:55.850571+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "59b7022a-c25a-43ab-9f59-ad086bc690c1",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Un client semble confus au sujet des services disponibles à l'hôtel.",
+      "question": "Quel devrait être votre premier pas pour résoudre sa confusion?",
+      "answers": [
+        "A. Lui donner une brochure générale de l'hôtel",
+        "B. Lui expliquer patiemment les services offerts et répondre à ses questions",
+        "C. L'ignorer en espérant qu'il trouve quelqu'un d'autre pour aider",
+        "D. Dire que vous êtes trop occupé pour aider"
+      ],
+      "correct_answer": "B",
+      "explanation": "Expliquer patiemment les services offerts et répondre aux questions montre une attention aux besoins du client et améliore son expérience.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-14T15:05:25.910895+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "d16e5308-5464-457b-b5a9-f0d8aa63b770",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Un client semble insatisfait et énervé, en attente à la réception.",
+      "question": "Que feriez-vous pour gérer cette situation?",
+      "answers": [
+        "A. Ignorer le client jusqu'à ce qu'il soit votre tour de l'assister",
+        "B. Faire un signe au client et donner une estimation de l'attente",
+        "C. Continuer votre tâche en cours sans lui prêter attention",
+        "D. Suggérer qu'il trouve de l'aide ailleurs"
+      ],
+      "correct_answer": "B",
+      "explanation": "Faire un signe et donner une estimation de l'attente montre que vous êtes conscient de la présence du client et que vous respectez son temps.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-14T15:05:25.91291+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "d38b57f5-0446-4837-91fc-98c134e889c7",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous remarquez un client qui semble perdu dans le hall de l'hôtel.",
+      "question": "Que devriez-vous faire pour assister ce client?",
+      "answers": [
+        "A. L'observer de loin sans intervenir",
+        "B. L'approcher et lui demander s'il a besoin d'assistance",
+        "C. Suggérer qu’il demande de l'aide à un autre client",
+        "D. Continuer votre travail sans l'int Leck du tableau 17 n'est pas considéré comme une augmentation abrupt)",
+        "D"
+      ],
+      "correct_answer": "B",
+      "explanation": "L'approcher et lui demander s'il a besoin d'assistance montre une approche proactive et soucieuse du confort du client.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-14T15:05:25.912965+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "78477cd8-f351-4f7b-a285-fcf50514173a",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Un client vous demande de l'aide et vous ne savez pas la réponse immédiatement.",
+      "question": "Quelle est la meilleure manière de répondre à la question du client sans connaître la réponse?",
+      "answers": [
+        "A. Ignorer la question du client",
+        "B. Répondre simplement 'je ne sais pas'",
+        "C. Proposer de trouver l'information et revenir vers le client",
+        "D. Dire que ce n’est pas votre responsabilité de répondre"
+      ],
+      "correct_answer": "C",
+      "explanation": "Proposer de rechercher l'information nécessaire et revenir vers le client est une attitude proactive qui montre votre désir d'aider.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-14T15:05:25.913013+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "4290da12-806d-45dd-8eb1-ab5e47ee8693",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Au cours de votre service, vous devez communiquer avec un client sur une attente prolongée.",
+      "question": "Pourquoi est-il important d'informer le client d'une estimation du temps d’attente?",
+      "answers": [
+        "A. Pour l'encourager à annuler sa demande et partir",
+        "B. Pour éviter toute interaction avec lui",
+        "C. Pour gérer ses attentes et réduire la frustration",
+        "D. Parce que c’est une procédure standard indépendante du contexte"
+      ],
+      "correct_answer": "C",
+      "explanation": "Gérer les attentes du client en donnant une estimation du temps d’attente aide à réduire la frustration et améliore l'expérience client.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-14T15:05:25.913053+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "415b1872-21aa-49e0-9423-5aa532bf3937",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous remarquez qu'un client attend depuis un certain temps lors d'une forte affluence.",
+      "question": "Quelle démarche devriez-vous suivre pour réduire son désagrément?",
+      "answers": [
+        "A. Continuer votre travail actuel sans accorder d'attention supplémentaire",
+        "B. Signaler au client que vous allez bientôt vous occuper de lui",
+        "C. L'ignorer jusqu'à ce que ce soit son tour",
+        "D. Lui dire que le service est toujours lent"
+      ],
+      "correct_answer": "B",
+      "explanation": "Signaler au client que vous allez bientôt vous occuper de lui montre une reconnaissance de son attente et une gestion proactive de la situation.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-14T15:05:25.913102+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "2da047e1-019f-42e9-bb6e-8c9a23fe0dba",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Un client demande des recommandations pour son séjour.",
+      "question": "Quelle action est la plus appropriée pour enrichir l'expérience du client?",
+      "answers": [
+        "A. Ne donner aucune suggestion spécifique",
+        "B. Proposer un panier pique-nique et informer sur l'espace bien-être",
+        "C. Recommender vivement les fast-foods les plus proches",
+        "D. Dire que vous n’avez pas d’idées"
+      ],
+      "correct_answer": "B",
+      "explanation": "Proposer des services adaptés comme un panier pique-nique et l'espace bien-être personnalise l'expérience et montre une anticipation des besoins du client.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-14T15:05:25.919995+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "5f50c8c0-cd19-4fac-9aca-0061a722944d",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Pendant votre service à l'Hôtel Duquesne Eiffel, un client arrive.",
+      "question": "Comment devriez-vous ideallement saluer ce client?",
+      "answers": [
+        "A. Sans le regarder",
+        "B. En répétant des phrases toutes faites",
+        "C. Avec un sourire et un accueil chaleureux en utilisant 'vous'",
+        "D. Avec un ton décontracté en utilisant 'on'"
+      ],
+      "correct_answer": "C",
+      "explanation": "Un accueil chaleureux avec un sourire et le respect du client par l'utilisation de 'vous' et en évitant les termes trop décontractés comme 'on'.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-14T15:05:25.920113+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "2df7f1da-6574-4f12-9d0b-99e175173b26",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous êtes à l'accueil et un client commence une conversation.",
+      "question": "Quelle phrase suivante NE DEVAIT PAS être utilisée selon les attitudes de service?",
+      "answers": [
+        "A. 'Bienvenue chez vous, à Paris. Nous sommes ravis de vous accueillir.'",
+        "B. 'Je ne sais pas ce que vous pouvez faire, désolé.'",
+        "C. 'Voici votre clé, votre cocon parisien vous attend.'",
+        "D. 'Nous avons tout mis en œuvre pour que vous profitiez pleinement de votre séjour.'"
+      ],
+      "correct_answer": "B",
+      "explanation": "Dire 'Je ne sais pas' sans offrir d'aide supplémentaire va à l'encontre des standards de service qui privilégient la recherche de solutions.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-14T15:05:25.951266+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "ab12338b-c6e9-483c-a708-074afbea8dd2",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous recevez un couple célébrant leur anniversaire de mariage.",
+      "question": "Quelle erreur devriez-vous éviter pour améliorer leur expérience?",
+      "answers": [
+        "A. Ignorer l'occasion spéciale",
+        "B. Offrir une petite attention comme une bouteille de champagne",
+        "C. Proposer un surclassement de chambre si disponible",
+        "D. Faire une recommandation personnelle pour un dîner"
+      ],
+      "correct_answer": "A",
+      "explanation": "Ignorer une occasion spéciale manque une opportunité de personnaliser l'expérience du client et de la rendre plus mémorable.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-14T15:05:25.965392+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "5119ea36-4683-4a3d-8699-15d6469aa308",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "En tant que membre du personnel de l'Hôtel Duquesne Eiffel, vous recevez une question spécifique de la part d’un client.",
+      "question": "Quelle est la meilleure manière de personnaliser votre réponse aux clients?",
+      "answers": [
+        "A. Utiliser un ton formel pour montrer le professionnalisme",
+        "B. Répéter des phrases toutes faites sans ajustement",
+        "C. Adapter la réponse en fonction des besoins spécifiques du client",
+        "D. Utiliser 'on' pour une approche plus décontractée"
+      ],
+      "correct_answer": "C",
+      "explanation": "Adapter les réponses aux besoins spécifiques du client montre une attention particulière et un service personnalisé.",
+      "cognitive_principle": "factual_recall",
+      "created_at": "2026-04-14T15:05:26.040869+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "25cc2c92-f3c8-45ad-89f8-8dc675960e53",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous gérez l'accueil et un nouveau client arrive à l'hôtel.",
+      "question": "Quel comportement est inapproprié à l'accueil selon les standards de l'hôtel?",
+      "answers": [
+        "A. Accueillir le client avec un sourire sincère",
+        "B. Utiliser un ton mécanique lors de l’enregistrement",
+        "C. Offrir des informations détaillées sur les services de l'hôtel",
+        "D. Proposer de l'aide avec les bagages"
+      ],
+      "correct_answer": "B",
+      "explanation": "Utiliser un ton mécanique lors de l’enregistrement est inapproprié car il manque de chaleur et de personnalisation nécessaire dans l'accueil d'un hôtel haut de gamme.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-14T15:05:26.04337+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "965365a0-42e9-46e6-a7bf-2a71fc983330",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous êtes confronté à une situation où plusieurs clients attendent pendant un pic d'affluence.",
+      "question": "Quelle est la séquence correcte d’actions pour gérer efficacement la file d'attente?",
+      "answers": [
+        "A. Ignorer les clients jusqu'à ce que ce soit leur tour",
+        "B. Accorder de l'attention à chacun en avançant dans la file",
+        "C. Faire signe aux clients et estimer les temps d’attente",
+        "D. Réaliser B puis C"
+      ],
+      "correct_answer": "D",
+      "explanation": "Accorder de l'attention à chaque client et estimer les temps d’attente montrent du respect pour leur temps et diminuent leur frustration.",
+      "cognitive_principle": "procedure",
+      "created_at": "2026-04-14T15:05:26.048829+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "0e4a6617-fbf1-4995-82bf-74cc0289e2a5",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Un client a besoin d'une suggestion pour une activité spéciale.",
+      "question": "Comment devriez-vous procéder pour garantir une expérience mémorable?",
+      "answers": [
+        "A. Ne pas tenir compte de l’occasion spéciale",
+        "B. Suggérer une attention spéciale pour l'occasion",
+        "C. Éviter de recommander des lieux externes",
+        "D. Se limiter aux services généraux de l'hôtel"
+      ],
+      "correct_answer": "B",
+      "explanation": "Suggérer une attention spéciale pour une occasion spéciale montre une attention personnelle et enrichit l'expérience du client à l'hôtel.",
+      "cognitive_principle": "application",
+      "created_at": "2026-04-14T15:05:26.05379+00:00",
+      "QCMsversion": "v1"
+    },
+    {
+      "id": "f8e9824b-7ea1-4f8a-9176-3effb912238b",
+      "thematic": "Votre rôle à l'Hôtel Duquesne Eiffel",
+      "document": "Attitudes de service",
+      "context": "Vous êtes au service client de l'Hôtel Duquesne Eiffel et un client vous pose une question technique spécifique.",
+      "question": "Quelle est l'attitude inappropriée lorsque vous ne connaissez pas la réponse?",
+      "answers": [
+        "A. Dire que vous allez trouver l'information nécessaire",
+        "B. Dire simplement 'je ne sais pas' sans autre action",
+        "C. Demander l'aide d’un collègue plus informé",
+        "D. Offrir de prendre contact avec un spécialiste et informer le client"
+      ],
+      "correct_answer": "B",
+      "explanation": "Répondre simplement 'je ne sais pas' sans proposer de solution supplémentaire ne montre pas un engagement envers la satisfaction du client.",
+      "cognitive_principle": "error_id",
+      "created_at": "2026-04-14T15:05:26.065908+00:00",
+      "QCMsversion": "v1"
+    }
+  ]
+}
