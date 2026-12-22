@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Header } from '@/components/Header';
 import { Sidebar } from '@/components/Sidebar';
 import { VoiceCommandButton } from '@/components/VoiceCommandButton';
@@ -7,10 +7,21 @@ import { ClientRequestsCard } from '@/components/ClientRequestsCard';
 import { FollowUpsCard } from '@/components/FollowUpsCard';
 import { OnboardingCarousel } from '@/components/help/OnboardingCarousel';
 import { useOnboarding } from '@/hooks/useOnboarding';
+import { cn } from '@/lib/utils';
 
 const Index = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const { shouldShowOnboarding, closeOnboarding } = useOnboarding();
+
+  // Sous 768 px, les deux colonnes defilent horizontalement avec aimantation :
+  // l'indicateur suit la colonne affichee.
+  const colonnesRef = useRef<HTMLDivElement>(null);
+  const [colonneActive, setColonneActive] = useState(0);
+  const handleColonnesScroll = () => {
+    const el = colonnesRef.current;
+    if (!el) return;
+    setColonneActive(el.scrollLeft > el.clientWidth / 2 ? 1 : 0);
+  };
 
   return (
     <div className="min-h-screen bg-hotel-white">
@@ -30,12 +41,29 @@ const Index = () => {
           </div>
 
           {/* Dashboard Grid - Row 1: 50/50 Layout */}
-          <div className="flex flex-row space-x-8 mb-8">
-            <div className="flex-1">
-              <IncidentsCard />
+          <div className="mb-8">
+            <div
+              ref={colonnesRef}
+              onScroll={handleColonnesScroll}
+              className="flex flex-row space-x-8 max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:overscroll-x-contain max-md:[-ms-overflow-style:none] max-md:[scrollbar-width:none] max-md:[&::-webkit-scrollbar]:hidden"
+            >
+              <div className="flex-1 max-md:w-full max-md:shrink-0 max-md:basis-full max-md:snap-start">
+                <IncidentsCard />
+              </div>
+              <div className="flex-1 max-md:w-full max-md:shrink-0 max-md:basis-full max-md:snap-start">
+                <ClientRequestsCard />
+              </div>
             </div>
-            <div className="flex-1">
-              <ClientRequestsCard />
+            <div className="mt-4 flex items-center justify-center gap-2 md:hidden" aria-hidden="true">
+              {[0, 1].map((index) => (
+                <span
+                  key={index}
+                  className={cn(
+                    'h-2 w-2 rounded-full transition-colors',
+                    colonneActive === index ? 'bg-hotel-navy' : 'bg-hotel-navy/30'
+                  )}
+                />
+              ))}
             </div>
           </div>
 
