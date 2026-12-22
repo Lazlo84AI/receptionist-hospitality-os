@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { AdminLayout } from './AdminLayout';
 import { AssistantFloatingRAGUpload } from '@/components/AssistantFloatingRAGUpload';
 import { Input } from '@/components/ui/input';
@@ -26,6 +26,14 @@ import {
   Eye,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import {
+  ASSISTANT_MINUTES,
+  INTERVALLE_SUIVI_MS,
+  MSG_ASSISTANT_PRET,
+  MSG_ECHEC,
+  assistantEnCours,
+  traitementRecent,
+} from '@/lib/suiviTraitement';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -52,6 +60,7 @@ interface AssistantDocument {
   status: string;
   uploaded_at: string;
   uploaded_by: string | null;
+  processed_at: string | null;
 }
 
 interface UnansweredQuestion {
@@ -119,8 +128,12 @@ const getThematicConfig = (thematic: string | null) =>
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; icon: React.ElementType }> = {
   completed: { label: 'Indexé', color: '#6ee7b7', icon: CheckCircle2 },
-  processing: { label: 'En traitement', color: '#DEAE35', icon: RefreshCw },
-  error: { label: 'Erreur', color: '#f87171', icon: AlertTriangle },
+  pending: { label: `En cours d'enregistrement… environ ${ASSISTANT_MINUTES} min`, color: '#DEAE35', icon: RefreshCw },
+  processing: { label: `En cours d'enregistrement… environ ${ASSISTANT_MINUTES} min`, color: '#DEAE35', icon: RefreshCw },
+  // « failed » est la seule valeur d'echec permise par la contrainte de la
+  // table ; « error » est conserve pour les lignes anciennes.
+  failed: { label: 'Échec du traitement', color: '#f87171', icon: AlertTriangle },
+  error: { label: 'Échec du traitement', color: '#f87171', icon: AlertTriangle },
 };
 
 const getStatusConfig = (status: string) => STATUS_CONFIG[status] ?? STATUS_CONFIG['processing'];
@@ -388,18 +401,49 @@ export default function KnowledgeAssistance() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Suivi de l'enregistrement (A5) : vrai tant qu'un document est en cours.
+  const [suiviActif, setSuiviActif] = useState(false);
+  const statutsPrecedents = useRef<Map<string, string>>(new Map());
+
   // ── Query documents ──
   const { data: documents = [], isLoading: docsLoading } = useQuery({
     queryKey: ['assistant_documents'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('assistant_documents')
-        .select('id, document_name, file_name, document_url, thematic, status, uploaded_at, uploaded_by')
+        .select('id, document_name, file_name, document_url, thematic, status, uploaded_at, uploaded_by, processed_at')
         .order('uploaded_at', { ascending: false });
       if (error) throw error;
       return data as AssistantDocument[];
     },
+    refetchInterval: suiviActif ? INTERVALLE_SUIVI_MS : false,
   });
+
+  // ── Suivi de l'enregistrement, sans rechargement de la page (A5) ───────────
+  useEffect(() => {
+    const precedents = statutsPrecedents.current;
+    const suivants = new Map<string, string>();
+    for (const doc of documents) {
+      suivants.set(doc.id, doc.status);
+      const avant = precedents.get(doc.id);
+      // La chaine de l'assistant ne dure que quelques secondes : le document est
+      // souvent deja traite quand la liste le montre pour la premiere fois. Sans
+      // ce cas, le message de fin ne s'afficherait jamais (A5.3).
+      const vientDeFinir = !avant && traitementRecent(doc.processed_at);
+      if (!vientDeFinir && (!avant || avant === doc.status)) continue;
+      if (doc.status === 'completed') {
+        toast({ title: 'Enregistrement terminé', description: MSG_ASSISTANT_PRET(doc.document_name) });
+      } else if (doc.status === 'failed' || doc.status === 'error') {
+        toast({
+          title: 'Échec du traitement',
+          description: MSG_ECHEC(doc.document_name),
+          variant: 'destructive',
+        });
+      }
+    }
+    statutsPrecedents.current = suivants;
+    setSuiviActif(documents.some(doc => assistantEnCours(doc.status)));
+  }, [documents, toast]);
 
   // ── Query questions sans réponse ──
   const { data: unansweredQuestions = [], isLoading: questionsLoading } = useQuery({

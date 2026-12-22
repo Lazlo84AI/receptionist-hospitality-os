@@ -1,6 +1,13 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { AdminLayout } from './AdminLayout';
 import { UploadTraining } from '@/components/UploadTraining';
+import {
+  FORMATION_MINUTES,
+  INTERVALLE_SUIVI_MS,
+  MSG_ECHEC,
+  MSG_FORMATION_PRETE,
+  formationEnCours,
+} from '@/lib/suiviTraitement';
 import { DocumentViewerModal } from '@/components/modals/DocumentViewerModal';
 import QuizzModal from '@/components/modals/QuizzModal';
 import { Badge } from '@/components/ui/badge';
@@ -135,12 +142,16 @@ const getStepConfig = (step: string) =>
 // Alimente par le pipeline A.1 via knowledge_queries.ingestion_status.
 const INGESTION_CONFIG: Record<string, { label: string; color: string; bg: string; border: string }> = {
   'vectorisé':  { label: 'Enregistré dans base de connaissance', color: '#4ade80', bg: 'rgba(74,222,128,0.12)',  border: 'rgba(74,222,128,0.35)' },
-  'échec':      { label: "Le document n'est pas enregistré",     color: '#f87171', bg: 'rgba(248,113,113,0.12)', border: 'rgba(248,113,113,0.35)' },
+  'échec':      { label: 'Échec du traitement',                  color: '#f87171', bg: 'rgba(248,113,113,0.12)', border: 'rgba(248,113,113,0.35)' },
+  // Etat derive, jamais stocke en base : « en attente » + envoi recent (A5).
+  'en cours':   { label: `En cours de construction… environ ${FORMATION_MINUTES} min`, color: '#DEAE35', bg: 'rgba(222,174,53,0.12)', border: 'rgba(222,174,53,0.4)' },
   'en attente': { label: 'Mettre à jour le document dans la base', color: '#f87171', bg: 'rgba(248,113,113,0.12)', border: 'rgba(248,113,113,0.35)' },
   'vectorisé partiel': { label: 'Enregistré partiellement — à compléter', color: '#DEAE35', bg: 'rgba(222,174,53,0.12)', border: 'rgba(222,174,53,0.4)' },
 };
-const getIngestionConfig = (s: string | null | undefined) =>
-  INGESTION_CONFIG[s ?? 'en attente'] ?? INGESTION_CONFIG['en attente'];
+const getIngestionConfig = (s: string | null | undefined, updatedAt?: string | null) =>
+  formationEnCours(s, updatedAt)
+    ? INGESTION_CONFIG['en cours']
+    : INGESTION_CONFIG[s ?? 'en attente'] ?? INGESTION_CONFIG['en attente'];
 
 // ─── Config thématique → emoji + dégradé ─────────────────────────────────────
 
@@ -272,7 +283,7 @@ function ItemCard({
 }) {
   const cfg = getStepConfig(item.formation_steps);
   const Icon = cfg.icon;
-  const ing = getIngestionConfig(item.ingestion_status);
+  const ing = getIngestionConfig(item.ingestion_status, item.updated_at);
   const showIngestion = item.formation_steps === 'formation';
 
   const themCfg = getThematicTrainingConfig(item.thematic);
@@ -405,7 +416,7 @@ function ItemRow({
 }) {
   const cfg = getStepConfig(item.formation_steps);
   const Icon = cfg.icon;
-  const ing = getIngestionConfig(item.ingestion_status);
+  const ing = getIngestionConfig(item.ingestion_status, item.updated_at);
   const showIngestion = item.formation_steps === 'formation';
 
   const isQcm = item.formation_steps === 'qcm';
@@ -2033,6 +2044,10 @@ export default function AdminTraining() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
+  // Suivi du traitement (A5) : vrai tant qu'une formation est en cours.
+  const [suiviActif, setSuiviActif] = useState(false);
+  const statutsPrecedents = useRef<Map<string, string>>(new Map());
+
   // ── Data fetch ──────────────────────────────────────────────────────────────
   const { data: items = [], isLoading } = useQuery({
     queryKey: ['admin_knowledge_queries'],
@@ -2070,7 +2085,37 @@ export default function AdminTraining() {
       return cards;
     },
     staleTime: 1000 * 60 * 2,
+    refetchInterval: suiviActif ? INTERVALLE_SUIVI_MS : false,
   });
+
+  // ── Suivi du traitement, sans rechargement de la page (A5) ──────────────────
+  // Tant qu'une formation est en cours, la liste est relue toutes les 15 s ;
+  // quand son statut change, le resultat est annonce a l'ecran.
+  useEffect(() => {
+    const precedents = statutsPrecedents.current;
+    const suivants = new Map<string, string>();
+    for (const item of items) {
+      if (item.formation_steps !== 'formation') continue;
+      const statut = item.ingestion_status ?? 'en attente';
+      suivants.set(item.id, statut);
+      const avant = precedents.get(item.id);
+      if (!avant || avant === statut) continue;
+      if (statut === 'vectorisé' || statut === 'vectorisé partiel') {
+        toast({ title: 'Traitement terminé', description: MSG_FORMATION_PRETE(item.document_name) });
+      } else if (statut === 'échec') {
+        toast({
+          title: 'Échec du traitement',
+          description: MSG_ECHEC(item.document_name),
+          variant: 'destructive',
+        });
+      }
+    }
+    statutsPrecedents.current = suivants;
+    setSuiviActif(items.some(
+      item => item.formation_steps === 'formation'
+        && formationEnCours(item.ingestion_status, item.updated_at),
+    ));
+  }, [items, toast]);
 
   // ── KPIs ────────────────────────────────────────────────────────────────────
   const kpis = useMemo(() => {
@@ -2279,7 +2324,7 @@ export default function AdminTraining() {
                       <option value="vectorisé">Enregistré dans base de connaissance</option>
                       <option value="vectorisé partiel">Enregistré partiellement</option>
                       <option value="en attente">Mettre à jour le document dans la base</option>
-                      <option value="échec">Le document n'est pas enregistré</option>
+                      <option value="échec">Échec du traitement</option>
                     </select>
                   </div>
 

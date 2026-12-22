@@ -7,7 +7,9 @@ export type NotificationType =
   | 'task_assigned'
   | 'task_comment'
   | 'training_assigned'
-  | 'quiz_assigned';
+  | 'quiz_assigned'
+  // Document de l'assistant traite ou en echec (A5.4).
+  | 'document_processed';
 
 export interface AppNotification {
   id: string;
