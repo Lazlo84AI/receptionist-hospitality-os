@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Popover, PopoverClose, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Textarea } from '@/components/ui/textarea';
 import { useProfiles, useLocations } from '@/hooks/useSupabaseData';
@@ -542,7 +542,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
               <label className="text-sm font-medium text-foreground">
                 Service(s) *
               </label>
-              <Popover>
+              <Popover modal>
                 <PopoverTrigger asChild>
                   <button
                     type="button"
@@ -559,8 +559,13 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                     <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
                   </button>
                 </PopoverTrigger>
-                <PopoverContent className="w-[--radix-popover-trigger-width] p-2" align="start">
-                  <div className="max-h-60 overflow-y-auto space-y-1">
+                <PopoverContent
+                  className="flex w-[--radix-popover-trigger-width] flex-col p-2"
+                  style={{ maxHeight: 'min(20rem, var(--radix-popover-content-available-height))' }}
+                  align="start"
+                  collisionPadding={8}
+                >
+                  <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain">
                     {services.map((service) => (
                       <label
                         key={service.id}
@@ -574,6 +579,11 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                       </label>
                     ))}
                   </div>
+                  <PopoverClose asChild>
+                    <Button type="button" size="sm" className="mt-2 w-full shrink-0">
+                      OK
+                    </Button>
+                  </PopoverClose>
                 </PopoverContent>
               </Popover>
             </div>
@@ -583,7 +593,7 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                 Assigned Members *
               </label>
               {selectedServiceIds.length > 0 ? (
-                <Popover>
+                <Popover modal>
                   <PopoverTrigger asChild>
                     <button
                       type="button"
@@ -600,8 +610,13 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                       <ChevronDown className="h-4 w-4 opacity-50 shrink-0" />
                     </button>
                   </PopoverTrigger>
-                  <PopoverContent className="w-[--radix-popover-trigger-width] p-2" align="start">
-                    <div className="max-h-60 overflow-y-auto space-y-1">
+                  <PopoverContent
+                    className="flex w-[--radix-popover-trigger-width] flex-col p-2"
+                    style={{ maxHeight: 'min(20rem, var(--radix-popover-content-available-height))' }}
+                    align="start"
+                    collisionPadding={8}
+                  >
+                    <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain">
                       {assignableMembers
                         .map((member) => (
                           <label
@@ -623,6 +638,11 @@ export function TaskCreationModal({ isOpen, onClose, onTaskCreated }: TaskCreati
                           </label>
                         ))}
                     </div>
+                    <PopoverClose asChild>
+                      <Button type="button" size="sm" className="mt-2 w-full shrink-0">
+                        OK
+                      </Button>
+                    </PopoverClose>
                   </PopoverContent>
                 </Popover>
               ) : (
